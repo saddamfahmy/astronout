@@ -4,12 +4,19 @@
   "private": true,
   "description": "Editor tulang 2D dan viewer animasi BVH",
   "scripts": {
+    "build:theatre": "esbuild theatre-bootstrap.js --bundle --format=esm --minify --outfile=theatre.bundle.js",
+    "prestart": "npm run build:theatre",
     "start": "node server.js"
   },
   "engines": {
     "node": ">=18"
   },
   "dependencies": {
+    "@theatre/core": "^0.7.2",
+    "@theatre/studio": "^0.7.2",
     "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }

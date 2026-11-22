@@ -1,4 +1,5 @@
 node_modules/
+theatre.bundle.js
 *.tmp
 *.log
 .env

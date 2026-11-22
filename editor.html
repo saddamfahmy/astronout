@@ -91,6 +91,38 @@
             cursor: pointer;
             box-shadow: 0 2px 8px rgba(255, 209, 71, 0.6);
         }
+
+        /* Dedicated Bottom Timeline Studio Styling */
+        .keyframe-diamond {
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%) rotate(45deg);
+            width: 9px;
+            height: 9px;
+            background: #ffd147;
+            border: 1.5px solid #000000;
+            border-radius: 1px;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.5);
+        }
+        .keyframe-diamond:hover {
+            transform: translate(-50%, -50%) rotate(45deg) scale(1.45);
+            background: #ff5e9c;
+            border-color: #ffffff;
+            box-shadow: 0 0 10px #ff5e9c;
+        }
+        .keyframe-diamond-active {
+            background: #ff5e9c !important;
+            border-color: #ffffff !important;
+            transform: translate(-50%, -50%) rotate(45deg) scale(1.3) !important;
+        }
+        .track-lane-grid {
+            background-image: repeating-linear-gradient(to right, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 1px, transparent 1px, transparent calc(100% / 12));
+            background-color: rgba(255, 255, 255, 0.02);
+            border-radius: 6px;
+        }
     </style>
 
     <!-- Import Map for Three.js & Addons via ES Modules CDN -->
@@ -171,42 +203,153 @@
         </p>
     </aside>
 
-    <!-- Bottom Floating Control Bar -->
-    <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 z-10 w-[94vw] max-w-2xl">
-        <div class="edutainment-card rounded-3xl p-2 sm:p-2.5 flex flex-wrap items-center justify-between gap-2">
-            <!-- Camera Focus Presets -->
-            <div class="flex items-center gap-1.5 flex-wrap">
-                <button id="btn-overview" class="btn-pill btn-active px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold border border-white/10 cursor-pointer">
+    <!-- Master Timeline Studio Bar (Fixed at the very bottom) -->
+    <footer id="studio-timeline" class="fixed bottom-0 left-0 right-0 z-30 edutainment-card border-t border-white/20 text-white select-none">
+        <!-- Top Toolbar Row of Timeline Bar: Transport Controls, Time/Frame Indicator & Viewport Controls -->
+        <div class="px-3 py-2 border-b border-white/10 flex flex-wrap items-center justify-between gap-2 bg-[#1b0f38]/90">
+            <!-- Left: Playback & Scrub Transport Controls -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#ffd147]/20 text-[#ffd147] border border-[#ffd147]/40 tracking-wider">
+                    TIMELINE
+                </span>
+                <button id="btn-timeline-rewind" class="btn-pill w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs font-bold border border-white/15 cursor-pointer" title="Rewind to Start (0s)">
+                    ⏮
+                </button>
+                <button id="btn-timeline-prev-kf" class="btn-pill w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs font-bold border border-white/15 cursor-pointer" title="Previous Keyframe">
+                    ◀
+                </button>
+                <button id="toggle-play-sequence" class="btn-pill px-3.5 h-8 rounded-xl bg-[#10b981]/25 hover:bg-[#10b981]/40 text-[#6ee7b7] border border-[#10b981]/50 flex items-center gap-1.5 text-xs font-bold cursor-pointer" title="Play / Pause Sequence">
+                    <span id="play-icon">⏸</span>
+                    <span id="play-text">Pause</span>
+                </button>
+                <button id="btn-timeline-next-kf" class="btn-pill w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs font-bold border border-white/15 cursor-pointer" title="Next Keyframe">
+                    ▶
+                </button>
+                <button id="btn-timeline-end" class="btn-pill w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs font-bold border border-white/15 cursor-pointer" title="Jump to End (12s)">
+                    ⏭
+                </button>
+                <!-- Time & Frame Display -->
+                <div class="ml-1 sm:ml-2 flex items-center gap-1.5 font-mono text-xs">
+                    <span id="time-display" class="px-2 py-1 rounded-lg bg-black/40 text-[#7dd3fc] font-bold border border-white/10">00.00s / 12.00s</span>
+                    <span id="frame-display" class="px-2 py-1 rounded-lg bg-black/40 text-[#ffd147] font-bold border border-white/10 hidden sm:inline-block">FR 0 / 360</span>
+                </div>
+            </div>
+
+            <!-- Center: Camera Focus Presets -->
+            <div class="flex items-center gap-1 flex-wrap">
+                <button id="btn-overview" class="btn-pill btn-active px-2.5 py-1.5 rounded-xl text-xs font-bold border border-white/10 cursor-pointer">
                     Overview
                 </button>
-                <button id="btn-satellite" class="btn-pill px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold text-indigo-100 hover:bg-white/10 border border-white/10 cursor-pointer">
-                    Earth & Satellite
+                <button id="btn-satellite" class="btn-pill px-2.5 py-1.5 rounded-xl text-xs font-bold text-indigo-100 hover:bg-white/10 border border-white/10 cursor-pointer">
+                    Satellite
                 </button>
-                <button id="btn-astronaut" class="btn-pill px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold text-indigo-100 hover:bg-white/10 border border-white/10 cursor-pointer">
+                <button id="btn-astronaut" class="btn-pill px-2.5 py-1.5 rounded-xl text-xs font-bold text-indigo-100 hover:bg-white/10 border border-white/10 cursor-pointer">
                     Astronaut
                 </button>
-                <button id="btn-moon" class="btn-pill px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold text-indigo-100 hover:bg-white/10 border border-white/10 cursor-pointer">
-                    Moon View
+                <button id="btn-moon" class="btn-pill px-2.5 py-1.5 rounded-xl text-xs font-bold text-indigo-100 hover:bg-white/10 border border-white/10 cursor-pointer">
+                    Moon
                 </button>
             </div>
 
-            <!-- Visual Toggles -->
+            <!-- Right: Viewport Toggles & Collapse Button -->
             <div class="flex items-center gap-1.5 ml-auto">
-                <button id="toggle-orbits" class="btn-pill px-3 py-2 rounded-2xl text-xs font-bold bg-[#38bdf8]/20 text-[#7dd3fc] border border-[#38bdf8]/40 cursor-pointer flex items-center gap-1.5" title="Toggle Dotted Orbit Paths">
-                    <span class="w-2 h-2 rounded-full bg-[#38bdf8]"></span>
+                <button id="toggle-orbits" class="btn-pill px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#38bdf8]/20 text-[#7dd3fc] border border-[#38bdf8]/40 flex items-center gap-1 cursor-pointer" title="Toggle Orbit Guides">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#38bdf8]"></span>
                     <span>Orbits</span>
                 </button>
-                <button id="toggle-rotate" class="btn-pill px-3 py-2 rounded-2xl text-xs font-bold bg-[#ffd147]/20 text-[#ffe07d] border border-[#ffd147]/40 cursor-pointer flex items-center gap-1.5" title="Toggle Auto Rotation">
-                    <span class="w-2 h-2 rounded-full bg-[#ffd147]"></span>
-                    <span>Auto-Spin</span>
+                <button id="toggle-rotate" class="btn-pill px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#ffd147]/20 text-[#ffe07d] border border-[#ffd147]/40 flex items-center gap-1 cursor-pointer" title="Toggle Auto Rotation">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#ffd147]"></span>
+                    <span>Spin</span>
+                </button>
+                <button id="toggle-theatre-studio" class="btn-pill px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#ff5e9c]/20 text-[#ffacd0] border border-[#ff5e9c]/40 cursor-pointer" title="Toggle Theatre Studio GUI">
+                    Theatre GUI
+                </button>
+                <button id="toggle-timeline-collapse" class="btn-pill w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-xs font-bold border border-white/15 cursor-pointer" title="Collapse / Expand Tracks">
+                    ▼
                 </button>
             </div>
         </div>
-    </nav>
+
+        <!-- Timeline Tracks & Scrubber Section -->
+        <div id="timeline-tracks-area" class="overflow-x-auto bg-[#140b2e]/95 transition-all duration-300 max-h-48">
+            <div class="min-w-[760px] relative py-2 px-3">
+                <!-- Time Ruler Header -->
+                <div class="flex items-center text-[10px] text-indigo-200/70 border-b border-white/10 pb-1 mb-1 font-mono">
+                    <div class="w-36 flex-shrink-0 font-bold text-indigo-100 tracking-wider">OBJECT / TRACK</div>
+                    <div id="ruler-container" class="relative flex-1 h-5 cursor-pointer">
+                        <!-- Ruler ticks rendered by script -->
+                    </div>
+                </div>
+
+                <!-- Track Rows Container with Playhead Overlay -->
+                <div id="tracks-wrapper" class="relative space-y-1">
+                    <!-- Laser Playhead Line across all tracks -->
+                    <div id="timeline-playhead-line" class="absolute top-0 bottom-0 pointer-events-none z-20 flex flex-col items-center transition-[left] duration-75" style="left: 144px;">
+                        <div class="w-3.5 h-3.5 bg-[#ff5e9c] border-2 border-white rounded-b-md shadow-md cursor-ew-resize pointer-events-auto -mt-6"></div>
+                        <div class="w-0.5 flex-1 bg-[#ff5e9c] shadow-[0_0_8px_#ff5e9c]"></div>
+                    </div>
+
+                    <!-- Track 1: Earth -->
+                    <div class="track-row flex items-center h-6 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] text-xs px-2 cursor-pointer transition-colors" data-object="Earth">
+                        <div class="w-36 flex-shrink-0 flex items-center gap-1.5 font-bold text-emerald-300">
+                            <span>🌍</span>
+                            <span>Earth</span>
+                            <span class="text-[9px] text-emerald-400/60 font-mono">rot.y</span>
+                        </div>
+                        <div class="track-lane track-lane-grid relative flex-1 h-full" data-object="Earth"></div>
+                    </div>
+
+                    <!-- Track 2: Clouds -->
+                    <div class="track-row flex items-center h-6 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] text-xs px-2 cursor-pointer transition-colors" data-object="Clouds">
+                        <div class="w-36 flex-shrink-0 flex items-center gap-1.5 font-bold text-sky-200">
+                            <span>☁️</span>
+                            <span>Clouds</span>
+                            <span class="text-[9px] text-sky-300/60 font-mono">rot.y</span>
+                        </div>
+                        <div class="track-lane track-lane-grid relative flex-1 h-full" data-object="Clouds"></div>
+                    </div>
+
+                    <!-- Track 3: Satellite -->
+                    <div class="track-row flex items-center h-6 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] text-xs px-2 cursor-pointer transition-colors" data-object="Satellite">
+                        <div class="w-36 flex-shrink-0 flex items-center gap-1.5 font-bold text-yellow-300">
+                            <span>🛰️</span>
+                            <span>Satellite</span>
+                            <span class="text-[9px] text-yellow-400/60 font-mono">orbit 3D</span>
+                        </div>
+                        <div class="track-lane track-lane-grid relative flex-1 h-full" data-object="Satellite"></div>
+                    </div>
+
+                    <!-- Track 4: Moon -->
+                    <div class="track-row flex items-center h-6 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] text-xs px-2 cursor-pointer transition-colors" data-object="Moon">
+                        <div class="w-36 flex-shrink-0 flex items-center gap-1.5 font-bold text-amber-200">
+                            <span>🌕</span>
+                            <span>Moon</span>
+                            <span class="text-[9px] text-amber-300/60 font-mono">lunar orbit</span>
+                        </div>
+                        <div class="track-lane track-lane-grid relative flex-1 h-full" data-object="Moon"></div>
+                    </div>
+
+                    <!-- Track 5: Astronaut -->
+                    <div class="track-row flex items-center h-6 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] text-xs px-2 cursor-pointer transition-colors" data-object="Astronaut">
+                        <div class="w-36 flex-shrink-0 flex items-center gap-1.5 font-bold text-pink-300">
+                            <span>🧑‍🚀</span>
+                            <span>Astronaut</span>
+                            <span class="text-[9px] text-pink-400/60 font-mono">zero-G + limbs</span>
+                        </div>
+                        <div class="track-lane track-lane-grid relative flex-1 h-full" data-object="Astronaut"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
 
     <script type="module">
         import * as THREE from 'three';
         import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        import { getProject, types, studio } from './theatre.bundle.js';
+        import defaultTheatreState from './theatre-state.js';
+
+        studio.initialize();
 
         /**
          * ============================================================================
@@ -1184,6 +1327,313 @@
 
         /**
          * ============================================================================
+         * 8C. THEATRE.JS INTEGRATION & TIMELINE KEYFRAMED OBJECTS
+         * ============================================================================
+         */
+        const theatreProject = getProject('Cosmic Edutainment 3D', { state: defaultTheatreState });
+        const theatreSheet = theatreProject.sheet('Scene');
+
+        // 1. Earth Object (Rotasi bumi pada poros miringnya)
+        const earthTheatre = theatreSheet.object('Earth', {
+            rotation: types.compound({
+                x: types.number(0, { range: [-Math.PI * 2, Math.PI * 2] }),
+                y: types.number(0, { range: [-Math.PI * 4, Math.PI * 4] }),
+                z: types.number(0, { range: [-Math.PI * 2, Math.PI * 2] })
+            })
+        });
+        earthTheatre.onValuesChange(({ rotation }) => {
+            earthMesh.rotation.set(rotation.x, rotation.y, rotation.z);
+        });
+
+        // 2. Clouds Object (Pergerakan dan hanyutan awan kartun)
+        const cloudsTheatre = theatreSheet.object('Clouds', {
+            rotation: types.compound({
+                y: types.number(0, { range: [-Math.PI * 4, Math.PI * 4] })
+            })
+        });
+        cloudsTheatre.onValuesChange(({ rotation }) => {
+            cloudGroup.rotation.y = rotation.y;
+        });
+
+        // 3. Satellite Object (Orbit miring satelit LEO di sekeliling bumi)
+        const satelliteTheatre = theatreSheet.object('Satellite', {
+            position: types.compound({
+                x: types.number(0, { range: [-15, 15] }),
+                y: types.number(0, { range: [-15, 15] }),
+                z: types.number(0, { range: [-15, 15] })
+            }),
+            rotation: types.compound({
+                x: types.number(0, { range: [-Math.PI * 2, Math.PI * 2] }),
+                y: types.number(0, { range: [-Math.PI * 2, Math.PI * 2] }),
+                z: types.number(0, { range: [-Math.PI * 2, Math.PI * 2] })
+            })
+        });
+        satelliteTheatre.onValuesChange(({ position, rotation }) => {
+            satelliteObj.group.position.set(position.x, position.y, position.z);
+            satelliteObj.group.rotation.set(rotation.x, rotation.y, rotation.z);
+        });
+
+        // 4. Moon Object (Orbit lunar dekat dengan rotasi terkunci / tidal lock)
+        const moonTheatre = theatreSheet.object('Moon', {
+            position: types.compound({
+                x: types.number(0, { range: [-20, 20] }),
+                y: types.number(0, { range: [-20, 20] }),
+                z: types.number(0, { range: [-20, 20] })
+            }),
+            rotation: types.compound({
+                x: types.number(0, { range: [-Math.PI * 2, Math.PI * 2] }),
+                y: types.number(0, { range: [-Math.PI * 2, Math.PI * 2] }),
+                z: types.number(0, { range: [-Math.PI * 2, Math.PI * 2] })
+            })
+        });
+        moonTheatre.onValuesChange(({ position, rotation }) => {
+            moonMesh.position.set(position.x, position.y, position.z);
+            moonMesh.rotation.set(rotation.x, rotation.y, rotation.z);
+        });
+
+        // 5. Astronaut Object (Astronot Chibi melayang di gravitasi nol & animasi anggota badan)
+        const astronautTheatre = theatreSheet.object('Astronaut', {
+            position: types.compound({
+                x: types.number(astronautBasePos.x, { range: [-15, 15] }),
+                y: types.number(astronautBasePos.y, { range: [-15, 15] }),
+                z: types.number(astronautBasePos.z, { range: [-15, 15] })
+            }),
+            rotation: types.compound({
+                y: types.number(0, { range: [-Math.PI * 2, Math.PI * 2] }),
+                z: types.number(0, { range: [-Math.PI * 2, Math.PI * 2] })
+            }),
+            headRotationY: types.number(0, { range: [-1, 1] }),
+            leftArmZ: types.number(0, { range: [-1.5, 1.5] }),
+            rightArmZ: types.number(0, { range: [-1.5, 1.5] }),
+            leftLegX: types.number(0.25, { range: [-1.5, 1.5] }),
+            rightLegX: types.number(-0.35, { range: [-1.5, 1.5] })
+        });
+        astronautTheatre.onValuesChange((vals) => {
+            astronautObj.group.position.set(vals.position.x, vals.position.y, vals.position.z);
+            astronautObj.group.rotation.y = vals.rotation.y;
+            astronautObj.group.rotation.z = vals.rotation.z;
+            astronautObj.headGroup.rotation.y = vals.headRotationY;
+            astronautObj.leftArmGroup.rotation.z = vals.leftArmZ;
+            astronautObj.rightArmGroup.rotation.z = vals.rightArmZ;
+            astronautObj.leftLegGroup.rotation.x = vals.leftLegX;
+            astronautObj.rightLegGroup.rotation.x = vals.rightLegX;
+        });
+
+        // Jalankan timeline sequence Theatre.js secara looping otomatis
+        theatreSheet.sequence.play({ iterationCount: Infinity, range: [0, 12] });
+
+        // Seleksikan sheet ke Studio agar timeline internal Theatre.js juga langsung aktif
+        try {
+            studio.setSelection([theatreSheet]);
+        } catch (e) {
+            console.warn('Theatre Studio selection initialized:', e);
+        }
+
+        /**
+         * ============================================================================
+         * 8D. BOTTOM MASTER TIMELINE STUDIO CONTROLLER
+         * ============================================================================
+         */
+        const SEQUENCE_DURATION = 12; // 12 detik
+        const TOTAL_FRAMES = 360; // 30 fps * 12 detik
+
+        const timeDisplay = document.getElementById('time-display');
+        const frameDisplay = document.getElementById('frame-display');
+        const rulerContainer = document.getElementById('ruler-container');
+        const tracksWrapper = document.getElementById('tracks-wrapper');
+        const playheadLine = document.getElementById('timeline-playhead-line');
+        const timelineTracksArea = document.getElementById('timeline-tracks-area');
+        const toggleTimelineCollapseBtn = document.getElementById('toggle-timeline-collapse');
+
+        const btnRewind = document.getElementById('btn-timeline-rewind');
+        const btnEnd = document.getElementById('btn-timeline-end');
+        const btnPrevKf = document.getElementById('btn-timeline-prev-kf');
+        const btnNextKf = document.getElementById('btn-timeline-next-kf');
+
+        // Keyframe timestamp mapping untuk masing-masing objek
+        const keyframeMap = {
+            Earth: [0, 6, 12],
+            Clouds: [0, 6, 12],
+            Satellite: [0, 1.5, 3, 4.5, 6, 7.5, 9, 10.5, 12],
+            Moon: [0, 1.5, 3, 4.5, 6, 7.5, 9, 10.5, 12],
+            Astronaut: [0, 1.5, 3, 4.5, 6, 7.5, 9, 10.5, 12]
+        };
+
+        const allKeyframeTimes = [...new Set(Object.values(keyframeMap).flat())].sort((a, b) => a - b);
+
+        // 1. Gambar ruler skala detik dan frame
+        function buildRuler() {
+            rulerContainer.innerHTML = '';
+            for (let s = 0; s <= SEQUENCE_DURATION; s++) {
+                const pct = (s / SEQUENCE_DURATION) * 100;
+                const tick = document.createElement('div');
+                tick.className = 'absolute top-0 bottom-0 flex flex-col items-center pointer-events-none';
+                tick.style.left = `${pct}%`;
+                tick.style.transform = 'translateX(-50%)';
+
+                tick.innerHTML = `
+                    <div class="h-2 w-0.5 bg-white/40"></div>
+                    <span class="text-[9px] text-indigo-200/80 font-mono select-none">${s}s</span>
+                `;
+                rulerContainer.appendChild(tick);
+
+                if (s < SEQUENCE_DURATION) {
+                    const subTick = document.createElement('div');
+                    subTick.className = 'absolute top-0 h-1 w-0.5 bg-white/20 pointer-events-none';
+                    subTick.style.left = `${((s + 0.5) / SEQUENCE_DURATION) * 100}%`;
+                    rulerContainer.appendChild(subTick);
+                }
+            }
+        }
+        buildRuler();
+
+        // 2. Pasang diamond keyframe interaktif pada tiap track lane
+        function populateKeyframes() {
+            Object.entries(keyframeMap).forEach(([objName, times]) => {
+                const lane = document.querySelector(`.track-lane[data-object="${objName}"]`);
+                if (!lane) return;
+                lane.innerHTML = '';
+
+                times.forEach(t => {
+                    const pct = (t / SEQUENCE_DURATION) * 100;
+                    const diamond = document.createElement('div');
+                    diamond.className = 'keyframe-diamond';
+                    diamond.style.left = `${pct}%`;
+                    const frame = Math.round(t * 30);
+                    diamond.title = `${objName} Keyframe: ${t.toFixed(1)}s (Frame ${frame})`;
+
+                    diamond.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        seekTimeline(t);
+                    });
+
+                    lane.appendChild(diamond);
+                });
+            });
+        }
+        populateKeyframes();
+
+        // 3. Highlight dan seleksi objek ketika baris track diklik
+        const trackObjectsMap = {
+            Earth: earthTheatre,
+            Clouds: cloudsTheatre,
+            Satellite: satelliteTheatre,
+            Moon: moonTheatre,
+            Astronaut: astronautTheatre
+        };
+
+        document.querySelectorAll('.track-row').forEach(row => {
+            row.addEventListener('click', () => {
+                const objName = row.dataset.object;
+                const theatreObj = trackObjectsMap[objName];
+                if (theatreObj) {
+                    try {
+                        studio.setSelection([theatreSheet, theatreObj]);
+                    } catch (err) {}
+                }
+            });
+        });
+
+        // 4. Update posisi playhead dan label waktu
+        function updatePlayheadUI(time) {
+            const clamped = Math.max(0, Math.min(SEQUENCE_DURATION, time));
+            const pct = (clamped / SEQUENCE_DURATION);
+
+            const sampleLane = document.querySelector('.track-lane');
+            if (sampleLane && rulerContainer && tracksWrapper) {
+                const laneRect = sampleLane.getBoundingClientRect();
+                const wrapperRect = tracksWrapper.getBoundingClientRect();
+                const laneOffsetLeft = laneRect.left - wrapperRect.left;
+                const playheadX = laneOffsetLeft + (pct * laneRect.width);
+                playheadLine.style.left = `${playheadX}px`;
+            }
+
+            const frame = Math.round(clamped * 30);
+            const secStr = clamped < 10 ? `0${clamped.toFixed(2)}` : clamped.toFixed(2);
+            timeDisplay.textContent = `${secStr}s / 12.00s`;
+            if (frameDisplay) {
+                frameDisplay.textContent = `FR ${frame} / 360`;
+            }
+        }
+
+        // 5. Seek / Scrubbing
+        let isScrubbing = false;
+
+        function seekTimeline(time) {
+            const clamped = Math.max(0, Math.min(SEQUENCE_DURATION, time));
+            theatreSheet.sequence.position = clamped;
+            updatePlayheadUI(clamped);
+        }
+
+        function handleScrub(e) {
+            const sampleLane = document.querySelector('.track-lane');
+            if (!sampleLane) return;
+            const rect = sampleLane.getBoundingClientRect();
+            const relX = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
+            const targetTime = (relX / rect.width) * SEQUENCE_DURATION;
+            seekTimeline(targetTime);
+        }
+
+        rulerContainer.addEventListener('pointerdown', (e) => {
+            isScrubbing = true;
+            handleScrub(e);
+            const onMove = (ev) => handleScrub(ev);
+            const onUp = () => {
+                isScrubbing = false;
+                window.removeEventListener('pointermove', onMove);
+                window.removeEventListener('pointerup', onUp);
+            };
+            window.addEventListener('pointermove', onMove);
+            window.addEventListener('pointerup', onUp);
+        });
+
+        document.querySelectorAll('.track-lane').forEach(lane => {
+            lane.addEventListener('pointerdown', (e) => {
+                if (e.target.classList.contains('keyframe-diamond')) return;
+                isScrubbing = true;
+                handleScrub(e);
+                const onMove = (ev) => handleScrub(ev);
+                const onUp = () => {
+                    isScrubbing = false;
+                    window.removeEventListener('pointermove', onMove);
+                    window.removeEventListener('pointerup', onUp);
+                };
+                window.addEventListener('pointermove', onMove);
+                window.addEventListener('pointerup', onUp);
+            });
+        });
+
+        // 6. Tombol-tombol navigasi playhead
+        btnRewind.addEventListener('click', () => seekTimeline(0));
+        btnEnd.addEventListener('click', () => seekTimeline(SEQUENCE_DURATION));
+
+        btnPrevKf.addEventListener('click', () => {
+            const cur = theatreSheet.sequence.position;
+            const prev = allKeyframeTimes.slice().reverse().find(t => t < cur - 0.05);
+            seekTimeline(prev !== undefined ? prev : 0);
+        });
+
+        btnNextKf.addEventListener('click', () => {
+            const cur = theatreSheet.sequence.position;
+            const next = allKeyframeTimes.find(t => t > cur + 0.05);
+            seekTimeline(next !== undefined ? next : SEQUENCE_DURATION);
+        });
+
+        // 7. Collapse / Expand Tracks Panel
+        let isTimelineCollapsed = false;
+        toggleTimelineCollapseBtn.addEventListener('click', () => {
+            isTimelineCollapsed = !isTimelineCollapsed;
+            if (isTimelineCollapsed) {
+                timelineTracksArea.classList.add('hidden');
+                toggleTimelineCollapseBtn.textContent = '▲';
+            } else {
+                timelineTracksArea.classList.remove('hidden');
+                toggleTimelineCollapseBtn.textContent = '▼';
+            }
+        });
+
+        /**
+         * ============================================================================
          * 9. INTERACTIVE EDUTAINMENT UI CONTROLS & CAMERA PRESETS
          * ============================================================================
          */
@@ -1197,6 +1647,7 @@
         const btnMoon = document.getElementById('btn-moon');
         const toggleOrbitsBtn = document.getElementById('toggle-orbits');
         const toggleRotateBtn = document.getElementById('toggle-rotate');
+        const toggleTheatreStudioBtn = document.getElementById('toggle-theatre-studio');
 
         let targetCameraPos = new THREE.Vector3(0, 7.2, 17.5);
         let targetLookAt = new THREE.Vector3(0, 0, 0);
@@ -1280,6 +1731,39 @@
             toggleRotateBtn.style.opacity = controls.autoRotate ? '1' : '0.45';
         });
 
+        toggleTheatreStudioBtn.addEventListener('click', () => {
+            if (studio.ui.isHidden) {
+                studio.ui.restore();
+                toggleTheatreStudioBtn.textContent = 'Hide Timeline';
+            } else {
+                studio.ui.hide();
+                toggleTheatreStudioBtn.textContent = 'Show Timeline';
+            }
+        });
+
+        let isSequencePlaying = true;
+        const togglePlayBtn = document.getElementById('toggle-play-sequence');
+        const playIcon = document.getElementById('play-icon');
+        const playText = document.getElementById('play-text');
+
+        togglePlayBtn.addEventListener('click', () => {
+            if (isSequencePlaying) {
+                theatreSheet.sequence.pause();
+                isSequencePlaying = false;
+                playIcon.textContent = '▶';
+                playText.textContent = 'Play';
+                togglePlayBtn.classList.remove('bg-[#10b981]/20', 'text-[#6ee7b7]', 'border-[#10b981]/40');
+                togglePlayBtn.classList.add('bg-white/10', 'text-indigo-200', 'border-white/20');
+            } else {
+                theatreSheet.sequence.play({ iterationCount: Infinity, range: [0, 12] });
+                isSequencePlaying = true;
+                playIcon.textContent = '⏸';
+                playText.textContent = 'Pause';
+                togglePlayBtn.classList.remove('bg-white/10', 'text-indigo-200', 'border-white/20');
+                togglePlayBtn.classList.add('bg-[#10b981]/20', 'text-[#6ee7b7]', 'border-[#10b981]/40');
+            }
+        });
+
         // Light Beam Intensity & Position Sliders
         const sliderIntensity = document.getElementById('slider-intensity');
         const sliderLightX = document.getElementById('slider-light-x');
@@ -1348,69 +1832,32 @@
         function animate() {
             requestAnimationFrame(animate);
 
-            const dt = clock.getDelta();
             const elapsed = clock.getElapsedTime();
 
-            // 1. Gentle Earth rotation & slightly faster cloud drift
-            earthMesh.rotation.y += dt * 0.22;
-            cloudGroup.rotation.y += dt * 0.29;
-
-            // 2. Update Artificial Satellite along its close tilted Low Earth Orbit
-            satelliteConfig.angle += dt * satelliteConfig.speed;
-            const satPos = new THREE.Vector3(
-                Math.cos(satelliteConfig.angle) * satelliteConfig.radius,
-                0,
-                Math.sin(satelliteConfig.angle) * satelliteConfig.radius
-            ).applyEuler(satEuler);
-
-            satelliteObj.group.position.copy(satPos);
-            satelliteObj.group.lookAt(0, 0, 0);
-            satelliteObj.group.rotateX(-Math.PI / 2);
-
+            // 1. Sinyal denyut pemancar satelit (beacon pulse ring)
             const pulse = 1 + 0.55 * ((elapsed * 1.8) % 1);
             satelliteObj.pulseRing.scale.setScalar(pulse);
             satelliteObj.pulseRing.material.opacity = 1 - ((elapsed * 1.8) % 1);
 
-            // 2B. Cute & Cool Astronaut floating in place with gentle zero-G bobbing
-            astronautObj.group.position.set(
-                astronautBasePos.x + Math.cos(elapsed * 1.1) * 0.14,
-                astronautBasePos.y + Math.sin(elapsed * 2.1) * 0.22,
-                astronautBasePos.z + Math.sin(elapsed * 1.3) * 0.14
-            );
-            astronautObj.group.lookAt(camera.position);
-            astronautObj.group.rotation.z += Math.sin(elapsed * 1.5) * 0.14;
-
-            astronautObj.headGroup.rotation.y = Math.sin(elapsed * 2.0) * 0.22;
-            astronautObj.leftArmGroup.rotation.z = Math.sin(elapsed * 2.8) * 0.25;
-            astronautObj.rightArmGroup.rotation.z = -Math.sin(elapsed * 2.8) * 0.25;
-            astronautObj.leftLegGroup.rotation.x = 0.25 + Math.cos(elapsed * 2.4) * 0.18;
-            astronautObj.rightLegGroup.rotation.x = -0.35 - Math.cos(elapsed * 2.4) * 0.18;
-
-            // 3. Update Moon along its close dotted orbit & keep tidally locked to Earth
-            moonConfig.angle += dt * moonConfig.speed;
-            const moonPos = new THREE.Vector3(
-                Math.cos(moonConfig.angle) * moonConfig.orbitRadius,
-                0,
-                Math.sin(moonConfig.angle) * moonConfig.orbitRadius
-            ).applyEuler(moonEuler);
-
-            moonMesh.position.copy(moonPos);
-            moonMesh.lookAt(0, 0, 0);
-
-            // 4. Twinkle 4-point cosmic sparkle stars
+            // 2. Kelap-kelip 4-point cosmic sparkle stars
             sparkleSprites.forEach(sp => {
                 const { baseScale, phase, speed } = sp.userData;
                 const twinkle = 0.72 + 0.38 * Math.sin(elapsed * speed + phase);
                 sp.scale.set(baseScale * twinkle, baseScale * twinkle, 1);
             });
 
-            // 5. Smooth camera preset interpolation
+            // 3. Transisi halus posisi kamera saat memilih preset
             if (isTransitioningCamera) {
                 camera.position.lerp(targetCameraPos, 0.06);
                 controls.target.lerp(targetLookAt, 0.06);
                 if (camera.position.distanceTo(targetCameraPos) < 0.08) {
                     isTransitioningCamera = false;
                 }
+            }
+
+            // 4. Sinkronkan jarum playhead timeline dengan posisi sequence Theatre.js
+            if (!isScrubbing) {
+                updatePlayheadUI(theatreSheet.sequence.position);
             }
 
             controls.update();
