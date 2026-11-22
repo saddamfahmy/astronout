@@ -945,22 +945,42 @@
                 jointMaterial
             );
             let endPart;
+            let footPivot = null;
             if (isFoot) {
                 endPart = new THREE.Group();
-                addBvhOutlinedMesh(
+                const hingePosition = new THREE.Vector3(0, 0.02, 0.02);
+                const hinge = addBvhOutlinedMesh(
                     endPart,
                     new THREE.SphereGeometry(0.26, 20, 16),
                     suitMaterial
-                ).position.set(0, -0.12, 0.12);
-                const toe = endPart.children[0];
+                );
+                hinge.scale.set(0.68, 0.65, 0.6);
+                hinge.position.copy(hingePosition);
+                footPivot = new THREE.Group();
+                footPivot.position.copy(hingePosition);
+                endPart.add(footPivot);
+                const toe = addBvhOutlinedMesh(
+                    footPivot,
+                    new THREE.SphereGeometry(0.26, 20, 16),
+                    suitMaterial
+                );
+                toe.position.set(
+                    0,
+                    -0.12 - hingePosition.y,
+                    0.12 - hingePosition.z
+                );
                 toe.scale.set(1, 0.72, 1.2);
                 const sole = addBvhOutlinedMesh(
-                    endPart,
+                    footPivot,
                     new THREE.CylinderGeometry(0.21, 0.23, 0.09, 24),
                     makeToonMat(0xe6e8f8, { map: suitFabricTexture })
                 );
                 sole.scale.set(1, 1, 1.18);
-                sole.position.set(0, -0.25, 0.09);
+                sole.position.set(
+                    0,
+                    -0.25 - hingePosition.y,
+                    0.09 - hingePosition.z
+                );
                 bvhLimbGroup.add(endPart);
             } else {
                 endPart = new THREE.Group();
@@ -980,7 +1000,7 @@
                 bvhLimbGroup.add(endPart);
             }
 
-            return { mesh, outline, rootJoint, bendJoint, endPart, radius, isFoot };
+            return { mesh, outline, rootJoint, bendJoint, endPart, footPivot, radius, isFoot };
         }
 
         function buildBvhLimbVisuals() {
@@ -1060,7 +1080,8 @@
                     ? visualFootDirection.clone().normalize()
                     : new THREE.Vector3(0, 0, 1);
                 visual.endPart.position.copy(end).addScaledVector(footDirection, -0.08);
-                visual.endPart.quaternion.setFromUnitVectors(
+                visual.endPart.quaternion.identity();
+                visual.footPivot.quaternion.setFromUnitVectors(
                     new THREE.Vector3(0, 0, 1),
                     footDirection
                 );

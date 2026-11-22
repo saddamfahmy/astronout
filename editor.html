@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cosmic Edutainment 3D — Earth, Moon & Satellite</title>
+    <!-- Tailwind CSS for sleek edutainment UI -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk for bold explainer typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #1c103b;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        #canvas-container {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+        }
+        /* Custom pill badge glow and glassmorphism */
+        .edutainment-card {
+            background: rgba(36, 20, 74, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 12px 32px rgba(13, 6, 36, 0.45);
+        }
+        .btn-pill {
+            transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .btn-pill:hover {
+            transform: translateY(-2px);
+        }
+        .btn-pill:active {
+            transform: scale(0.95);
+        }
+        .btn-active {
+            background: linear-gradient(135deg, #ff5e9c 0%, #ff8a5b 100%);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 6px 18px rgba(255, 94, 156, 0.4);
+        }
+        /* Custom edutainment range slider styling */
+        input[type="range"].cosmic-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.18);
+            outline: none;
+        }
+        input[type="range"].cosmic-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #ffd147;
+            border: 2px solid #000000;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(255, 209, 71, 0.6);
+        }
+        input[type="range"].cosmic-slider::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #ffd147;
+            border: 2px solid #000000;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(255, 209, 71, 0.6);
+        }
+    </style>
+
+    <!-- Import Map for Three.js & Addons via ES Modules CDN -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+    <!-- 3D WebGL Viewport Container -->
+    <div id="canvas-container"></div>
+
+    <!-- Left-Side Light Position & Beam Controls -->
+    <aside class="fixed top-4 left-4 sm:top-6 sm:left-6 z-10 edutainment-card rounded-2xl p-3.5 sm:p-4 text-white w-[215px] sm:w-[250px]">
+        <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#ffd147]/25 text-[#ffe07d] border border-[#ffd147]/40">
+                LIGHT SOURCE
+            </span>
+            <span class="text-xs font-bold text-[#ffd147]">☀</span>
+        </div>
+
+        <div class="space-y-2.5 text-xs">
+            <div>
+                <div class="flex justify-between font-bold text-indigo-100 mb-1">
+                    <span>Sorotan (Intensity)</span>
+                    <span id="val-intensity" class="text-[#ffd147]">2.2</span>
+                </div>
+                <input id="slider-intensity" type="range" min="0.2" max="4.5" step="0.1" value="2.2" class="cosmic-slider w-full" />
+            </div>
+
+            <div>
+                <div class="flex justify-between font-bold text-indigo-100 mb-1">
+                    <span>Geser X (Kiri - Kanan)</span>
+                    <span id="val-light-x" class="text-[#7dd3fc]">7.5</span>
+                </div>
+                <input id="slider-light-x" type="range" min="-14" max="14" step="0.5" value="7.5" class="cosmic-slider w-full" />
+            </div>
+
+            <div>
+                <div class="flex justify-between font-bold text-indigo-100 mb-1">
+                    <span>Geser Y (Bawah - Atas)</span>
+                    <span id="val-light-y" class="text-[#7dd3fc]">6.0</span>
+                </div>
+                <input id="slider-light-y" type="range" min="-12" max="12" step="0.5" value="6.0" class="cosmic-slider w-full" />
+            </div>
+
+            <div>
+                <div class="flex justify-between font-bold text-indigo-100 mb-1">
+                    <span>Geser Z (Belakang - Depan)</span>
+                    <span id="val-light-z" class="text-[#7dd3fc]">8.0</span>
+                </div>
+                <input id="slider-light-z" type="range" min="-14" max="14" step="0.5" value="8.0" class="cosmic-slider w-full" />
+            </div>
+
+            <button id="btn-reset-light" class="btn-pill w-full mt-1 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white border border-white/15 cursor-pointer">
+                Reset Posisi Lampu
+            </button>
+        </div>
+    </aside>
+
+    <!-- Top-Right Info Callout Pill (Dynamic Selection / Fact Card) -->
+    <aside id="info-panel" class="fixed top-4 right-4 sm:top-6 sm:right-6 z-10 edutainment-card rounded-2xl p-3.5 sm:p-4 text-white max-w-[210px] sm:max-w-[260px] transition-all duration-300">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span id="info-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#38bdf8]/25 text-[#7dd3fc] border border-[#38bdf8]/40">
+                EARTH SYSTEM
+            </span>
+            <span class="w-5 h-5 rounded-full bg-emerald-400/20 border border-emerald-400/50 flex items-center justify-center text-emerald-300 text-xs font-bold">
+                ✦
+            </span>
+        </div>
+        <h2 id="info-title" class="text-base sm:text-lg font-extrabold text-white">Close Orbit View</h2>
+        <p id="info-desc" class="text-[11px] sm:text-xs text-indigo-100/80 mt-1 leading-relaxed">
+            Stylized toon Earth with fluffy clouds, paired closely with a low-orbit communications satellite and the cratered Moon.
+        </p>
+    </aside>
+
+    <!-- Bottom Floating Control Bar -->
+    <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 z-10 w-[94vw] max-w-2xl">
+        <div class="edutainment-card rounded-3xl p-2 sm:p-2.5 flex flex-wrap items-center justify-between gap-2">
+            <!-- Camera Focus Presets -->
+            <div class="flex items-center gap-1.5 flex-wrap">
+                <button id="btn-overview" class="btn-pill btn-active px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold border border-white/10 cursor-pointer">
+                    Overview
+                </button>
+                <button id="btn-satellite" class="btn-pill px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold text-indigo-100 hover:bg-white/10 border border-white/10 cursor-pointer">
+                    Earth & Satellite
+                </button>
+                <button id="btn-astronaut" class="btn-pill px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold text-indigo-100 hover:bg-white/10 border border-white/10 cursor-pointer">
+                    Astronaut
+                </button>
+                <button id="btn-moon" class="btn-pill px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold text-indigo-100 hover:bg-white/10 border border-white/10 cursor-pointer">
+                    Moon View
+                </button>
+            </div>
+
+            <!-- Visual Toggles -->
+            <div class="flex items-center gap-1.5 ml-auto">
+                <button id="toggle-orbits" class="btn-pill px-3 py-2 rounded-2xl text-xs font-bold bg-[#38bdf8]/20 text-[#7dd3fc] border border-[#38bdf8]/40 cursor-pointer flex items-center gap-1.5" title="Toggle Dotted Orbit Paths">
+                    <span class="w-2 h-2 rounded-full bg-[#38bdf8]"></span>
+                    <span>Orbits</span>
+                </button>
+                <button id="toggle-rotate" class="btn-pill px-3 py-2 rounded-2xl text-xs font-bold bg-[#ffd147]/20 text-[#ffe07d] border border-[#ffd147]/40 cursor-pointer flex items-center gap-1.5" title="Toggle Auto Rotation">
+                    <span class="w-2 h-2 rounded-full bg-[#ffd147]"></span>
+                    <span>Auto-Spin</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+        /**
+         * ============================================================================
+         * 1. SCENE, CAMERA & RENDERER INITIALIZATION
+         * ============================================================================
+         */
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x211247, 0.0085);
+
+        const camera = new THREE.PerspectiveCamera(
+            45,
+            window.innerWidth / window.innerHeight,
+            0.1,
+            500
+        );
+        camera.position.set(0, 7.2, 17.5);
+
+        const renderer = new THREE.WebGLRenderer({
+            antialias: true,
+            powerPreference: 'high-performance'
+        });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.NoToneMapping; // Keep vibrant flat/toon explainer colors crisp
+        container.appendChild(renderer.domElement);
+
+        // Smooth OrbitControls for mouse & touch navigation
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.06;
+        controls.minDistance = 6.0;
+        controls.maxDistance = 42;
+        controls.maxPolarAngle = Math.PI * 0.88;
+        controls.autoRotate = true;
+        controls.autoRotateSpeed = 0.65;
+
+        /**
+         * ============================================================================
+         * 2. PROCEDURAL TEXTURES & TOON GRADIENT MAP
+         * ============================================================================
+         */
+        function createToonGradientMap(steps = 4) {
+            const data = new Uint8Array(steps);
+            for (let i = 0; i < steps; i++) {
+                data[i] = Math.round(((i + 1) / steps) * 255);
+            }
+            const texture = new THREE.DataTexture(data, steps, 1, THREE.RedFormat);
+            texture.minFilter = THREE.NearestFilter;
+            texture.magFilter = THREE.NearestFilter;
+            texture.needsUpdate = true;
+            return texture;
+        }
+
+        const toonGradient = createToonGradientMap(4);
+
+        /**
+         * Generates a crisp, flat-vector style Earth texture with a uniform ocean color,
+         * smooth rounded continents (no sharp triangles or stray green dots), and polar caps.
+         */
+        function createEarthTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 1024;
+            canvas.height = 512;
+            const ctx = canvas.getContext('2d');
+
+            // 1. Uniform vibrant ocean base (single consistent color across the globe)
+            ctx.fillStyle = '#0ea5e9';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Helper to draw smooth, organic rounded continents using Chaikin's corner-cutting algorithm
+            // so there are zero sharp triangles or stray green dots
+            function drawSmoothContinent(points, fillColor, shadowColor) {
+                let smoothPts = points.map(p => [...p]);
+                for (let iter = 0; iter < 3; iter++) {
+                    const nextPts = [];
+                    for (let i = 0; i < smoothPts.length; i++) {
+                        const p0 = smoothPts[i];
+                        const p1 = smoothPts[(i + 1) % smoothPts.length];
+                        nextPts.push([0.75 * p0[0] + 0.25 * p1[0], 0.75 * p0[1] + 0.25 * p1[1]]);
+                        nextPts.push([0.25 * p0[0] + 0.75 * p1[0], 0.25 * p0[1] + 0.75 * p1[1]]);
+                    }
+                    smoothPts = nextPts;
+                }
+
+                function tracePath(offsetY = 0) {
+                    ctx.beginPath();
+                    smoothPts.forEach((pt, idx) => {
+                        if (idx === 0) ctx.moveTo(pt[0], pt[1] + offsetY);
+                        else ctx.lineTo(pt[0], pt[1] + offsetY);
+                    });
+                    ctx.closePath();
+                }
+
+                ctx.fillStyle = shadowColor;
+                tracePath(7);
+                ctx.fill();
+
+                ctx.fillStyle = fillColor;
+                tracePath(0);
+                ctx.fill();
+
+                ctx.strokeStyle = '#000000';
+                ctx.lineWidth = 4;
+                ctx.stroke();
+            }
+
+            drawSmoothContinent([
+                [150, 110], [230, 100], [260, 155], [225, 210],
+                [260, 265], [295, 325], [260, 395], [215, 405],
+                [195, 320], [160, 245], [125, 175]
+            ], '#34d399', '#059669');
+
+            drawSmoothContinent([
+                [475, 105], [630, 92], [745, 125], [775, 195],
+                [705, 240], [640, 228], [615, 305], [575, 380],
+                [515, 370], [495, 280], [445, 230], [440, 155]
+            ], '#4ade80', '#16a34a');
+
+            drawSmoothContinent([
+                [780, 300], [855, 292], [880, 342], [835, 380], [770, 358]
+            ], '#2dd4bf', '#0d9488');
+
+            ctx.fillStyle = '#f8fafc';
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(canvas.width, 0);
+            ctx.lineTo(canvas.width, 44);
+            for (let x = canvas.width; x >= 0; x -= 32) {
+                const wave = Math.sin((x / canvas.width) * Math.PI * 8) * 6;
+                ctx.lineTo(x, 42 + wave);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = '#000000';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(0, canvas.height);
+            ctx.lineTo(canvas.width, canvas.height);
+            ctx.lineTo(canvas.width, canvas.height - 42);
+            for (let x = canvas.width; x >= 0; x -= 32) {
+                const wave = Math.cos((x / canvas.width) * Math.PI * 8) * 6;
+                ctx.lineTo(x, canvas.height - 40 + wave);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.colorSpace = THREE.SRGBColorSpace;
+            tex.wrapS = THREE.RepeatWrapping;
+            tex.wrapT = THREE.ClampToEdgeWrapping;
+            return tex;
+        }
+
+        /**
+         * Generates a crisp solar-panel grid texture for the artificial satellite's wings.
+         */
+        function createSolarPanelTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 256;
+            canvas.height = 128;
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = '#0284c7';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = 'rgba(125, 211, 252, 0.25)';
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(130, 0);
+            ctx.lineTo(65, 128);
+            ctx.lineTo(0, 128);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.strokeStyle = '#7dd3fc';
+            ctx.lineWidth = 3;
+            const cols = 6;
+            const rows = 3;
+            for (let c = 1; c < cols; c++) {
+                const x = (c / cols) * canvas.width;
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, canvas.height);
+                ctx.stroke();
+            }
+            for (let r = 1; r < rows; r++) {
+                const y = (r / rows) * canvas.height;
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(canvas.width, y);
+                ctx.stroke();
+            }
+
+            ctx.strokeStyle = '#fde047';
+            ctx.lineWidth = 8;
+            ctx.strokeRect(4, 4, canvas.width - 8, canvas.height - 8);
+
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.colorSpace = THREE.SRGBColorSpace;
+            return tex;
+        }
+
+        /**
+         * Generates a soft 4-point sparkle star sprite texture for cosmic background stars.
+         */
+        function createSparkleTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 128;
+            canvas.height = 128;
+            const ctx = canvas.getContext('2d');
+            const c = 64;
+
+            const grad = ctx.createRadialGradient(c, c, 2, c, c, 54);
+            grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+            grad.addColorStop(0.35, 'rgba(200, 225, 255, 0.45)');
+            grad.addColorStop(1, 'rgba(200, 225, 255, 0)');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 128, 128);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.moveTo(c, 10);
+            ctx.quadraticCurveTo(c, c, 118, c);
+            ctx.quadraticCurveTo(c, c, c, 118);
+            ctx.quadraticCurveTo(c, c, 10, c);
+            ctx.quadraticCurveTo(c, c, c, 10);
+            ctx.closePath();
+            ctx.fill();
+
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.colorSpace = THREE.SRGBColorSpace;
+            return tex;
+        }
+
+        /**
+         * ============================================================================
+         * 3. LIGHTING SETUP (Vibrant Edutainment Key, Fill & Rim Lights)
+         * ============================================================================
+         */
+        const ambientLight = new THREE.HemisphereLight(0xb892ff, 0x2d165c, 1.35);
+        scene.add(ambientLight);
+
+        const keyLight = new THREE.DirectionalLight(0xfff5e4, 2.2);
+        keyLight.position.set(7.5, 6.0, 8.0);
+        scene.add(keyLight);
+
+        const rimLight = new THREE.DirectionalLight(0x38bdf8, 1.7);
+        rimLight.position.set(-18, 8, -14);
+        scene.add(rimLight);
+
+        const bottomRimLight = new THREE.DirectionalLight(0xff5e9c, 1.1);
+        bottomRimLight.position.set(0, -16, -8);
+        scene.add(bottomRimLight);
+
+        /**
+         * ============================================================================
+         * 4. COSMIC PURPLE-INDIGO SKY DOME & TWINKLING 4-POINT STARS
+         * ============================================================================
+         */
+        function createCosmicBackground() {
+            const skyGeo = new THREE.SphereGeometry(160, 32, 32);
+            const skyMat = new THREE.ShaderMaterial({
+                side: THREE.BackSide,
+                depthWrite: false,
+                uniforms: {
+                    topColor: { value: new THREE.Color(0x1b0e3d) },
+                    midColor: { value: new THREE.Color(0x351a6e) },
+                    bottomColor: { value: new THREE.Color(0x160b33) }
+                },
+                vertexShader: `
+                    varying vec3 vWorldPosition;
+                    void main() {
+                        vec4 worldPosition = modelMatrix * vec4(position, 1.0);
+                        vWorldPosition = worldPosition.xyz;
+                        gl_Position = projectionMatrix * viewMatrix * worldPosition;
+                    }
+                `,
+                fragmentShader: `
+                    uniform vec3 topColor;
+                    uniform vec3 midColor;
+                    uniform vec3 bottomColor;
+                    varying vec3 vWorldPosition;
+                    void main() {
+                        float h = normalize(vWorldPosition).y;
+                        vec3 col = mix(midColor, topColor, smoothstep(0.0, 0.75, h));
+                        col = mix(col, bottomColor, smoothstep(0.0, -0.75, h));
+                        gl_FragColor = vec4(col, 1.0);
+                    }
+                `
+            });
+            const skyDome = new THREE.Mesh(skyGeo, skyMat);
+            scene.add(skyDome);
+
+            const starCount = 750;
+            const starGeo = new THREE.BufferGeometry();
+            const starPositions = new Float32Array(starCount * 3);
+            const starColors = new Float32Array(starCount * 3);
+
+            const palette = [
+                new THREE.Color(0xffffff),
+                new THREE.Color(0x93c5fd),
+                new THREE.Color(0xf9a8d4),
+                new THREE.Color(0xfde047)
+            ];
+
+            for (let i = 0; i < starCount; i++) {
+                const r = 55 + Math.random() * 85;
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos(2 * Math.random() - 1);
+
+                starPositions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+                starPositions[i * 3 + 1] = r * Math.cos(phi);
+                starPositions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+
+                const c = palette[Math.floor(Math.random() * palette.length)];
+                starColors[i * 3] = c.r;
+                starColors[i * 3 + 1] = c.g;
+                starColors[i * 3 + 2] = c.b;
+            }
+
+            starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+            starGeo.setAttribute('color', new THREE.BufferAttribute(starColors, 3));
+
+            const starMat = new THREE.PointsMaterial({
+                size: 0.65,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.85
+            });
+            const starField = new THREE.Points(starGeo, starMat);
+            scene.add(starField);
+
+            const sparkleTex = createSparkleTexture();
+            const sparkles = [];
+            for (let i = 0; i < 42; i++) {
+                const mat = new THREE.SpriteMaterial({
+                    map: sparkleTex,
+                    color: i % 3 === 0 ? 0xffd147 : (i % 2 === 0 ? 0x7dd3fc : 0xffffff),
+                    transparent: true,
+                    opacity: 0.9,
+                    blending: THREE.AdditiveBlending
+                });
+                const sprite = new THREE.Sprite(mat);
+                const dist = 32 + Math.random() * 55;
+                const angle = Math.random() * Math.PI * 2;
+                const y = (Math.random() - 0.5) * 48;
+                sprite.position.set(Math.cos(angle) * dist, y, Math.sin(angle) * dist);
+                const baseScale = 1.1 + Math.random() * 1.6;
+                sprite.scale.set(baseScale, baseScale, 1);
+                sprite.userData = {
+                    baseScale,
+                    phase: Math.random() * Math.PI * 2,
+                    speed: 1.5 + Math.random() * 2.2
+                };
+                scene.add(sprite);
+                sparkles.push(sprite);
+            }
+
+            return sparkles;
+        }
+
+        const sparkleSprites = createCosmicBackground();
+
+        /**
+         * ============================================================================
+         * 5. HELPER: CLEAN BLACK CARTOON OUTLINE & DOTTED ORBIT BUILDER
+         * ============================================================================
+         */
+        function addToonOutline(mesh, scale = 1.045, color = 0x000000) {
+            const outlineMat = new THREE.MeshBasicMaterial({
+                color,
+                side: THREE.BackSide
+            });
+            const outlineMesh = new THREE.Mesh(mesh.geometry, outlineMat);
+            outlineMesh.scale.setScalar(scale);
+            mesh.add(outlineMesh);
+            return outlineMesh;
+        }
+
+        /**
+         * ============================================================================
+         * 5B. 3D CEL-SHADED LAMP MARKER (VISUAL ANCHOR FOR KEY LIGHT & BEAM)
+         * ============================================================================
+         */
+        function createInteractiveLampMarker() {
+            const lampGroup = new THREE.Group();
+
+            // Lamp hood / reflector housing
+            const hoodGeo = new THREE.CylinderGeometry(0.24, 0.48, 0.55, 16);
+            const hoodMat = new THREE.MeshToonMaterial({
+                color: 0xff5e9c,
+                gradientMap: toonGradient
+            });
+            const hoodMesh = new THREE.Mesh(hoodGeo, hoodMat);
+            hoodMesh.rotation.x = Math.PI / 2;
+            addToonOutline(hoodMesh, 1.08, 0x000000);
+            lampGroup.add(hoodMesh);
+
+            // Glowing bulb core
+            const bulbGeo = new THREE.SphereGeometry(0.32, 20, 16);
+            const bulbMat = new THREE.MeshBasicMaterial({
+                color: 0xffe066
+            });
+            const bulbMesh = new THREE.Mesh(bulbGeo, bulbMat);
+            bulbMesh.position.z = 0.25;
+            addToonOutline(bulbMesh, 1.09, 0x000000);
+            lampGroup.add(bulbMesh);
+
+            // Soft spotlight cone beam pointing toward origin (0,0,0)
+            const beamGeo = new THREE.ConeGeometry(1.75, 4.2, 24, 1, true);
+            const beamMat = new THREE.MeshBasicMaterial({
+                color: 0xffd147,
+                transparent: true,
+                opacity: 0.16,
+                side: THREE.DoubleSide,
+                depthWrite: false
+            });
+            const beamMesh = new THREE.Mesh(beamGeo, beamMat);
+            beamMesh.rotation.x = -Math.PI / 2;
+            beamMesh.position.z = 2.35;
+            lampGroup.add(beamMesh);
+
+            // Dashed guide line from lamp to scene center so light angle is crystal clear
+            const guideGeo = new THREE.BufferGeometry().setFromPoints([
+                new THREE.Vector3(0, 0, 0),
+                new THREE.Vector3(0, 0, 11)
+            ]);
+            const guideMat = new THREE.LineDashedMaterial({
+                color: 0xffd147,
+                dashSize: 0.28,
+                gapSize: 0.22,
+                transparent: true,
+                opacity: 0.65
+            });
+            const guideLine = new THREE.Line(guideGeo, guideMat);
+            guideLine.computeLineDistances();
+            lampGroup.add(guideLine);
+
+            lampGroup.position.copy(keyLight.position);
+            lampGroup.lookAt(0, 0, 0);
+            scene.add(lampGroup);
+
+            return { group: lampGroup, bulbMat, beamMat, guideLine };
+        }
+
+        const lampMarker = createInteractiveLampMarker();
+
+        const orbitLinesGroup = new THREE.Group();
+        scene.add(orbitLinesGroup);
+
+        function createDottedOrbit(radius, tiltX, tiltZ, accentColor) {
+            const points = [];
+            const segments = 128;
+            const euler = new THREE.Euler(tiltX, 0, tiltZ, 'XYZ');
+
+            for (let i = 0; i <= segments; i++) {
+                const theta = (i / segments) * Math.PI * 2;
+                const pt = new THREE.Vector3(
+                    Math.cos(theta) * radius,
+                    0,
+                    Math.sin(theta) * radius
+                ).applyEuler(euler);
+                points.push(pt);
+            }
+
+            const geometry = new THREE.BufferGeometry().setFromPoints(points);
+            const material = new THREE.LineDashedMaterial({
+                color: accentColor,
+                dashSize: 0.32,
+                gapSize: 0.28,
+                transparent: true,
+                opacity: 0.85
+            });
+            const line = new THREE.Line(geometry, material);
+            line.computeLineDistances();
+            orbitLinesGroup.add(line);
+            return line;
+        }
+
+        /**
+         * ============================================================================
+         * 6. FOCAL POINT: STYLIZED PLANET EARTH, FLUFFY 3D CLOUDS & ATMOSPHERE GLOW
+         * ============================================================================
+         */
+        const earthGroup = new THREE.Group();
+        earthGroup.rotation.z = THREE.MathUtils.degToRad(14);
+        scene.add(earthGroup);
+
+        const earthRadius = 3.1;
+        const earthGeo = new THREE.SphereGeometry(earthRadius, 64, 48);
+        const earthMat = new THREE.MeshBasicMaterial({
+            map: createEarthTexture()
+        });
+        const earthMesh = new THREE.Mesh(earthGeo, earthMat);
+        earthGroup.add(earthMesh);
+
+        addToonOutline(earthMesh, 1.032, 0x000000);
+
+        const atmoGeo = new THREE.SphereGeometry(earthRadius * 1.075, 48, 36);
+        const atmoMat = new THREE.MeshBasicMaterial({
+            color: 0x38bdf8,
+            transparent: true,
+            opacity: 0.22,
+            side: THREE.BackSide
+        });
+        earthGroup.add(new THREE.Mesh(atmoGeo, atmoMat));
+
+        const cloudGroup = new THREE.Group();
+        earthGroup.add(cloudGroup);
+
+        const cloudMat = new THREE.MeshToonMaterial({
+            color: 0xffffff,
+            gradientMap: toonGradient
+        });
+
+        function createCloudCluster(latDeg, lonDeg, scale = 1) {
+            const cluster = new THREE.Group();
+            const puffs = [
+                { x: 0, y: 0, z: 0, r: 0.34 },
+                { x: 0.28, y: -0.04, z: 0.06, r: 0.26 },
+                { x: -0.27, y: -0.05, z: 0.04, r: 0.25 },
+                { x: 0.12, y: 0.12, z: -0.08, r: 0.22 }
+            ];
+
+            puffs.forEach(p => {
+                const puffGeo = new THREE.SphereGeometry(p.r, 20, 16);
+                const puffMesh = new THREE.Mesh(puffGeo, cloudMat);
+                puffMesh.position.set(p.x, p.y, p.z);
+                addToonOutline(puffMesh, 1.065, 0x000000);
+                cluster.add(puffMesh);
+            });
+
+            const phi = THREE.MathUtils.degToRad(90 - latDeg);
+            const theta = THREE.MathUtils.degToRad(lonDeg);
+            const r = earthRadius + 0.18;
+
+            const pos = new THREE.Vector3(
+                r * Math.sin(phi) * Math.cos(theta),
+                r * Math.cos(phi),
+                r * Math.sin(phi) * Math.sin(theta)
+            );
+            cluster.position.copy(pos);
+            cluster.lookAt(pos.clone().multiplyScalar(2));
+            cluster.scale.setScalar(scale);
+            cloudGroup.add(cluster);
+        }
+
+        createCloudCluster(24, 20, 1.05);
+        createCloudCluster(-18, 75, 0.95);
+        createCloudCluster(35, 145, 1.1);
+        createCloudCluster(-28, 210, 0.9);
+        createCloudCluster(12, 285, 1.0);
+        createCloudCluster(-8, 340, 0.85);
+
+        /**
+         * ============================================================================
+         * 7. NEARBY STYLIZED ARTIFICIAL SATELLITE (LOW EARTH ORBIT)
+         * ============================================================================
+         */
+        const satelliteConfig = {
+            radius: 4.55,
+            tiltX: THREE.MathUtils.degToRad(26),
+            tiltZ: THREE.MathUtils.degToRad(-18),
+            speed: 0.72,
+            angle: 0.65
+        };
+
+        createDottedOrbit(
+            satelliteConfig.radius,
+            satelliteConfig.tiltX,
+            satelliteConfig.tiltZ,
+            0x38bdf8
+        );
+
+        function createStylizedSatellite() {
+            const satGroup = new THREE.Group();
+
+            const bodyGeo = new THREE.CylinderGeometry(0.32, 0.32, 0.72, 12);
+            const bodyMat = new THREE.MeshToonMaterial({
+                color: 0xffd147,
+                gradientMap: toonGradient
+            });
+            const bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
+            addToonOutline(bodyMesh, 1.075, 0x000000);
+            satGroup.add(bodyMesh);
+
+            const capGeo = new THREE.CylinderGeometry(0.35, 0.35, 0.1, 12);
+            const capMat = new THREE.MeshToonMaterial({
+                color: 0xa78bfa,
+                gradientMap: toonGradient
+            });
+            const topCap = new THREE.Mesh(capGeo, capMat);
+            topCap.position.y = 0.36;
+            addToonOutline(topCap, 1.075, 0x000000);
+            satGroup.add(topCap);
+
+            const bottomCap = new THREE.Mesh(capGeo, capMat);
+            bottomCap.position.y = -0.36;
+            addToonOutline(bottomCap, 1.075, 0x000000);
+            satGroup.add(bottomCap);
+
+            const strutGeo = new THREE.CylinderGeometry(0.045, 0.045, 2.55, 8);
+            const strutMat = new THREE.MeshToonMaterial({
+                color: 0xe2e8f0,
+                gradientMap: toonGradient
+            });
+            const strut = new THREE.Mesh(strutGeo, strutMat);
+            strut.rotation.z = Math.PI / 2;
+            addToonOutline(strut, 1.08, 0x000000);
+            satGroup.add(strut);
+
+            const solarTex = createSolarPanelTexture();
+            const panelGeo = new THREE.BoxGeometry(0.92, 0.05, 0.46);
+            const panelMat = new THREE.MeshToonMaterial({
+                map: solarTex,
+                gradientMap: toonGradient
+            });
+
+            const leftPanel = new THREE.Mesh(panelGeo, panelMat);
+            leftPanel.position.x = -0.92;
+            leftPanel.rotation.x = 0.25;
+            addToonOutline(leftPanel, 1.075, 0x000000);
+            satGroup.add(leftPanel);
+
+            const rightPanel = new THREE.Mesh(panelGeo, panelMat);
+            rightPanel.position.x = 0.92;
+            rightPanel.rotation.x = 0.25;
+            addToonOutline(rightPanel, 1.075, 0x000000);
+            satGroup.add(rightPanel);
+
+            const dishGeo = new THREE.SphereGeometry(0.28, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.45);
+            const dishMat = new THREE.MeshToonMaterial({
+                color: 0xf8fafc,
+                gradientMap: toonGradient,
+                side: THREE.DoubleSide
+            });
+            const dish = new THREE.Mesh(dishGeo, dishMat);
+            dish.position.y = -0.45;
+            dish.rotation.x = Math.PI;
+            addToonOutline(dish, 1.08, 0x000000);
+            satGroup.add(dish);
+
+            const hornGeo = new THREE.CylinderGeometry(0.025, 0.035, 0.22, 8);
+            const horn = new THREE.Mesh(hornGeo, bodyMat);
+            horn.position.y = -0.58;
+            addToonOutline(horn, 1.12, 0x000000);
+            satGroup.add(horn);
+
+            const beaconGeo = new THREE.SphereGeometry(0.11, 16, 16);
+            const beaconMat = new THREE.MeshBasicMaterial({
+                color: 0xff5e9c
+            });
+            const beacon = new THREE.Mesh(beaconGeo, beaconMat);
+            beacon.position.y = 0.52;
+            addToonOutline(beacon, 1.15, 0x000000);
+            satGroup.add(beacon);
+
+            const pulseRingGeo = new THREE.RingGeometry(0.16, 0.23, 24);
+            const pulseRingMat = new THREE.MeshBasicMaterial({
+                color: 0xff7eb3,
+                side: THREE.DoubleSide,
+                transparent: true,
+                opacity: 0.85
+            });
+            const pulseRing = new THREE.Mesh(pulseRingGeo, pulseRingMat);
+            pulseRing.position.y = 0.52;
+            pulseRing.rotation.x = Math.PI / 2;
+            satGroup.add(pulseRing);
+
+            satGroup.scale.setScalar(0.88);
+            scene.add(satGroup);
+
+            return { group: satGroup, beacon, pulseRing };
+        }
+
+        const satelliteObj = createStylizedSatellite();
+
+        /**
+         * ============================================================================
+         * 8. NEARBY STYLIZED MOON (CLOSER LUNAR ORBIT & DETAILED CARTOON CRATERS)
+         * ============================================================================
+         */
+        const moonConfig = {
+            radius: 1.02,
+            orbitRadius: 5.55,
+            tiltX: THREE.MathUtils.degToRad(-8),
+            tiltZ: THREE.MathUtils.degToRad(10),
+            speed: 0.34,
+            angle: 2.35
+        };
+
+        createDottedOrbit(
+            moonConfig.orbitRadius,
+            moonConfig.tiltX,
+            moonConfig.tiltZ,
+            0xfde047
+        );
+
+        function createStylizedMoon() {
+            const moonGroup = new THREE.Group();
+
+            const geo = new THREE.IcosahedronGeometry(moonConfig.radius, 4);
+            const mat = new THREE.MeshToonMaterial({
+                color: 0xfef3c7,
+                gradientMap: toonGradient
+            });
+            const mesh = new THREE.Mesh(geo, mat);
+            addToonOutline(mesh, 1.05, 0x000000);
+            moonGroup.add(mesh);
+
+            const craters = [
+                { dir: new THREE.Vector3(0.68, 0.45, 0.58).normalize(), size: 0.27 },
+                { dir: new THREE.Vector3(-0.55, 0.52, 0.65).normalize(), size: 0.22 },
+                { dir: new THREE.Vector3(0.22, -0.62, 0.75).normalize(), size: 0.29 },
+                { dir: new THREE.Vector3(-0.68, -0.35, -0.64).normalize(), size: 0.24 },
+                { dir: new THREE.Vector3(0.45, 0.15, -0.88).normalize(), size: 0.20 },
+                { dir: new THREE.Vector3(-0.15, 0.85, -0.48).normalize(), size: 0.19 },
+                { dir: new THREE.Vector3(0.12, 0.22, 0.96).normalize(), size: 0.18 },
+                { dir: new THREE.Vector3(-0.32, -0.18, 0.93).normalize(), size: 0.15 },
+                { dir: new THREE.Vector3(0.84, -0.32, -0.43).normalize(), size: 0.21 },
+                { dir: new THREE.Vector3(-0.82, 0.24, -0.52).normalize(), size: 0.18 },
+                { dir: new THREE.Vector3(0.05, -0.92, -0.38).normalize(), size: 0.23 },
+                { dir: new THREE.Vector3(0.48, 0.76, -0.43).normalize(), size: 0.16 },
+                { dir: new THREE.Vector3(-0.42, -0.78, 0.46).normalize(), size: 0.17 },
+                { dir: new THREE.Vector3(0.75, -0.05, 0.66).normalize(), size: 0.14 }
+            ];
+
+            craters.forEach(c => {
+                const craterUnit = new THREE.Group();
+
+                const rimGeo = new THREE.TorusGeometry(c.size * 0.85, c.size * 0.17, 12, 24);
+                const rimMat = new THREE.MeshToonMaterial({
+                    color: 0xfde68a,
+                    gradientMap: toonGradient
+                });
+                const rimMesh = new THREE.Mesh(rimGeo, rimMat);
+                rimMesh.rotation.x = Math.PI / 2;
+                addToonOutline(rimMesh, 1.14, 0x000000);
+                craterUnit.add(rimMesh);
+
+                const bowlGeo = new THREE.CylinderGeometry(c.size * 0.8, c.size * 0.72, 0.05, 20);
+                const bowlMat = new THREE.MeshToonMaterial({
+                    color: 0xcbd5e1,
+                    gradientMap: toonGradient
+                });
+                const bowlMesh = new THREE.Mesh(bowlGeo, bowlMat);
+                bowlMesh.position.y = -0.01;
+                addToonOutline(bowlMesh, 1.06, 0x000000);
+                craterUnit.add(bowlMesh);
+
+                craterUnit.position.copy(c.dir).multiplyScalar(moonConfig.radius * 0.985);
+                craterUnit.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), c.dir);
+                moonGroup.add(craterUnit);
+            });
+
+            scene.add(moonGroup);
+            return moonGroup;
+        }
+
+        const moonMesh = createStylizedMoon();
+
+        /**
+         * ============================================================================
+         * 8B. CUTE & COOL STYLIZED ASTRONAUT FLOATING FREELY NEARBY
+         * ============================================================================
+         */
+        const astronautBasePos = new THREE.Vector3(4.35, 1.35, 2.25);
+
+        function createCuteCoolAstronaut() {
+            const astroGroup = new THREE.Group();
+
+            const suitWhiteMat = new THREE.MeshToonMaterial({
+                color: 0xffffff,
+                gradientMap: toonGradient
+            });
+            const visorMat = new THREE.MeshToonMaterial({
+                color: 0x1e1b4b,
+                gradientMap: toonGradient
+            });
+            const visorGlossMat = new THREE.MeshBasicMaterial({
+                color: 0x38bdf8,
+                transparent: true,
+                opacity: 0.45
+            });
+            const accentPinkMat = new THREE.MeshToonMaterial({
+                color: 0xff5e9c,
+                gradientMap: toonGradient
+            });
+            const accentGoldMat = new THREE.MeshToonMaterial({
+                color: 0xffd147,
+                gradientMap: toonGradient
+            });
+
+            const headGroup = new THREE.Group();
+            headGroup.position.set(0, 0.56, 0);
+
+            const helmetGeo = new THREE.SphereGeometry(0.42, 24, 20);
+            const helmetMesh = new THREE.Mesh(helmetGeo, suitWhiteMat);
+            addToonOutline(helmetMesh, 1.07, 0x000000);
+            headGroup.add(helmetMesh);
+
+            const visorGeo = new THREE.SphereGeometry(0.35, 24, 20);
+            const visorMesh = new THREE.Mesh(visorGeo, visorMat);
+            visorMesh.scale.set(1.02, 0.82, 0.52);
+            visorMesh.position.set(0, 0.02, 0.23);
+            addToonOutline(visorMesh, 1.07, 0x000000);
+            headGroup.add(visorMesh);
+
+            const shineGeo = new THREE.BoxGeometry(0.08, 0.24, 0.04);
+            const shineMesh = new THREE.Mesh(shineGeo, visorGlossMat);
+            shineMesh.position.set(-0.14, 0.08, 0.39);
+            shineMesh.rotation.z = -0.35;
+            headGroup.add(shineMesh);
+
+            const cheekGeo = new THREE.SphereGeometry(0.055, 12, 12);
+            const leftCheek = new THREE.Mesh(cheekGeo, accentPinkMat);
+            leftCheek.position.set(-0.22, -0.05, 0.35);
+            headGroup.add(leftCheek);
+
+            const rightCheek = new THREE.Mesh(cheekGeo, accentPinkMat);
+            rightCheek.position.set(0.22, -0.05, 0.35);
+            headGroup.add(rightCheek);
+
+            const antennaStem = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.022, 0.022, 0.22, 8),
+                accentGoldMat
+            );
+            antennaStem.position.set(0.36, 0.32, 0);
+            antennaStem.rotation.z = -0.35;
+            addToonOutline(antennaStem, 1.12, 0x000000);
+            headGroup.add(antennaStem);
+
+            const antennaTip = new THREE.Mesh(
+                new THREE.SphereGeometry(0.065, 12, 12),
+                accentPinkMat
+            );
+            antennaTip.position.set(0.41, 0.43, 0);
+            addToonOutline(antennaTip, 1.15, 0x000000);
+            headGroup.add(antennaTip);
+
+            astroGroup.add(headGroup);
+
+            const torsoGeo = new THREE.CapsuleGeometry(0.28, 0.24, 10, 16);
+            const torsoMesh = new THREE.Mesh(torsoGeo, suitWhiteMat);
+            torsoMesh.position.set(0, 0.02, 0);
+            addToonOutline(torsoMesh, 1.075, 0x000000);
+            astroGroup.add(torsoMesh);
+
+            const chestBadge = new THREE.Mesh(
+                new THREE.BoxGeometry(0.24, 0.14, 0.08),
+                accentGoldMat
+            );
+            chestBadge.position.set(0, 0.08, 0.25);
+            addToonOutline(chestBadge, 1.09, 0x000000);
+            astroGroup.add(chestBadge);
+
+            const beltMesh = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.295, 0.295, 0.09, 16),
+                accentPinkMat
+            );
+            beltMesh.position.set(0, -0.1, 0);
+            addToonOutline(beltMesh, 1.06, 0x000000);
+            astroGroup.add(beltMesh);
+
+            const packMesh = new THREE.Mesh(
+                new THREE.BoxGeometry(0.44, 0.46, 0.24),
+                accentGoldMat
+            );
+            packMesh.position.set(0, 0.04, -0.32);
+            addToonOutline(packMesh, 1.075, 0x000000);
+            astroGroup.add(packMesh);
+
+            const leftArmGroup = new THREE.Group();
+            leftArmGroup.position.set(-0.34, 0.16, 0);
+            const leftArm = new THREE.Mesh(
+                new THREE.CapsuleGeometry(0.095, 0.18, 8, 12),
+                suitWhiteMat
+            );
+            leftArm.position.set(-0.08, -0.06, 0.06);
+            leftArm.rotation.z = 0.65;
+            addToonOutline(leftArm, 1.09, 0x000000);
+            leftArmGroup.add(leftArm);
+
+            const leftGlove = new THREE.Mesh(
+                new THREE.SphereGeometry(0.125, 14, 12),
+                accentPinkMat
+            );
+            leftGlove.position.set(-0.19, -0.14, 0.11);
+            addToonOutline(leftGlove, 1.1, 0x000000);
+            leftArmGroup.add(leftGlove);
+            astroGroup.add(leftArmGroup);
+
+            const rightArmGroup = new THREE.Group();
+            rightArmGroup.position.set(0.34, 0.16, 0);
+            const rightArm = new THREE.Mesh(
+                new THREE.CapsuleGeometry(0.095, 0.18, 8, 12),
+                suitWhiteMat
+            );
+            rightArm.position.set(0.12, 0.06, 0.08);
+            rightArm.rotation.z = -0.85;
+            addToonOutline(rightArm, 1.09, 0x000000);
+            rightArmGroup.add(rightArm);
+
+            const rightGlove = new THREE.Mesh(
+                new THREE.SphereGeometry(0.125, 14, 12),
+                accentPinkMat
+            );
+            rightGlove.position.set(0.24, 0.17, 0.14);
+            addToonOutline(rightGlove, 1.1, 0x000000);
+            rightArmGroup.add(rightGlove);
+            astroGroup.add(rightArmGroup);
+
+            const leftLegGroup = new THREE.Group();
+            leftLegGroup.position.set(-0.15, -0.24, 0);
+            const leftLeg = new THREE.Mesh(
+                new THREE.CapsuleGeometry(0.1, 0.14, 8, 12),
+                suitWhiteMat
+            );
+            leftLeg.position.set(0, -0.1, 0.04);
+            leftLeg.rotation.x = 0.25;
+            addToonOutline(leftLeg, 1.09, 0x000000);
+            leftLegGroup.add(leftLeg);
+
+            const leftBoot = new THREE.Mesh(
+                new THREE.SphereGeometry(0.13, 14, 12),
+                accentGoldMat
+            );
+            leftBoot.scale.set(1.0, 0.85, 1.25);
+            leftBoot.position.set(0, -0.21, 0.09);
+            addToonOutline(leftBoot, 1.1, 0x000000);
+            leftLegGroup.add(leftBoot);
+            astroGroup.add(leftLegGroup);
+
+            const rightLegGroup = new THREE.Group();
+            rightLegGroup.position.set(0.15, -0.24, 0);
+            const rightLeg = new THREE.Mesh(
+                new THREE.CapsuleGeometry(0.1, 0.14, 8, 12),
+                suitWhiteMat
+            );
+            rightLeg.position.set(0, -0.12, -0.05);
+            rightLeg.rotation.x = -0.35;
+            addToonOutline(rightLeg, 1.09, 0x000000);
+            rightLegGroup.add(rightLeg);
+
+            const rightBoot = new THREE.Mesh(
+                new THREE.SphereGeometry(0.13, 14, 12),
+                accentGoldMat
+            );
+            rightBoot.scale.set(1.0, 0.85, 1.25);
+            rightBoot.position.set(0, -0.22, -0.1);
+            addToonOutline(rightBoot, 1.1, 0x000000);
+            rightLegGroup.add(rightBoot);
+            astroGroup.add(rightLegGroup);
+
+            astroGroup.scale.setScalar(0.95);
+            astroGroup.position.copy(astronautBasePos);
+            scene.add(astroGroup);
+
+            return {
+                group: astroGroup,
+                headGroup,
+                leftArmGroup,
+                rightArmGroup,
+                leftLegGroup,
+                rightLegGroup
+            };
+        }
+
+        const astronautObj = createCuteCoolAstronaut();
+
+        /**
+         * ============================================================================
+         * 9. INTERACTIVE EDUTAINMENT UI CONTROLS & CAMERA PRESETS
+         * ============================================================================
+         */
+        const infoBadge = document.getElementById('info-badge');
+        const infoTitle = document.getElementById('info-title');
+        const infoDesc = document.getElementById('info-desc');
+
+        const btnOverview = document.getElementById('btn-overview');
+        const btnSatellite = document.getElementById('btn-satellite');
+        const btnAstronaut = document.getElementById('btn-astronaut');
+        const btnMoon = document.getElementById('btn-moon');
+        const toggleOrbitsBtn = document.getElementById('toggle-orbits');
+        const toggleRotateBtn = document.getElementById('toggle-rotate');
+
+        let targetCameraPos = new THREE.Vector3(0, 7.2, 17.5);
+        let targetLookAt = new THREE.Vector3(0, 0, 0);
+        let cameraMode = 'overview';
+        let isTransitioningCamera = false;
+
+        function setActivePresetButton(activeBtn) {
+            [btnOverview, btnSatellite, btnAstronaut, btnMoon].forEach(btn => {
+                btn.classList.remove('btn-active');
+                btn.classList.add('text-indigo-100');
+            });
+            activeBtn.classList.add('btn-active');
+            activeBtn.classList.remove('text-indigo-100');
+        }
+
+        btnOverview.addEventListener('click', () => {
+            setActivePresetButton(btnOverview);
+            cameraMode = 'overview';
+            targetCameraPos.set(0, 7.2, 17.5);
+            targetLookAt.set(0, 0, 0);
+            isTransitioningCamera = true;
+
+            infoBadge.textContent = 'EARTH SYSTEM';
+            infoTitle.textContent = 'Close Orbit View';
+            infoDesc.textContent = 'Stylized toon Earth with fluffy clouds, paired closely with a low-orbit satellite, cute astronaut, and the cratered Moon.';
+        });
+
+        btnSatellite.addEventListener('click', () => {
+            setActivePresetButton(btnSatellite);
+            cameraMode = 'satellite';
+            targetCameraPos.set(3.8, 3.6, 9.2);
+            targetLookAt.set(0, 0, 0);
+            isTransitioningCamera = true;
+
+            infoBadge.textContent = 'LOW EARTH ORBIT';
+            infoTitle.textContent = 'Artificial Satellite';
+            infoDesc.textContent = 'Golden telemetry bus with twin cyan solar wings and parabolic dish keeping its antenna pointed toward Earth.';
+        });
+
+        btnAstronaut.addEventListener('click', () => {
+            setActivePresetButton(btnAstronaut);
+            cameraMode = 'astronaut';
+            targetCameraPos.set(
+                astronautObj.group.position.x * 1.45 + 1.8,
+                astronautObj.group.position.y + 1.4,
+                astronautObj.group.position.z * 1.45 + 3.2
+            );
+            targetLookAt.copy(astronautObj.group.position);
+            isTransitioningCamera = true;
+
+            infoBadge.textContent = 'SPACEWALK';
+            infoTitle.textContent = 'Cosmic Astronaut';
+            infoDesc.textContent = 'Cute & cool zero-gravity explorer with a dark visor, cyan reflection, rosy cheeks, jetpack, and pink gloves.';
+        });
+
+        btnMoon.addEventListener('click', () => {
+            setActivePresetButton(btnMoon);
+            cameraMode = 'moon';
+            targetCameraPos.set(-8.5, 6.2, 13.5);
+            targetLookAt.set(0, 0, 0);
+            isTransitioningCamera = true;
+
+            infoBadge.textContent = 'NATURAL SATELLITE';
+            infoTitle.textContent = 'The Moon';
+            infoDesc.textContent = 'Tidally locked cream-toned Moon dotted with rounded craters, orbiting closely along its dashed golden trajectory.';
+        });
+
+        controls.addEventListener('start', () => {
+            isTransitioningCamera = false;
+        });
+
+        let showOrbits = true;
+        toggleOrbitsBtn.addEventListener('click', () => {
+            showOrbits = !showOrbits;
+            orbitLinesGroup.visible = showOrbits;
+            toggleOrbitsBtn.style.opacity = showOrbits ? '1' : '0.45';
+        });
+
+        toggleRotateBtn.addEventListener('click', () => {
+            controls.autoRotate = !controls.autoRotate;
+            toggleRotateBtn.style.opacity = controls.autoRotate ? '1' : '0.45';
+        });
+
+        // Light Beam Intensity & Position Sliders
+        const sliderIntensity = document.getElementById('slider-intensity');
+        const sliderLightX = document.getElementById('slider-light-x');
+        const sliderLightY = document.getElementById('slider-light-y');
+        const sliderLightZ = document.getElementById('slider-light-z');
+
+        const valIntensity = document.getElementById('val-intensity');
+        const valLightX = document.getElementById('val-light-x');
+        const valLightY = document.getElementById('val-light-y');
+        const valLightZ = document.getElementById('val-light-z');
+        const btnResetLight = document.getElementById('btn-reset-light');
+
+        function updateLightFromSliders() {
+            const intensity = parseFloat(sliderIntensity.value);
+            const lx = parseFloat(sliderLightX.value);
+            const ly = parseFloat(sliderLightY.value);
+            const lz = parseFloat(sliderLightZ.value);
+
+            valIntensity.textContent = intensity.toFixed(1);
+            valLightX.textContent = lx.toFixed(1);
+            valLightY.textContent = ly.toFixed(1);
+            valLightZ.textContent = lz.toFixed(1);
+
+            keyLight.intensity = intensity;
+            keyLight.position.set(lx, ly, lz);
+
+            // Sync 3D lamp visual marker & orient beam toward Earth (0,0,0)
+            lampMarker.group.position.copy(keyLight.position);
+            lampMarker.group.lookAt(0, 0, 0);
+
+            // Scale beam glow opacity with intensity
+            const norm = (intensity - 0.2) / 4.3;
+            lampMarker.beamMat.opacity = 0.05 + norm * 0.26;
+        }
+
+        [sliderIntensity, sliderLightX, sliderLightY, sliderLightZ].forEach(slider => {
+            slider.addEventListener('input', updateLightFromSliders);
+        });
+
+        btnResetLight.addEventListener('click', () => {
+            sliderIntensity.value = '2.2';
+            sliderLightX.value = '7.5';
+            sliderLightY.value = '6.0';
+            sliderLightZ.value = '8.0';
+            updateLightFromSliders();
+        });
+
+        updateLightFromSliders();
+
+        /**
+         * ============================================================================
+         * 10. RESPONSIVE RESIZE HANDLER & MAIN ANIMATION LOOP
+         * ============================================================================
+         */
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        });
+
+        const clock = new THREE.Clock();
+        const satEuler = new THREE.Euler(satelliteConfig.tiltX, 0, satelliteConfig.tiltZ, 'XYZ');
+        const moonEuler = new THREE.Euler(moonConfig.tiltX, 0, moonConfig.tiltZ, 'XYZ');
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            const dt = clock.getDelta();
+            const elapsed = clock.getElapsedTime();
+
+            // 1. Gentle Earth rotation & slightly faster cloud drift
+            earthMesh.rotation.y += dt * 0.22;
+            cloudGroup.rotation.y += dt * 0.29;
+
+            // 2. Update Artificial Satellite along its close tilted Low Earth Orbit
+            satelliteConfig.angle += dt * satelliteConfig.speed;
+            const satPos = new THREE.Vector3(
+                Math.cos(satelliteConfig.angle) * satelliteConfig.radius,
+                0,
+                Math.sin(satelliteConfig.angle) * satelliteConfig.radius
+            ).applyEuler(satEuler);
+
+            satelliteObj.group.position.copy(satPos);
+            satelliteObj.group.lookAt(0, 0, 0);
+            satelliteObj.group.rotateX(-Math.PI / 2);
+
+            const pulse = 1 + 0.55 * ((elapsed * 1.8) % 1);
+            satelliteObj.pulseRing.scale.setScalar(pulse);
+            satelliteObj.pulseRing.material.opacity = 1 - ((elapsed * 1.8) % 1);
+
+            // 2B. Cute & Cool Astronaut floating in place with gentle zero-G bobbing
+            astronautObj.group.position.set(
+                astronautBasePos.x + Math.cos(elapsed * 1.1) * 0.14,
+                astronautBasePos.y + Math.sin(elapsed * 2.1) * 0.22,
+                astronautBasePos.z + Math.sin(elapsed * 1.3) * 0.14
+            );
+            astronautObj.group.lookAt(camera.position);
+            astronautObj.group.rotation.z += Math.sin(elapsed * 1.5) * 0.14;
+
+            astronautObj.headGroup.rotation.y = Math.sin(elapsed * 2.0) * 0.22;
+            astronautObj.leftArmGroup.rotation.z = Math.sin(elapsed * 2.8) * 0.25;
+            astronautObj.rightArmGroup.rotation.z = -Math.sin(elapsed * 2.8) * 0.25;
+            astronautObj.leftLegGroup.rotation.x = 0.25 + Math.cos(elapsed * 2.4) * 0.18;
+            astronautObj.rightLegGroup.rotation.x = -0.35 - Math.cos(elapsed * 2.4) * 0.18;
+
+            // 3. Update Moon along its close dotted orbit & keep tidally locked to Earth
+            moonConfig.angle += dt * moonConfig.speed;
+            const moonPos = new THREE.Vector3(
+                Math.cos(moonConfig.angle) * moonConfig.orbitRadius,
+                0,
+                Math.sin(moonConfig.angle) * moonConfig.orbitRadius
+            ).applyEuler(moonEuler);
+
+            moonMesh.position.copy(moonPos);
+            moonMesh.lookAt(0, 0, 0);
+
+            // 4. Twinkle 4-point cosmic sparkle stars
+            sparkleSprites.forEach(sp => {
+                const { baseScale, phase, speed } = sp.userData;
+                const twinkle = 0.72 + 0.38 * Math.sin(elapsed * speed + phase);
+                sp.scale.set(baseScale * twinkle, baseScale * twinkle, 1);
+            });
+
+            // 5. Smooth camera preset interpolation
+            if (isTransitioningCamera) {
+                camera.position.lerp(targetCameraPos, 0.06);
+                controls.target.lerp(targetLookAt, 0.06);
+                if (camera.position.distanceTo(targetCameraPos) < 0.08) {
+                    isTransitioningCamera = false;
+                }
+            }
+
+            controls.update();
+            renderer.render(scene, camera);
+        }
+
+        window.onload = () => {
+            animate();
+        };
+    </script>
+</body>
+</html>
