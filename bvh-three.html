@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapping BVH · Three.js</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--card:#111c2c;--line:#26364b;--ink:#e6edf7;--mute:#9aabc0;--accent:#38bdf8;--blue:#2f7de1;--red:#e5484d;--gold:#f59e0b}
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#07101e,#101a2a);color:var(--ink);font:14px/1.45 system-ui,Segoe UI,Arial,sans-serif}
+    button,input,select{font:inherit;color:inherit}
+    button,select,input[type=text],input[type=file]{background:#172438;border:1px solid var(--line);border-radius:7px;padding:7px 9px}
+    button{cursor:pointer}
+    button:hover:not(:disabled){border-color:var(--accent)}
+    button:disabled,input:disabled,select:disabled{opacity:.55;cursor:not-allowed}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .page{max-width:1500px;margin:auto;padding:18px}
+    header{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+    header h1{font-size:20px;margin:0}
+    header p{margin:2px 0 0;color:var(--mute);font-size:12px}
+    .card{min-width:0;padding:12px;background:rgba(17,28,44,.94);border:1px solid var(--line);border-radius:10px}
+    .toolbar,.controls,.presets,.timeline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .toolbar{margin-bottom:10px}
+    .toolbar select{min-width:260px;max-width:min(560px,100%)}
+    .toolbar label,.controls label{color:var(--mute);font-size:12px}
+    .status{color:var(--mute);font-size:12px;min-height:18px}
+    .primary{border-color:#1681b4;background:#0b4161}
+    .danger{color:#ffb4b4}
+    .layout{display:grid;grid-template-columns:1fr;gap:10px}
+    .viewer{position:relative;min-height:520px;overflow:hidden;padding:0}
+    #scene{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+    #scene:active{cursor:grabbing}
+    .viewer-help{position:absolute;left:10px;bottom:8px;color:#c5d3e4;background:#0b1220c9;border-radius:6px;padding:5px 8px;font-size:11px;pointer-events:none}
+    .mapping-card{padding:0;overflow:hidden}
+    .mapping-card>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;cursor:pointer;list-style:none;font-weight:600}
+    .mapping-card>summary::-webkit-details-marker{display:none}
+    .mapping-card>summary::after{content:"Tutup";color:var(--mute);font-size:11px;font-weight:400}
+    .mapping-card:not([open])>summary::after{content:"Buka"}
+    .mapping-body{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;padding:0 12px 12px}
+    .mapping-body .source-controls{grid-column:1/-1}
+    .mapping-body .list-panel{border-top:1px solid var(--line);padding-top:10px}
+    h2{font-size:14px;margin:0 0 8px}
+    .source-controls{display:grid;gap:7px}
+    .source-controls select{width:100%}
+    .map-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-height:0}
+    .list{display:flex;flex-direction:column;gap:4px;max-height:300px;overflow:auto;overscroll-behavior:contain}
+    .row{display:flex;align-items:center;gap:6px;width:100%;min-height:31px;text-align:left;padding:5px 7px;font-size:12px}
+    .row[aria-pressed=true],.pair.selected{border-color:var(--accent);background:#14324a}
+    .row-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .meta{color:var(--mute);font-size:10px}
+    .paired{display:grid;gap:4px;max-height:200px;overflow:auto;margin-top:8px}
+    .pair{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:6px;padding:5px 6px;font-size:11px;cursor:pointer}
+    .pair span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .pair .source{flex:1}
+    .pair button{padding:1px 6px}
+    .controls{margin-top:10px}
+    .bend-controls{display:grid;gap:7px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+    .bend-control{display:grid;grid-template-columns:minmax(130px,1fr) minmax(100px,1.5fr) 42px;gap:8px;align-items:center;color:var(--mute);font-size:11px}
+    .bend-control input{width:100%;accent-color:var(--accent)}
+    .bend-value{text-align:right;font-variant-numeric:tabular-nums}
+    .camera-controls{display:grid;grid-template-columns:repeat(5,minmax(100px,1fr)) auto auto;gap:8px;align-items:end;margin-top:10px}
+    .camera-controls label{display:grid;gap:4px;font-size:11px;color:var(--mute)}
+    .camera-controls input{width:100%;accent-color:var(--accent)}
+    .presets{margin-top:7px}
+    .presets button[aria-pressed=true]{border-color:var(--accent);background:#14324a}
+    .timeline{margin-top:10px}
+    .timeline input[type=range]{flex:1;min-width:150px;accent-color:var(--accent)}
+    .timeline-label{min-width:160px;color:var(--mute);text-align:right;font-size:12px;font-variant-numeric:tabular-nums}
+    .bottom{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,1fr);gap:10px;margin-top:10px}
+    .profiles{display:flex;flex-direction:column;gap:5px;max-height:220px;overflow:auto}
+    .profile{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:7px;padding:5px 7px}
+    .profile-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+    .muted{color:var(--mute);font-size:11px}
+    .hint{min-height:18px;margin:8px 0 0;color:var(--mute);font-size:11px}
+    @media(max-width:900px){.layout{grid-template-columns:1fr}.map-grid{min-height:280px}.viewer{min-height:60vh}.camera-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom{grid-template-columns:1fr}}
+    @media(max-width:560px){.page{padding:10px}.toolbar select{min-width:0;width:100%}.mapping-body{grid-template-columns:1fr}.map-grid{grid-template-columns:1fr}.list{max-height:220px}.viewer{min-height:52vh}.timeline-label{min-width:105px;font-size:10px}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <a href="Editor%20Tulang%20v7.html" aria-label="Kembali ke Editor Tulang">← Editor</a>
+      <div>
+        <h1>Mapping BVH · Three.js</h1>
+        <p>Rig stickman 3D memakai tulang editor yang dipetakan saja; tidak ada proyeksi BVH ke 2D.</p>
+      </div>
+    </header>
+
+    <section class="card toolbar" aria-label="Sumber BVH">
+      <label for="library">Pilih BVH</label>
+      <select id="library" disabled><option>Memuat daftar BVH…</option></select>
+      <button id="refreshLibrary" type="button">Perbarui daftar</button>
+      <label for="fileInput">Muat file</label>
+      <input id="fileInput" type="file" accept=".bvh,.BVH">
+      <span id="status" class="status" aria-live="polite">Memuat daftar BVH…</span>
+    </section>
+
+    <div class="layout">
+      <div>
+        <section class="card viewer" aria-label="Pratinjau rig stickman tiga dimensi">
+          <canvas id="scene"></canvas>
+          <div class="viewer-help">Seret: orbit · Shift+seret: geser · roda: zoom · klik tulang: pilih</div>
+        </section>
+        <section class="card" style="margin-top:10px">
+          <div class="controls">
+            <button id="play" type="button" disabled>▶ Putar BVH</button>
+            <button id="stop" type="button" disabled>■ Stop</button>
+            <button id="focus" type="button" disabled>Fokus joint terpilih</button>
+            <button id="resetCamera" type="button" disabled>Reset kamera</button>
+            <span id="time" class="status">Pilih file BVH untuk melihat durasi.</span>
+          </div>
+          <div class="timeline">
+            <input id="frame" type="range" min="0" max="0" value="0" disabled aria-label="Frame BVH">
+            <span id="frameLabel" class="timeline-label">Frame 1 / 0</span>
+          </div>
+          <div class="camera-controls">
+            <label>Azimuth <input id="azimuth" type="range" min="-180" max="180" step="1" value="0" disabled></label>
+            <label>Elevasi <input id="elevation" type="range" min="-180" max="180" step="1" value="10" disabled></label>
+            <label>Zoom <input id="zoom" type="range" min="0.25" max="4" step="0.05" value="1" disabled></label>
+            <label>Geser X <input id="panX" type="range" min="-100" max="100" step="1" value="0" disabled></label>
+            <label>Geser Y <input id="panY" type="range" min="-100" max="100" step="1" value="0" disabled></label>
+          </div>
+          <div class="presets" aria-label="Sudut kamera">
+            <button type="button" data-azimuth="0" disabled>Tampak depan</button>
+            <button type="button" data-azimuth="90" disabled>Samping +90°</button>
+            <button type="button" data-azimuth="-90" disabled>Samping -90°</button>
+            <button type="button" data-azimuth="180" disabled>Belakang</button>
+          </div>
+        </section>
+      </div>
+
+    </div>
+
+    <div class="bottom">
+      <section class="card">
+        <h2>Rig tersimpan</h2>
+        <div class="controls" style="margin:0 0 8px">
+          <input id="profileName" type="text" maxlength="80" placeholder="Nama preset rig" aria-label="Nama preset rig">
+          <button id="saveProfile" type="button" class="primary">Simpan rig saat ini</button>
+        </div>
+        <div id="profiles" class="profiles" aria-label="Daftar preset rig"></div>
+        <p id="profileStatus" class="status" aria-live="polite"></p>
+      </section>
+      <section class="card">
+        <h2>Rig aktif</h2>
+        <p class="muted">Tulang berwarna pada pratinjau adalah tulang editor yang memiliki mapping. Tulang BVH lain tetap tersedia di daftar joint, tetapi tidak ikut ditampilkan sebagai bagian rig.</p>
+        <label class="muted" style="display:flex;align-items:center;gap:7px;margin:8px 0">
+          <input id="showSkeletonHelper" type="checkbox">
+          Tampilkan SkeletonHelper (garis lurus diagnostik)
+        </label>
+        <p id="rigStatus" class="status" aria-live="polite"></p>
+      </section>
+    </div>
+    <section class="mapping-panel">
+      <details class="card mapping-card" open>
+        <summary>Mapping joint BVH ↔ tulang karakter</summary>
+        <div class="mapping-body">
+          <section class="source-controls">
+            <h2>Rig dan pemetaan</h2>
+            <p class="muted" style="margin:0">Pilih joint sumber lalu klik + pada tulang editor atau seret tulang ke joint. Satu tulang editor dapat menerima beberapa joint BVH.</p>
+            <div class="controls">
+              <label for="characterProfile">Bentuk karakter</label>
+              <select id="characterProfile"><option value="equal">Default · tulang sama panjang</option></select>
+              <button id="applyCharacter" type="button" disabled>Terapkan</button>
+            </div>
+            <div class="bend-controls" aria-label="Kontrol lengkungan karakter">
+              <label class="bend-control" for="bendArm">
+                <span>Lengkungan siku tangan</span>
+                <input id="bendArm" type="range" min="0" max="100" step="0.1" value="30">
+                <span id="bendArmValue" class="bend-value">30%</span>
+              </label>
+              <label class="bend-control" for="bendLeg">
+                <span>Lengkungan lutut</span>
+                <input id="bendLeg" type="range" min="0" max="100" step="0.1" value="30">
+                <span id="bendLegValue" class="bend-value">30%</span>
+              </label>
+              <label class="bend-control" for="bendTorso">
+                <span>Lengkungan sambungan perut-dada</span>
+                <input id="bendTorso" type="range" min="0" max="100" step="0.1" value="30">
+                <span id="bendTorsoValue" class="bend-value">30%</span>
+              </label>
+            </div>
+            <p class="muted" style="margin:0">Lengkungan bekerja pada sambungan jika kedua tulang di sekitarnya sudah dipetakan. 0% lurus, 100% lengkungan maksimum.</p>
+            <button id="suggest" type="button" disabled>Terapkan saran seluruh rig</button>
+            <div id="pairs" class="paired" aria-label="Pemetaan aktif"></div>
+            <p id="mappingStatus" class="hint" aria-live="polite"></p>
+          </section>
+          <section class="list-panel">
+            <h2>Joint BVH</h2>
+            <div id="jointList" class="list" aria-label="Daftar joint BVH"></div>
+          </section>
+          <section class="list-panel">
+            <h2>Tulang karakter 2D</h2>
+            <div id="boneList" class="list" aria-label="Daftar tulang editor"></div>
+          </section>
+        </div>
+      </details>
+    </section>
+  </main>
+  <script src="app.js"></script>
+  <script type="module" src="bvh-three.js"></script>
+</body>
+</html>

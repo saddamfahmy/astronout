@@ -1,0 +1,15 @@
+{
+  "name": "editor-tulang",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Editor tulang 2D dan viewer animasi BVH",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  }
+}

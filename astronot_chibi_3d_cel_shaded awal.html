@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astronot Anak Gemoy 3D - Outlined Cel-Shaded</title>
+    <!-- Tailwind CSS untuk UI minimalis -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Inter untuk nuansa kartun ramah -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Three.js dan OrbitControls -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            background-color: #9395e8;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        h1, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        #canvas-container {
+            width: 100vw;
+            height: 100vh;
+            display: block;
+            cursor: grab;
+        }
+        #canvas-container:active {
+            cursor: grabbing;
+        }
+        .cartoon-btn {
+            border: 3px solid #1e142b;
+            box-shadow: 0 4px 0 #1e142b;
+            transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+        }
+        .cartoon-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #1e142b;
+        }
+        .cartoon-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #1e142b;
+        }
+        .cartoon-card {
+            border: 3px solid #1e142b;
+            box-shadow: 0 5px 0 #1e142b;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Container Utama Canvas Three.js -->
+    <div id="canvas-container"></div>
+
+    <!-- Header Judul Kiri Atas -->
+    <div class="fixed top-4 left-4 z-10 pointer-events-none">
+        <div class="cartoon-card bg-white/95 backdrop-blur-sm px-4 py-2.5 rounded-2xl inline-flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-[#251433] border-2 border-[#1e142b] flex items-center justify-center relative overflow-hidden shrink-0">
+                <div class="w-4 h-1.5 bg-white rounded-full -rotate-45 absolute top-1.5 left-1 opacity-90"></div>
+                <div class="w-1.5 h-1.5 bg-white/70 rounded-full absolute bottom-1.5 right-1.5"></div>
+            </div>
+            <div>
+                <h1 class="text-base sm:text-lg font-bold text-[#1e142b] leading-tight">Chibi Astronot 3D</h1>
+                <p class="text-xs text-slate-600 font-medium">Outlined Cel-Shaded Vector</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panel Kontrol Kamera & Animasi Kanan Atas -->
+    <div class="fixed top-4 right-4 z-10 flex flex-wrap justify-end gap-2.5">
+        <button id="btn-toggle-idle" class="cartoon-btn bg-[#ffd54f] hover:bg-[#ffca28] text-[#1e142b] font-display font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl flex items-center gap-2 cursor-pointer">
+            <span id="idle-indicator" class="w-2.5 h-2.5 rounded-full bg-emerald-500 border border-[#1e142b]"></span>
+            <span id="idle-text">Napas: Aktif</span>
+        </button>
+
+        <button id="btn-reset-cam" class="cartoon-btn bg-white hover:bg-slate-50 text-[#1e142b] font-display font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl flex items-center gap-2 cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                <path d="M3 3v5h5"/>
+            </svg>
+            <span>Reset Kamera</span>
+        </button>
+    </div>
+
+    <!-- Petunjuk Interaksi Bawah -->
+    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-10 pointer-events-none w-max max-w-[92vw]">
+        <div class="cartoon-card bg-white/95 backdrop-blur-sm px-4 py-2 rounded-full flex items-center gap-3 text-xs sm:text-sm font-medium text-[#1e142b]">
+            <span class="flex items-center gap-1.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-indigo-600 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3m9 9a9 9 0 0 1-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9"/></svg>
+                Geser untuk Putar 360°
+            </span>
+            <span class="text-slate-300">|</span>
+            <span class="flex items-center gap-1.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-pink-500 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+                Scroll / Cubit untuk Zoom
+            </span>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * APLIKASI 3D ASTRONOT ANAK GEMOY (OUTLINED CEL-SHADED VECTOR EXPLAINER)
+         * ============================================================================
+         */
+
+        let scene, camera, renderer, controls;
+        let astronautGroup, headGroup, leftArmGroup, rightArmGroup, torsoGroup;
+        let roomPointLight;
+        let isIdleActive = true;
+        let clock = new THREE.Clock();
+
+        // Posisi satu titik lampu tetap di dalam ruangan (dekat lampu atas/depan-kanan atas)
+        const ROOM_LIGHT_POS = new THREE.Vector3(3.2, 4.8, 3.4);
+
+        // Daftar panel ruangan (dinding, lantai, atap) untuk occlusion culling dinamis
+        const roomPanels = [];
+
+        // Posisi kamera awal
+        const INITIAL_CAM_POS = new THREE.Vector3(0, 2.35, 6.8);
+        const INITIAL_CAM_TARGET = new THREE.Vector3(0, 1.85, 0);
+
+        // Cache material dan tekstur
+        let toonGradientMap;
+        let suitFabricTexture;
+        const outlineMaterials = {};
+
+        /**
+         * Membuat tekstur kain baju astronot prosedural halus (micro-weave & jahitan kartun)
+         * agar tekstur permukaan pada karakter tetap tampak jelas bergaya cel-shaded.
+         */
+        function createSuitFabricTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 256;
+            canvas.height = 256;
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, 256, 256);
+
+            // Garis jahitan kartun tipis tanpa titik-titik
+            ctx.strokeStyle = 'rgba(95, 105, 175, 0.28)';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([6, 4]);
+            ctx.strokeRect(8, 8, 240, 240);
+
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.wrapS = THREE.RepeatWrapping;
+            tex.wrapT = THREE.RepeatWrapping;
+            tex.repeat.set(3, 3);
+            tex.encoding = THREE.sRGBEncoding;
+            return tex;
+        }
+
+        /**
+         * Membuat tekstur kaca visor ungu gelap dengan efek Inner Shadow pekat di sekeliling tepi
+         * dan resolusi tinggi (1024x1024) agar halus tanpa pixel/gerigi.
+         */
+        function createVisorInnerShadowTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 1024;
+            canvas.height = 1024;
+            const ctx = canvas.getContext('2d');
+
+            const grad = ctx.createRadialGradient(460, 440, 80, 512, 512, 505);
+            grad.addColorStop(0.0, '#3a2054');
+            grad.addColorStop(0.56, '#251336');
+            grad.addColorStop(0.84, '#150821');
+            grad.addColorStop(1.0, '#090310');
+
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 1024, 1024);
+
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.anisotropy = 8;
+            tex.encoding = THREE.sRGBEncoding;
+            return tex;
+        }
+
+        /**
+         * Membuat tekstur gradien 3-tingkat untuk efek Cel-Shaded / Toon tegas
+         */
+        function createToonGradientMap() {
+            const colors = new Uint8Array([
+                105, 105, 138, 255, // Tingkat 1: Bayangan cel-shaded tegas
+                185, 185, 210, 255, // Tingkat 2: Nada menengah
+                255, 255, 255, 255  // Tingkat 3: Sorotan terang utama
+            ]);
+            const texture = new THREE.DataTexture(colors, 3, 1, THREE.RGBAFormat);
+            texture.minFilter = THREE.NearestFilter;
+            texture.magFilter = THREE.NearestFilter;
+            texture.needsUpdate = true;
+            return texture;
+        }
+
+        /**
+         * Helper membuat material Cel-Shaded
+         */
+        function makeToonMat(hexColor, extraProps = {}) {
+            if (!toonGradientMap) {
+                toonGradientMap = createToonGradientMap();
+            }
+            return new THREE.MeshToonMaterial({
+                color: hexColor,
+                gradientMap: toonGradientMap,
+                ...extraProps
+            });
+        }
+
+        /**
+         * Helper mendapatkan material outline hitam pekat (BackSide)
+         */
+        function getOutlineMat(colorHex = 0x1e142b) {
+            if (!outlineMaterials[colorHex]) {
+                outlineMaterials[colorHex] = new THREE.MeshBasicMaterial({
+                    color: colorHex,
+                    side: THREE.BackSide
+                });
+            }
+            return outlineMaterials[colorHex];
+        }
+
+        /**
+         * Helper menambahkan garis tepi hitam (Inverted Hull Outline) pada mesh
+         * dengan dukungan batas ketebalan minimum agar tidak hilang saat diputar,
+         * sekaligus menjaga tekstur permukaan tetap tampak.
+         */
+        function addOutline(mesh, scaleFactor = 1.06, colorHex = 0x1e142b, minScale = 1.03) {
+            const outlineMesh = new THREE.Mesh(mesh.geometry, getOutlineMat(colorHex));
+
+            const applySafeScale = (val) => Math.max(val, minScale);
+
+            if (typeof scaleFactor === 'number') {
+                const s = applySafeScale(scaleFactor);
+                outlineMesh.scale.set(s, s, s);
+            } else {
+                outlineMesh.scale.set(
+                    applySafeScale(scaleFactor.x),
+                    applySafeScale(scaleFactor.y),
+                    applySafeScale(scaleFactor.z)
+                );
+            }
+
+            // Render outline di belakang mesh utama dengan depthWrite aktif
+            // agar tidak menelan tekstur permukaan maupun hilang tiba-tiba
+            outlineMesh.renderOrder = -1;
+            mesh.add(outlineMesh);
+            return outlineMesh;
+        }
+
+        /**
+         * Memperbarui visibilitas panel ruangan secara real-time berdasarkan arah kamera
+         * agar tidak menghalangi karakter saat diputar 360 derajat.
+         */
+        function updateRoomOcclusion() {
+            if (!camera || !controls) return;
+            const target = controls.target;
+            const camVec = new THREE.Vector3().subVectors(camera.position, target);
+
+            for (let i = 0; i < roomPanels.length; i++) {
+                const panel = roomPanels[i];
+                const dot = camVec.dot(panel.outwardNormal);
+                panel.group.visible = dot < 0.25;
+            }
+        }
+
+        /**
+         * Membangun Ruangan 3D bergaya Outlined Cel-Shaded Vector
+         */
+        function buildRoom() {
+            const roomGroup = new THREE.Group();
+            const roomWidth = 11.5;
+            const roomHeight = 7.2;
+            const roomDepth = 10.5;
+            const wallThickness = 0.25;
+
+            const wallMat = makeToonMat(0x8c8ee6);
+            const floorMat = makeToonMat(0x7375d4);
+            const ceilingMat = makeToonMat(0x9b9df0);
+            const trimMat = makeToonMat(0x6365c4);
+            const deskMat = makeToonMat(0xffffff);
+            const screenMat = new THREE.MeshBasicMaterial({ color: 0x29b6f6 });
+            const rocketRed = makeToonMat(0xe53935);
+            const rocketWhite = makeToonMat(0xffffff);
+            const accentPink = makeToonMat(0xff6090);
+            const accentGold = makeToonMat(0xffd54f);
+
+            function createRoomPanel(group, outwardNormal) {
+                roomGroup.add(group);
+                roomPanels.push({ group, outwardNormal });
+                return group;
+            }
+
+            // 1. LANTAI + KARPET BULAT
+            const floorGroup = createRoomPanel(new THREE.Group(), new THREE.Vector3(0, -1, 0));
+            const floorMesh = new THREE.Mesh(
+                new THREE.BoxGeometry(roomWidth, wallThickness, roomDepth),
+                floorMat
+            );
+            floorMesh.position.set(0, -wallThickness / 2, 0);
+            addOutline(floorMesh, new THREE.Vector3(1.01, 1.15, 1.01));
+            floorGroup.add(floorMesh);
+
+            const rugOuter = new THREE.Mesh(
+                new THREE.CylinderGeometry(2.35, 2.35, 0.05, 48),
+                makeToonMat(0x6264c7)
+            );
+            rugOuter.position.set(0, 0.025, 0.1);
+            addOutline(rugOuter, new THREE.Vector3(1.025, 1.4, 1.025));
+            floorGroup.add(rugOuter);
+
+            const rugInner = new THREE.Mesh(
+                new THREE.CylinderGeometry(1.75, 1.75, 0.06, 48),
+                makeToonMat(0x7e80e0)
+            );
+            rugInner.position.set(0, 0.032, 0.1);
+            addOutline(rugInner, new THREE.Vector3(1.025, 1.35, 1.025));
+            floorGroup.add(rugInner);
+
+            // 2. ATAP RUANGAN
+            const ceilingGroup = createRoomPanel(new THREE.Group(), new THREE.Vector3(0, 1, 0));
+            const ceilingMesh = new THREE.Mesh(
+                new THREE.BoxGeometry(roomWidth, wallThickness, roomDepth),
+                ceilingMat
+            );
+            ceilingMesh.position.set(0, roomHeight + wallThickness / 2, 0);
+            addOutline(ceilingMesh, new THREE.Vector3(1.01, 1.15, 1.01));
+            ceilingGroup.add(ceilingMesh);
+
+            const ceilingLamp = new THREE.Mesh(
+                new THREE.CylinderGeometry(1.1, 1.3, 0.16, 32),
+                new THREE.MeshBasicMaterial({ color: 0xfff8e1 })
+            );
+            ceilingLamp.position.set(0, roomHeight - 0.08, 0);
+            addOutline(ceilingLamp, new THREE.Vector3(1.04, 1.25, 1.04));
+            ceilingGroup.add(ceilingLamp);
+
+            // 3. DINDING BELAKANG (-Z) DENGAN JENDELA LUAR ANGKASA
+            const backWallGroup = createRoomPanel(new THREE.Group(), new THREE.Vector3(0, 0, -1));
+            const backWall = new THREE.Mesh(
+                new THREE.BoxGeometry(roomWidth, roomHeight, wallThickness),
+                wallMat
+            );
+            backWall.position.set(0, roomHeight / 2, -roomDepth / 2);
+            addOutline(backWall, new THREE.Vector3(1.01, 1.01, 1.15));
+            backWallGroup.add(backWall);
+
+            const baseBack = new THREE.Mesh(
+                new THREE.BoxGeometry(roomWidth, 0.35, 0.32),
+                trimMat
+            );
+            baseBack.position.set(0, 0.175, -roomDepth / 2 + 0.05);
+            addOutline(baseBack, new THREE.Vector3(1.01, 1.12, 1.12));
+            backWallGroup.add(baseBack);
+
+            // Jendela Luar Angkasa Bulat
+            const windowGroup = new THREE.Group();
+            windowGroup.position.set(0, 3.6, -roomDepth / 2 + 0.16);
+            backWallGroup.add(windowGroup);
+
+            const frameRing = new THREE.Mesh(
+                new THREE.TorusGeometry(1.75, 0.16, 16, 48),
+                deskMat
+            );
+            addOutline(frameRing, 1.06);
+            windowGroup.add(frameRing);
+
+            const spaceBackdrop = new THREE.Mesh(
+                new THREE.CircleGeometry(1.68, 48),
+                new THREE.MeshBasicMaterial({ color: 0x251642 })
+            );
+            spaceBackdrop.position.z = -0.02;
+            windowGroup.add(spaceBackdrop);
+
+            const planet = new THREE.Mesh(
+                new THREE.SphereGeometry(0.42, 24, 24),
+                accentPink
+            );
+            planet.position.set(-0.75, 0.45, 0.08);
+            addOutline(planet, 1.08);
+            windowGroup.add(planet);
+
+            const planetRing = new THREE.Mesh(
+                new THREE.TorusGeometry(0.65, 0.045, 10, 32),
+                accentGold
+            );
+            planetRing.position.copy(planet.position);
+            planetRing.rotation.set(1.1, 0.4, 0.2);
+            addOutline(planetRing, 1.12);
+            windowGroup.add(planetRing);
+
+            const moon = new THREE.Mesh(
+                new THREE.SphereGeometry(0.28, 20, 20),
+                makeToonMat(0xfff1c1)
+            );
+            moon.position.set(0.82, -0.45, 0.08);
+            addOutline(moon, 1.09);
+            windowGroup.add(moon);
+
+            const starPositions = [
+                [-0.2, 0.95], [0.55, 0.72], [-1.05, -0.35],
+                [0.15, -0.85], [0.95, 0.25], [-0.45, -0.65]
+            ];
+            starPositions.forEach(([sx, sy], idx) => {
+                const starSize = idx % 2 === 0 ? 0.07 : 0.045;
+                const star = new THREE.Mesh(
+                    new THREE.OctahedronGeometry(starSize, 0),
+                    new THREE.MeshBasicMaterial({ color: idx % 2 === 0 ? 0xffd54f : 0xffffff })
+                );
+                star.position.set(sx, sy, 0.05);
+                star.scale.set(1, 1, 0.2);
+                windowGroup.add(star);
+            });
+
+            // 4. DINDING DEPAN (+Z)
+            const frontWallGroup = createRoomPanel(new THREE.Group(), new THREE.Vector3(0, 0, 1));
+            const frontWall = new THREE.Mesh(
+                new THREE.BoxGeometry(roomWidth, roomHeight, wallThickness),
+                wallMat
+            );
+            frontWall.position.set(0, roomHeight / 2, roomDepth / 2);
+            addOutline(frontWall, new THREE.Vector3(1.01, 1.01, 1.15));
+            frontWallGroup.add(frontWall);
+
+            // 5. DINDING KIRI (-X) & MEJA KONSOL KOMPUTER
+            const leftWallGroup = createRoomPanel(new THREE.Group(), new THREE.Vector3(-1, 0, 0));
+            const leftWall = new THREE.Mesh(
+                new THREE.BoxGeometry(wallThickness, roomHeight, roomDepth),
+                wallMat
+            );
+            leftWall.position.set(-roomWidth / 2, roomHeight / 2, 0);
+            addOutline(leftWall, new THREE.Vector3(1.15, 1.01, 1.01));
+            leftWallGroup.add(leftWall);
+
+            const consoleGroup = new THREE.Group();
+            consoleGroup.position.set(-roomWidth / 2 + 1.05, 0, -1.6);
+            leftWallGroup.add(consoleGroup);
+
+            const deskBody = new THREE.Mesh(
+                new THREE.BoxGeometry(1.5, 1.15, 2.6),
+                deskMat
+            );
+            deskBody.position.y = 0.575;
+            addOutline(deskBody, new THREE.Vector3(1.05, 1.06, 1.04));
+            consoleGroup.add(deskBody);
+
+            const monitor = new THREE.Mesh(
+                new THREE.BoxGeometry(0.18, 0.85, 1.3),
+                deskMat
+            );
+            monitor.position.set(-0.2, 1.75, 0);
+            monitor.rotation.z = -0.12;
+            addOutline(monitor, new THREE.Vector3(1.15, 1.06, 1.05));
+            consoleGroup.add(monitor);
+
+            const screen = new THREE.Mesh(
+                new THREE.PlaneGeometry(1.12, 0.68),
+                screenMat
+            );
+            screen.position.set(-0.1, 1.75, 0);
+            screen.rotation.y = Math.PI / 2;
+            screen.rotation.x = -0.12;
+            consoleGroup.add(screen);
+
+            // 6. DINDING KANAN (+X) & ROKET MINI PAJANGAN
+            const rightWallGroup = createRoomPanel(new THREE.Group(), new THREE.Vector3(1, 0, 0));
+            const rightWall = new THREE.Mesh(
+                new THREE.BoxGeometry(wallThickness, roomHeight, roomDepth),
+                wallMat
+            );
+            rightWall.position.set(roomWidth / 2, roomHeight / 2, 0);
+            addOutline(rightWall, new THREE.Vector3(1.15, 1.01, 1.01));
+            rightWallGroup.add(rightWall);
+
+            const rocketGroup = new THREE.Group();
+            rocketGroup.position.set(roomWidth / 2 - 1.35, 0, -2.0);
+            rocketGroup.rotation.y = -0.45;
+            rightWallGroup.add(rocketGroup);
+
+            const rocketBody = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.45, 0.65, 1.65, 24),
+                rocketWhite
+            );
+            rocketBody.position.y = 1.05;
+            addOutline(rocketBody, new THREE.Vector3(1.07, 1.04, 1.07));
+            rocketGroup.add(rocketBody);
+
+            const rocketNose = new THREE.Mesh(
+                new THREE.ConeGeometry(0.45, 0.85, 24),
+                rocketRed
+            );
+            rocketNose.position.y = 2.3;
+            addOutline(rocketNose, new THREE.Vector3(1.08, 1.07, 1.08));
+            rocketGroup.add(rocketNose);
+
+            for (let i = 0; i < 3; i++) {
+                const angle = (i * Math.PI * 2) / 3;
+                const fin = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.12, 0.65, 0.55),
+                    rocketRed
+                );
+                fin.position.set(Math.cos(angle) * 0.65, 0.45, Math.sin(angle) * 0.65);
+                fin.rotation.y = -angle;
+                addOutline(fin, new THREE.Vector3(1.25, 1.08, 1.08));
+                rocketGroup.add(fin);
+            }
+
+            scene.add(roomGroup);
+            updateRoomOcclusion();
+        }
+
+        /**
+         * Membangun Karakter Astronot Anak Kecil Gemoy (Chibi)
+         */
+        function buildChibiAstronaut() {
+            astronautGroup = new THREE.Group();
+
+            if (!suitFabricTexture) {
+                suitFabricTexture = createSuitFabricTexture();
+            }
+
+            // Palet warna dengan tekstur kain mikro tetap tampak & kaca visor inner shadow
+            const suitWhite = makeToonMat(0xffffff, { map: suitFabricTexture });
+            const suitLightTrim = makeToonMat(0xe6e8f8, { map: suitFabricTexture });
+            const beltStrapMat = makeToonMat(0xff8a65, { map: suitFabricTexture });
+            const beltBuckleMat = makeToonMat(0xffca28, { map: suitFabricTexture });
+            const cuffRollMat = makeToonMat(0x5c6bc0, { map: suitFabricTexture });
+            const pantRollMat = makeToonMat(0x4db6ac, { map: suitFabricTexture });
+            const hingeCylinderMat = makeToonMat(0xff7043, { map: suitFabricTexture });
+            const hingeSphereMat = makeToonMat(0xffd54f, { map: suitFabricTexture });
+            const visorPurple = new THREE.MeshBasicMaterial({ map: createVisorInnerShadowTexture() });
+            const buttonBlue = new THREE.MeshBasicMaterial({ color: 0x29b6f6 });
+            const backpackTrim = makeToonMat(0xdce0f5, { map: suitFabricTexture });
+
+            // ------------------------------------------------------------------------
+            // 1. KAKI & SEPATU GEMOY
+            // ------------------------------------------------------------------------
+            const legPositions = [-0.34, 0.34];
+            legPositions.forEach((xPos) => {
+                const legGroup = new THREE.Group();
+                legGroup.position.set(xPos, 0, 0);
+
+                // Paha / tungkai gemuk pendek
+                const legUpper = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.26, 0.25, 0.52, 24),
+                    suitWhite
+                );
+                legUpper.position.y = 0.54;
+                addOutline(legUpper, new THREE.Vector3(1.11, 1.06, 1.11));
+                legGroup.add(legUpper);
+
+                // Gulungan pada celana / pergelangan sepatu bot
+                const bootCuff = new THREE.Mesh(
+                    new THREE.TorusGeometry(0.24, 0.055, 12, 24),
+                    pantRollMat
+                );
+                bootCuff.rotation.x = Math.PI / 2;
+                bootCuff.position.y = 0.30;
+                addOutline(bootCuff, 1.14);
+                legGroup.add(bootCuff);
+
+                // Sepatu bot bulat gemoy
+                const bootBase = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.24, 0.27, 0.24, 24),
+                    suitWhite
+                );
+                bootBase.position.set(0, 0.14, 0.04);
+                addOutline(bootBase, new THREE.Vector3(1.11, 1.12, 1.11));
+                legGroup.add(bootBase);
+
+                // Ujung jari sepatu membulat ke depan
+                const bootToe = new THREE.Mesh(
+                    new THREE.SphereGeometry(0.26, 20, 20),
+                    suitWhite
+                );
+                bootToe.position.set(0, 0.15, 0.16);
+                bootToe.scale.set(1.0, 0.72, 1.15);
+                addOutline(bootToe, 1.11);
+                legGroup.add(bootToe);
+
+                // Sol sepatu bawah
+                const bootSole = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.50, 0.06, 0.66),
+                    suitLightTrim
+                );
+                bootSole.position.set(0, 0.03, 0.09);
+                addOutline(bootSole, new THREE.Vector3(1.08, 1.35, 1.07));
+                legGroup.add(bootSole);
+
+                astronautGroup.add(legGroup);
+            });
+
+            // ------------------------------------------------------------------------
+            // 2. BADAN GEMOY (TORSO) + SABUK + KOTAK DADA + BACKPACK
+            // ------------------------------------------------------------------------
+            torsoGroup = new THREE.Group();
+            torsoGroup.position.set(0, 1.28, 0);
+            astronautGroup.add(torsoGroup);
+
+            // Badan utama berbentuk kapsul/kubah gemoy membulat
+            const torsoMesh = new THREE.Mesh(
+                new THREE.SphereGeometry(0.68, 32, 32),
+                suitWhite
+            );
+            torsoMesh.scale.set(1.04, 1.16, 0.96);
+            addOutline(torsoMesh, 1.06);
+            torsoGroup.add(torsoMesh);
+
+            // Kerah leher baju antariksa
+            const neckRing = new THREE.Mesh(
+                new THREE.TorusGeometry(0.46, 0.075, 14, 32),
+                suitLightTrim
+            );
+            neckRing.rotation.x = Math.PI / 2;
+            neckRing.position.y = 0.66;
+            addOutline(neckRing, 1.10);
+            torsoGroup.add(neckRing);
+
+            // Sabuk pinggang melingkar
+            const belt = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.68, 0.70, 0.15, 32),
+                beltStrapMat
+            );
+            belt.position.set(0, -0.14, 0);
+            belt.scale.set(1.04, 1, 0.96);
+            addOutline(belt, new THREE.Vector3(1.06, 1.18, 1.06));
+            torsoGroup.add(belt);
+
+            // Kepala tali pinggang / kotak kontrol dada dengan tombol biru cerah
+            const chestBox = new THREE.Mesh(
+                new THREE.BoxGeometry(0.54, 0.34, 0.22),
+                beltBuckleMat
+            );
+            chestBox.position.set(0, -0.05, 0.64);
+            addOutline(chestBox, new THREE.Vector3(1.09, 1.13, 1.18));
+            torsoGroup.add(chestBox);
+
+            // Tombol indikator biru cerah di kotak dada
+            const chestBtn = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.065, 0.065, 0.05, 20),
+                buttonBlue
+            );
+            chestBtn.rotation.x = Math.PI / 2;
+            chestBtn.position.set(0.11, -0.04, 0.75);
+            addOutline(chestBtn, new THREE.Vector3(1.22, 1.35, 1.22));
+            torsoGroup.add(chestBtn);
+
+            // Aksen garis vertikal pemisah pada kotak dada
+            const chestDivider = new THREE.Mesh(
+                new THREE.BoxGeometry(0.03, 0.26, 0.04),
+                getOutlineMat(0x1e142b)
+            );
+            chestDivider.position.set(-0.04, -0.05, 0.745);
+            torsoGroup.add(chestDivider);
+
+            // Tas Punggung (Jetpack / Life Support Backpack)
+            const backpackGroup = new THREE.Group();
+            backpackGroup.position.set(0, 0.08, -0.66);
+            torsoGroup.add(backpackGroup);
+
+            const packMain = new THREE.Mesh(
+                new THREE.BoxGeometry(0.76, 0.92, 0.42),
+                suitWhite
+            );
+            addOutline(packMain, new THREE.Vector3(1.07, 1.06, 1.12));
+            backpackGroup.add(packMain);
+
+            const packTopCap = new THREE.Mesh(
+                new THREE.BoxGeometry(0.68, 0.16, 0.36),
+                backpackTrim
+            );
+            packTopCap.position.y = 0.50;
+            addOutline(packTopCap, new THREE.Vector3(1.08, 1.22, 1.13));
+            backpackGroup.add(packTopCap);
+
+            // ------------------------------------------------------------------------
+            // 3. KEDUA TANGAN TERLENTANG TERBUKA (POSISI AWAL)
+            // ------------------------------------------------------------------------
+            function createArm(isLeft) {
+                const side = isLeft ? -1 : 1;
+                const armPivot = new THREE.Group();
+                armPivot.position.set(side * 0.64, 0.40, 0);
+                // Sudut tangan terlentang terbuka lebar ke samping
+                armPivot.rotation.z = side * -0.22;
+
+                // Bantalan bahu bulat gemoy
+                const shoulder = new THREE.Mesh(
+                    new THREE.SphereGeometry(0.25, 20, 20),
+                    suitWhite
+                );
+                addOutline(shoulder, 1.11);
+                armPivot.add(shoulder);
+
+                // Lengan utama memanjang ke samping
+                const armLength = 0.66;
+                const armTube = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.21, 0.19, armLength, 20),
+                    suitWhite
+                );
+                armTube.rotation.z = Math.PI / 2;
+                armTube.position.set(side * (armLength / 2), 0, 0);
+                addOutline(armTube, new THREE.Vector3(1.13, 1.06, 1.13));
+                armPivot.add(armTube);
+
+                // Gelang gulungan sarung tangan
+                const wristCuff = new THREE.Mesh(
+                    new THREE.TorusGeometry(0.19, 0.048, 12, 24),
+                    cuffRollMat
+                );
+                wristCuff.rotation.y = Math.PI / 2;
+                wristCuff.position.set(side * armLength, 0, 0);
+                addOutline(wristCuff, 1.15);
+                armPivot.add(wristCuff);
+
+                // Sarung tangan bulat gemoy (Mitten)
+                const mitten = new THREE.Mesh(
+                    new THREE.SphereGeometry(0.22, 20, 20),
+                    suitWhite
+                );
+                mitten.position.set(side * (armLength + 0.08), -0.02, 0.02);
+                mitten.scale.set(1.12, 0.96, 0.96);
+                addOutline(mitten, 1.11);
+                armPivot.add(mitten);
+
+                // Ibu jari sarung tangan kecil yang lucu
+                const thumb = new THREE.Mesh(
+                    new THREE.SphereGeometry(0.095, 16, 16),
+                    suitWhite
+                );
+                thumb.position.set(side * (armLength + 0.04), 0.13, 0.12);
+                addOutline(thumb, 1.15);
+                armPivot.add(thumb);
+
+                return armPivot;
+            }
+
+            leftArmGroup = createArm(true);
+            rightArmGroup = createArm(false);
+            torsoGroup.add(leftArmGroup);
+            torsoGroup.add(rightArmGroup);
+
+            // ------------------------------------------------------------------------
+            // 4. KEPALA HELM CHIBI BESAR + VISOR BULAT SEMPURNA + ENGSEL SAMPING KACA
+            // ------------------------------------------------------------------------
+            headGroup = new THREE.Group();
+            headGroup.position.set(0, 2.66, 0.02);
+            astronautGroup.add(headGroup);
+
+            // Cangkang utama helm bulat sempurna (tanpa gagang headphone di atas)
+            // Dibuat dengan segmen tinggi & gradien halus agar efek cahaya tidak menonjol/timbul
+            const helmetRadius = 0.88;
+            const helmetGeom = new THREE.SphereGeometry(helmetRadius, 64, 64);
+            const helmetMesh = new THREE.Mesh(helmetGeom, suitWhite);
+            addOutline(helmetMesh, 1.052);
+            headGroup.add(helmetMesh);
+
+            // Visor Kaca Berbentuk Bola 3D yang Keluar Sebagian dari Depan Kepala
+            // Menggunakan bola penuh beresolusi tinggi (64x64) agar bulat sempurna dari segala arah
+            const visorSphereRadius = 0.68;
+            const visorSphereGeom = new THREE.SphereGeometry(visorSphereRadius, 64, 64);
+            const visorMesh = new THREE.Mesh(visorSphereGeom, visorPurple);
+            // Posisi z = 0.44 membuat sebagian bola kaca menonjol keluar dari permukaan helm (radius 0.88)
+            visorMesh.position.set(0, 0.03, 0.44);
+            addOutline(visorMesh, 1.045);
+            headGroup.add(visorMesh);
+
+            // Lapisan Inner Shadow 3D di permukaan dalam/tepi bola kaca agar kedalaman bolanya terasa
+            const visorInnerShadow = new THREE.Mesh(
+                new THREE.SphereGeometry(visorSphereRadius * 0.996, 64, 64),
+                new THREE.MeshBasicMaterial({
+                    color: 0x0b0314,
+                    transparent: true,
+                    opacity: 0.35,
+                    side: THREE.BackSide
+                })
+            );
+            visorInnerShadow.position.copy(visorMesh.position);
+            headGroup.add(visorInnerShadow);
+
+            // Kilauan pantulan kaca lengkung putih halus yang menempel pada kelengkungan bola visor
+            const arcCurve = new THREE.CatmullRomCurve3([
+                new THREE.Vector3(-0.42, 0.14, 0.44 + visorSphereRadius * 0.72),
+                new THREE.Vector3(-0.36, 0.34, 0.44 + visorSphereRadius * 0.76),
+                new THREE.Vector3(-0.20, 0.46, 0.44 + visorSphereRadius * 0.78),
+                new THREE.Vector3(0.01, 0.50, 0.44 + visorSphereRadius * 0.80)
+            ]);
+            const arcTubeGeom = new THREE.TubeGeometry(arcCurve, 48, 0.028, 16, false);
+            const arcHighlight = new THREE.Mesh(
+                arcTubeGeom,
+                new THREE.MeshBasicMaterial({ color: 0xffffff })
+            );
+            arcHighlight.position.y = 0.03;
+            headGroup.add(arcHighlight);
+
+            // Dua pantulan titik bulat halus pada permukaan bola visor
+            const dot1 = new THREE.Mesh(
+                new THREE.SphereGeometry(0.045, 24, 24),
+                new THREE.MeshBasicMaterial({ color: 0x9b92b0 })
+            );
+            dot1.position.set(0.26, -0.18, 0.44 + visorSphereRadius * 0.88);
+            dot1.scale.set(1, 1, 0.25);
+            headGroup.add(dot1);
+
+            const dot2 = new THREE.Mesh(
+                new THREE.SphereGeometry(0.028, 24, 24),
+                new THREE.MeshBasicMaterial({ color: 0x9b92b0 })
+            );
+            dot2.position.set(0.36, -0.11, 0.44 + visorSphereRadius * 0.86);
+            dot2.scale.set(1, 1, 0.25);
+            headGroup.add(dot2);
+
+            // Engsel Kaca Visor Bulat Timbul di Kiri & Kanan Helm (Tanpa Gagang Atas)
+            [-1, 1].forEach(side => {
+                const hingeGroup = new THREE.Group();
+                hingeGroup.position.set(side * 0.90, 0.0, 0.06);
+                hingeGroup.rotation.z = Math.PI / 2;
+                headGroup.add(hingeGroup);
+
+                const hingeBase = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.22, 0.25, 0.16, 24),
+                    hingeCylinderMat
+                );
+                addOutline(hingeBase, new THREE.Vector3(1.12, 1.25, 1.12));
+                hingeGroup.add(hingeBase);
+
+                const hingeCap = new THREE.Mesh(
+                    new THREE.SphereGeometry(0.185, 20, 20),
+                    hingeSphereMat
+                );
+                hingeCap.position.y = -side * 0.075;
+                hingeCap.scale.set(1.0, 0.68, 1.0);
+                addOutline(hingeCap, 1.13);
+                hingeGroup.add(hingeCap);
+            });
+
+            scene.add(astronautGroup);
+        }
+
+        /**
+         * Inisialisasi Scene, Camera, Renderer, Lighting & Controls
+         */
+        function init() {
+            const container = document.getElementById('canvas-container');
+
+            // 1. Scene
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x9395e8);
+
+            // 2. Camera
+            camera = new THREE.PerspectiveCamera(
+                45,
+                window.innerWidth / window.innerHeight,
+                0.1,
+                100
+            );
+            camera.position.copy(INITIAL_CAM_POS);
+
+            // 3. Renderer
+            renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.outputEncoding = THREE.sRGBEncoding;
+            container.appendChild(renderer.domElement);
+
+            // 4. Pencahayaan Satu Titik Tetap di dalam Ruangan
+            // Menggunakan satu titik cahaya utama (PointLight) agar arah datang cahaya tetap
+            // dan memunculkan pita bayangan bertingkat (cel-shaded) pada MeshToonMaterial
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.16);
+            scene.add(ambientLight);
+
+            roomPointLight = new THREE.PointLight(0xfff9eb, 1.55, 26, 1.1);
+            roomPointLight.position.copy(ROOM_LIGHT_POS);
+            scene.add(roomPointLight);
+
+            // 5. Bangun Ruangan & Karakter Astronot Gemoy
+            buildRoom();
+            buildChibiAstronaut();
+
+            // 6. OrbitControls (Putar 360° Kiri, Kanan, Atas, Bawah & Zoom)
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.target.copy(INITIAL_CAM_TARGET);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.07;
+            controls.rotateSpeed = 0.85;
+            controls.zoomSpeed = 1.0;
+            controls.panSpeed = 0.7;
+
+            controls.minDistance = 2.6;
+            controls.maxDistance = 14.0;
+            controls.minPolarAngle = 0.05;
+            controls.maxPolarAngle = Math.PI - 0.05;
+            controls.update();
+
+            // 7. Event Listeners UI & Window Resize
+            setupEvents();
+        }
+
+        /**
+         * Mengatur tombol interaktif dan perubahan ukuran layar
+         */
+        function setupEvents() {
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+
+            // Tombol Reset Kamera
+            document.getElementById('btn-reset-cam').addEventListener('click', () => {
+                camera.position.copy(INITIAL_CAM_POS);
+                controls.target.copy(INITIAL_CAM_TARGET);
+                controls.update();
+            });
+
+            // Tombol Toggle Animasi Napas
+            const btnIdle = document.getElementById('btn-toggle-idle');
+            const idleText = document.getElementById('idle-text');
+            const idleIndicator = document.getElementById('idle-indicator');
+
+            btnIdle.addEventListener('click', () => {
+                isIdleActive = !isIdleActive;
+                if (isIdleActive) {
+                    idleText.textContent = 'Napas: Aktif';
+                    idleIndicator.classList.remove('bg-slate-400');
+                    idleIndicator.classList.add('bg-emerald-500');
+                } else {
+                    idleText.textContent = 'Napas: Jeda';
+                    idleIndicator.classList.remove('bg-emerald-500');
+                    idleIndicator.classList.add('bg-slate-400');
+                }
+            });
+        }
+
+        /**
+         * Loop Animasi Utama
+         */
+        function animate() {
+            requestAnimationFrame(animate);
+
+            const elapsed = clock.getElapsedTime();
+
+            if (isIdleActive && astronautGroup) {
+                const breath = Math.sin(elapsed * 2.4);
+
+                torsoGroup.position.y = 1.28 + breath * 0.025;
+                headGroup.position.y = 2.66 + breath * 0.035;
+                headGroup.rotation.z = Math.sin(elapsed * 1.2) * 0.03;
+                headGroup.rotation.y = Math.cos(elapsed * 0.9) * 0.04;
+
+                leftArmGroup.rotation.z = 0.22 + breath * 0.045;
+                rightArmGroup.rotation.z = -0.22 - breath * 0.045;
+            }
+
+            controls.update();
+            updateRoomOcclusion();
+
+            renderer.render(scene, camera);
+        }
+
+        window.onload = function () {
+            init();
+            animate();
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "profiles": [
+    {
+      "id": "char-mwnsxghv-uyr5vi",
+      "name": "cha1",
+      "lengths": {
+        "abdomen": 60,
+        "chest": 60,
+        "neck": 14,
+        "clavL": 16,
+        "uaL": 50,
+        "laL": 50,
+        "haL": 9,
+        "clavR": 16,
+        "uaR": 50,
+        "laR": 50,
+        "haR": 9,
+        "hipL": 12,
+        "thL": 50,
+        "shL": 50,
+        "ftL": 20,
+        "hipR": 12,
+        "thR": 50,
+        "shR": 50,
+        "ftR": 20
+      },
+      "defaultBends": {
+        "arm": 100,
+        "leg": 100,
+        "torso": 100
+      }
+    },
+    {
+      "id": "char-mwogtoom-3ftdm9",
+      "name": "cha2",
+      "lengths": {
+        "abdomen": 23,
+        "chest": 60,
+        "neck": 14,
+        "clavL": 16,
+        "uaL": 50,
+        "laL": 50,
+        "haL": 9,
+        "clavR": 16,
+        "uaR": 50,
+        "laR": 50,
+        "haR": 9,
+        "hipL": 12,
+        "thL": 50,
+        "shL": 50,
+        "ftL": 20,
+        "hipR": 12,
+        "thR": 50,
+        "shR": 50,
+        "ftR": 20
+      },
+      "defaultBends": {
+        "arm": 100,
+        "leg": 100,
+        "torso": 100
+      }
+    },
+    {
+      "id": "char-mwp7y09p-8tybxw",
+      "name": "char3",
+      "lengths": {
+        "abdomen": 23,
+        "chest": 40,
+        "neck": 11,
+        "clavL": 16,
+        "uaL": 35,
+        "laL": 35,
+        "haL": 9,
+        "clavR": 16,
+        "uaR": 35,
+        "laR": 35,
+        "haR": 9,
+        "hipL": 12,
+        "thL": 50,
+        "shL": 50,
+        "ftL": 20,
+        "hipR": 12,
+        "thR": 50,
+        "shR": 50,
+        "ftR": 20
+      },
+      "defaultBends": {
+        "arm": 100,
+        "leg": 100,
+        "torso": 100
+      }
+    },
+    {
+      "id": "char-astronaut",
+      "name": "Astronot",
+      "lengths": {
+        "abdomen": 14,
+        "chest": 40,
+        "neck": 32,
+        "clavL": 64,
+        "uaL": 35,
+        "laL": 32,
+        "haL": 18,
+        "clavR": 64,
+        "uaR": 35,
+        "laR": 32,
+        "haR": 18,
+        "hipL": 39,
+        "thL": 41,
+        "shL": 24,
+        "ftL": 25,
+        "hipR": 39,
+        "thR": 41,
+        "shR": 24,
+        "ftR": 25
+      },
+      "headRadius": 88,
+      "defaultBends": {
+        "arm": 30,
+        "leg": 30,
+        "torso": 30
+      },
+      "astronautSettings": {
+        "version": 1,
+        "actorRotationScale": 0,
+        "headRotationScale": 0,
+        "headPitchOffsetDegrees": 5,
+        "footRotationScale": 0,
+        "legLowering": 0,
+        "headDepthOffsetMeters": 0.07
+      }
+    }
+  ]
+}

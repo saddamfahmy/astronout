@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BVH Viewer</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --panel: #111827;
+        --panel-2: #1f2937;
+        --accent: #38bdf8;
+        --line: #e2e8f0;
+        --muted: #94a3b8;
+      }
+
+      select,
+      .toolbar button {
+        color: white;
+        background: var(--panel-2);
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        border-radius: 8px;
+        padding: 9px 10px;
+      }
+
+      .toolbar button { cursor: pointer; }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(180deg, #020817 0%, #111827 100%);
+        color: var(--line);
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        background: rgba(17, 24, 39, 0.9);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 12px;
+        padding: 14px 16px;
+        margin-bottom: 18px;
+      }
+
+      input[type="file"] {
+        color: white;
+        background: var(--panel-2);
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        border-radius: 8px;
+        padding: 9px 10px;
+      }
+
+      .status {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .viewer {
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(15, 23, 42, 0.45);
+      }
+
+      .viewer-pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 12px;
+      }
+
+      .viewer-pane {
+        min-width: 0;
+        overflow: hidden;
+        border: 1px solid rgba(148, 163, 184, 0.15);
+        border-radius: 10px;
+        background: #020817;
+      }
+
+      .viewer-pane h2 {
+        margin: 0;
+        padding: 11px 14px;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+        color: #cbd5e1;
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      canvas {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        background: radial-gradient(circle at center, #0f172a 0%, #020817 100%);
+        cursor: grab;
+        touch-action: none;
+      }
+
+      canvas:active { cursor: grabbing; }
+
+      .timeline {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 18px;
+        border-top: 1px solid rgba(148, 163, 184, 0.15);
+        background: rgba(17, 24, 39, 0.95);
+      }
+
+      .timeline button {
+        min-width: 76px;
+        padding: 8px 12px;
+        border: 1px solid rgba(56, 189, 248, 0.45);
+        border-radius: 7px;
+        background: #0c4a6e;
+        color: white;
+        cursor: pointer;
+      }
+
+      .timeline button:disabled,
+      .timeline input:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+      }
+
+      .timeline input[type="range"] {
+        flex: 1;
+        accent-color: var(--accent);
+        cursor: pointer;
+      }
+
+      .timeline-info {
+        min-width: 145px;
+        color: var(--muted);
+        font-size: 13px;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .frame-data-panel {
+        margin-top: 18px;
+        padding: 18px;
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 12px;
+        background: rgba(17, 24, 39, 0.92);
+      }
+
+      .frame-data-panel h2,
+      .frame-data-panel h3 {
+        margin: 0 0 10px;
+      }
+
+      .frame-data-note {
+        margin: 0 0 16px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .camera-panel {
+        display: grid;
+        grid-template-columns: minmax(180px, 1fr) minmax(0, 3fr) auto;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 18px;
+        padding: 12px;
+        border: 1px solid rgba(148, 163, 184, 0.15);
+        border-radius: 9px;
+        background: rgba(31, 41, 55, 0.55);
+      }
+
+      .camera-panel label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .camera-panel input[type="range"] {
+        width: 100%;
+        accent-color: var(--accent);
+      }
+
+      .camera-values {
+        color: #cbd5e1;
+        font-family: Consolas, monospace;
+        font-size: 12px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+      }
+
+      .camera-panel button {
+        padding: 8px 10px;
+        border: 1px solid rgba(148, 163, 184, 0.3);
+        border-radius: 7px;
+        background: var(--panel-2);
+        color: var(--line);
+        cursor: pointer;
+      }
+
+      .frame-channel-values,
+      .projected-bone-values {
+        max-height: 440px;
+        margin: 0;
+        overflow: auto;
+        padding: 14px;
+        border-radius: 8px;
+        background: #020817;
+        color: #bae6fd;
+        font: 12px/1.7 Consolas, monospace;
+        white-space: pre;
+      }
+
+      .projected-bone-values {
+        max-height: 320px;
+        margin-bottom: 18px;
+      }
+
+      @media (max-width: 600px) {
+        .container { padding: 12px; }
+        .viewer-pair { grid-template-columns: 1fr; }
+        .timeline { gap: 8px; padding: 12px; }
+        .timeline-info { min-width: 105px; font-size: 11px; }
+        .frame-data-panel { padding: 12px; }
+        .camera-panel { grid-template-columns: 1fr; gap: 10px; }
+        .frame-channel-values { font-size: 11px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="toolbar">
+        <label for="bvhLibrary">Pilih BVH dari folder</label>
+        <select id="bvhLibrary" disabled><option value="">Memuat daftar BVH…</option></select>
+        <button id="refreshBvhLibrary" type="button">Perbarui daftar</button>
+        <label for="bvhFile">Pilih file BVH</label>
+        <input id="bvhFile" type="file" accept=".bvh,.BVH" />
+        <div class="status" id="statusText">Memuat daftar BVH...</div>
+      </div>
+
+      <div class="viewer">
+        <div class="viewer-pair">
+          <section class="viewer-pane" aria-labelledby="perspectiveHeading">
+            <h2 id="perspectiveHeading">Viewer 3D · Perspektif kamera</h2>
+            <canvas id="skeletonCanvas3d" width="640" height="480" aria-label="Skeleton 3D perspektif"></canvas>
+          </section>
+          <section class="viewer-pane" aria-labelledby="projectionHeading">
+            <h2 id="projectionHeading">Viewer 2D · Proyeksi ortografik</h2>
+            <canvas id="skeletonCanvas2d" width="640" height="480" aria-label="Skeleton hasil proyeksi 2D"></canvas>
+          </section>
+        </div>
+        <div class="timeline" aria-label="Kontrol animasi">
+          <button id="playToggle" type="button" disabled>Putar</button>
+          <input
+            id="timeline"
+            type="range"
+            min="0"
+            max="0"
+            value="0"
+            step="1"
+            aria-label="Timeline animasi"
+            disabled
+          />
+          <div class="timeline-info" id="timelineInfo">Frame 0 / 0</div>
+        </div>
+      </div>
+
+      <section class="frame-data-panel" aria-labelledby="frameDataHeading">
+        <h2 id="frameDataHeading">Data BVH frame aktif</h2>
+        <p class="frame-data-note">
+          Menampilkan seluruh channel untuk frame yang dipilih. Tarik skeleton untuk mengorbit kamera; gunakan scroll atau slider untuk zoom. Kamera mengikuti root dan nilainya bukan data BVH.
+        </p>
+        <div class="camera-panel">
+          <label for="cameraZoom">
+            Zoom kamera
+            <input id="cameraZoom" type="range" min="0.25" max="4" step="0.05" value="1" disabled />
+          </label>
+          <div class="camera-values" id="cameraValues">Kamera belum dimuat.</div>
+          <button id="resetCamera" type="button" disabled>Reset kamera</button>
+        </div>
+        <h3>Hitungan bone pada bidang 2D</h3>
+        <p class="frame-data-note">
+          Perhitungan berasal dari viewer 2D: panjang dalam piksel canvas dan sudut dari sumbu X layar, positif berlawanan arah jarum jam.
+        </p>
+        <pre class="projected-bone-values" id="projectedBoneValues">Pilih mode Proyeksi 2D untuk melihat hitungan.</pre>
+        <h3>Channel BVH pada frame aktif</h3>
+        <pre class="frame-channel-values" id="frameChannelValues">Memuat data frame...</pre>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

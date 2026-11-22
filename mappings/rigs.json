@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "currentSourceName": "dataset-2_walk-turn-right_masculine_016.bvh",
+  "currentAssignments": {
+    "joint_Root": "abdomen",
+    "Spine": "abdomen",
+    "Chest": "chest",
+    "Neck": "neck",
+    "Head": "head",
+    "UpperArm_L": "clavL",
+    "LowerArm_L": "uaL",
+    "Hand_L": "laL",
+    "UpperArm_R": "clavR",
+    "LowerArm_R": "uaR",
+    "Hand_R": "laR",
+    "UpperLeg_L": "hipL",
+    "LowerLeg_L": "thL",
+    "Foot_L": "shL",
+    "Toes_L": "ftL",
+    "UpperLeg_R": "hipR",
+    "LowerLeg_R": "thR",
+    "Foot_R": "shR",
+    "Toes_R": "ftR"
+  },
+  "latestRig": {
+    "sourceName": "dataset-2_walk-turn-right_masculine_016.bvh",
+    "assignments": {
+      "joint_Root": "abdomen",
+      "Spine": "abdomen",
+      "Chest": "chest",
+      "Neck": "neck",
+      "Head": "head",
+      "UpperArm_L": "clavL",
+      "LowerArm_L": "uaL",
+      "Hand_L": "laL",
+      "UpperArm_R": "clavR",
+      "LowerArm_R": "uaR",
+      "Hand_R": "laR",
+      "UpperLeg_L": "hipL",
+      "LowerLeg_L": "thL",
+      "Foot_L": "shL",
+      "Toes_L": "ftL",
+      "UpperLeg_R": "hipR",
+      "LowerLeg_R": "thR",
+      "Foot_R": "shR",
+      "Toes_R": "ftR"
+    }
+  },
+  "profiles": [
+    {
+      "id": "map-mwnpt7ld-yx37rb",
+      "name": "terakhir",
+      "sourceName": "dataset-1_run_active_001.bvh",
+      "assignments": {
+        "joint_Root": "abdomen",
+        "Spine": "abdomen",
+        "Chest": "chest",
+        "Neck": "neck",
+        "Head": "head",
+        "UpperArm_L": "clavL",
+        "LowerArm_L": "uaL",
+        "Hand_L": "laL",
+        "UpperArm_R": "clavR",
+        "LowerArm_R": "uaR",
+        "Hand_R": "laR",
+        "UpperLeg_L": "hipL",
+        "LowerLeg_L": "thL",
+        "Foot_L": "shL",
+        "Toes_L": "ftL",
+        "UpperLeg_R": "hipR",
+        "LowerLeg_R": "thR",
+        "Foot_R": "shR",
+        "Toes_R": "ftR"
+      }
+    }
+  ]
+}
