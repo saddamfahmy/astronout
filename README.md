@@ -14,6 +14,10 @@ Halaman [bvh-three.html](./bvh-three.html) menyediakan Mapping BVH dalam rig 3D 
 
 Halaman [astronot_chibi_3d_cel_shaded.html](./astronot_chibi_3d_cel_shaded.html) membaca BVH terakhir, mapping rig, dan nilai lengkungan dari editor Mapping BVH, lalu memulai playback otomatis. Panjang tulang preset editor tidak dipakai; panjang proyeksi rig mengikuti bagian tubuh astronot. Kontrol **Tampilkan proyeksi tulang** memperlihatkan setiap ruas tulang yang termapping, termasuk kepala, tangan, dan kaki. Jika BVH tidak menyediakan ruas telapak terpisah, rig membentuknya dari ujung lengan bawah. Rotasi tubuh, kepala, telapak kaki, tas, sabuk, dan buckle mengikuti skala rotasi relatif pose awal; pitch kepala juga dapat dikoreksi secara langsung. Slider majukan/mundurkan kepala menggeser posisi helm maju atau mundur. Slider penurunan kaki hanya menggeser rantai tungkai; posisi dan orientasi sepatu tetap. Tombol **Simpan pengaturan karakter** menyimpan semua nilai kalibrasi pada profil **Astronot** di `mappings/characters.json` melalui `/api/astronaut-settings`, lalu dimuat kembali saat halaman dibuka. Profil yang sama juga dapat diterapkan pada Mapping BVH; kalibrasi tidak memakai `localStorage`. Halaman juga menerima BVH yang diunggah dan tetap menyimpan nilai lengkungan di browser.
 
+## Memulihkan file dari backup
+
+Commit `45fe38624c139f3ae5444bbe9b5a17bbb6ff25b6` ditandai sebagai tag `backup-2026-11-22` di GitHub. Jalankan `.\restore-from-backup.ps1` untuk memulihkan halaman astronot utama dari tag tersebut. Untuk file lain, berikan path relatif, misalnya `.\restore-from-backup.ps1 -Path "mappings\characters.json"`. Skrip meminta konfirmasi, menyimpan salinan file saat ini di folder sementara, dan mendukung simulasi dengan `-WhatIf`.
+
 ## Mengelola file BVH
 
 Letakkan file `.bvh` di folder `bvh/`. Daftar pada dropdown dibaca dari folder tersebut saat halaman dibuka. Muat ulang halaman setelah menambahkan atau menghapus file.
