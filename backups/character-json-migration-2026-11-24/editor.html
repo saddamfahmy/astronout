@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cosmic Edutainment 3D — Earth, Moon & Satellite</title>
+    <!-- Tailwind CSS for sleek edutainment UI -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk for bold explainer typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #1c103b;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        #canvas-container {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+        }
+        /* Custom pill badge glow and glassmorphism */
+        .edutainment-card {
+            background: rgba(36, 20, 74, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 12px 32px rgba(13, 6, 36, 0.45);
+        }
+        .btn-pill {
+            transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .btn-pill:hover {
+            transform: translateY(-2px);
+        }
+        .btn-pill:active {
+            transform: scale(0.95);
+        }
+        .btn-active {
+            background: linear-gradient(135deg, #ff5e9c 0%, #ff8a5b 100%);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 6px 18px rgba(255, 94, 156, 0.4);
+        }
+        /* Custom edutainment range slider styling */
+        input[type="range"].cosmic-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.18);
+            outline: none;
+        }
+        input[type="range"].cosmic-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #ffd147;
+            border: 2px solid #000000;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(255, 209, 71, 0.6);
+        }
+        input[type="range"].cosmic-slider::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #ffd147;
+            border: 2px solid #000000;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(255, 209, 71, 0.6);
+        }
+
+        .track-row-selected {
+            background: rgba(56, 189, 248, 0.18) !important;
+            box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.8);
+        }
+
+        /* Dedicated Bottom Timeline Studio Styling */
+        .keyframe-diamond {
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%) rotate(45deg);
+            width: 9px;
+            height: 9px;
+            background: #ffd147;
+            border: 1.5px solid #000000;
+            border-radius: 1px;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.5);
+        }
+        .keyframe-diamond:hover {
+            transform: translate(-50%, -50%) rotate(45deg) scale(1.45);
+            background: #ff5e9c;
+            border-color: #ffffff;
+            box-shadow: 0 0 10px #ff5e9c;
+        }
+        .keyframe-diamond-active {
+            background: #ff5e9c !important;
+            border-color: #ffffff !important;
+            transform: translate(-50%, -50%) rotate(45deg) scale(1.3) !important;
+        }
+        .track-lane-grid {
+            background-image: repeating-linear-gradient(to right, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 1px, transparent 1px, transparent calc(100% / 12));
+            background-color: rgba(255, 255, 255, 0.02);
+            border-radius: 6px;
+        }
+    </style>
+
+    <!-- Import Map for Three.js & Addons via ES Modules CDN -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script src="cel-shaded.js"></script>
+</head>
+<body>
+    <!-- 3D WebGL Viewport Container -->
+    <div id="canvas-container"></div>
+
+    <!-- Left-Side Light Position & Beam Controls -->
+    <aside class="fixed top-4 left-4 sm:top-6 sm:left-6 z-10 edutainment-card rounded-2xl p-3.5 sm:p-4 text-white w-[215px] sm:w-[250px]">
+        <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#ffd147]/25 text-[#ffe07d] border border-[#ffd147]/40">
+                LIGHT SOURCE
+            </span>
+            <span class="text-xs font-bold text-[#ffd147]">☀</span>
+        </div>
+
+        <div class="space-y-2.5 text-xs">
+            <div>
+                <div class="flex justify-between font-bold text-indigo-100 mb-1">
+                    <span>Sorotan (Intensity)</span>
+                    <span id="val-intensity" class="text-[#ffd147]">2.2</span>
+                </div>
+                <input id="slider-intensity" type="range" min="0.2" max="4.5" step="0.1" value="2.2" class="cosmic-slider w-full" disabled />
+            </div>
+
+            <div>
+                <div class="flex justify-between font-bold text-indigo-100 mb-1">
+                    <span>Geser X (Kiri - Kanan)</span>
+                    <span id="val-light-x" class="text-[#7dd3fc]">7.5</span>
+                </div>
+                <input id="slider-light-x" type="range" min="-14" max="14" step="0.5" value="7.5" class="cosmic-slider w-full" disabled />
+            </div>
+
+            <div>
+                <div class="flex justify-between font-bold text-indigo-100 mb-1">
+                    <span>Geser Y (Bawah - Atas)</span>
+                    <span id="val-light-y" class="text-[#7dd3fc]">6.0</span>
+                </div>
+                <input id="slider-light-y" type="range" min="-12" max="12" step="0.5" value="6.0" class="cosmic-slider w-full" disabled />
+            </div>
+
+            <div>
+                <div class="flex justify-between font-bold text-indigo-100 mb-1">
+                    <span>Geser Z (Belakang - Depan)</span>
+                    <span id="val-light-z" class="text-[#7dd3fc]">8.0</span>
+                </div>
+                <input id="slider-light-z" type="range" min="-14" max="14" step="0.5" value="8.0" class="cosmic-slider w-full" disabled />
+            </div>
+
+            <button id="btn-select-lamp-track" class="btn-pill w-full mt-1 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white border border-white/15 cursor-pointer">
+                Edit Keyframe Lampu
+            </button>
+        </div>
+    </aside>
+
+    <aside id="transform-toolbar" class="fixed top-4 left-1/2 -translate-x-1/2 z-20 hidden pointer-events-auto max-w-[calc(100vw-1rem)]">
+        <div class="edutainment-card rounded-2xl p-3 text-white flex flex-wrap items-center justify-center gap-3">
+            <div class="min-w-[6rem]">
+                <div class="text-[9px] uppercase tracking-wider text-indigo-200/70">Objek terpilih</div>
+                <div id="transform-selection-name" class="text-xs font-bold text-sky-200">—</div>
+            </div>
+            <button id="transform-move-mode" type="button" class="btn-pill px-3 py-2 rounded-lg text-xs font-bold bg-[#38bdf8]/25 text-[#7dd3fc] border border-[#38bdf8]/50">Geser</button>
+            <button id="transform-rotate-mode" type="button" class="btn-pill px-3 py-2 rounded-lg text-xs font-bold bg-white/10 border border-white/15">Rotasi</button>
+            <button id="transform-undo" type="button" class="btn-pill px-2.5 py-2 rounded-lg text-xs font-bold bg-white/10 border border-white/15" title="Undo (Ctrl+Z)">Undo</button>
+            <button id="transform-redo" type="button" class="btn-pill px-2.5 py-2 rounded-lg text-xs font-bold bg-white/10 border border-white/15" title="Redo (Ctrl+Y)">Redo</button>
+            <button id="transform-space" type="button" class="btn-pill px-3 py-2 rounded-lg text-xs font-bold bg-white/10 border border-white/15">World</button>
+            <label class="flex items-center gap-1.5 text-[10px] text-indigo-100 whitespace-nowrap">
+                <input id="transform-snap" type="checkbox" class="accent-sky-400">
+                <span id="transform-snap-label">Snap 0.25</span>
+            </label>
+            <div id="transform-position-fields" class="flex items-center gap-1 text-[10px] font-mono">
+                <label class="flex items-center gap-1">X <input id="transform-x" type="number" step="0.1" class="w-16 rounded bg-black/30 border border-white/15 px-1.5 py-1 text-white"></label>
+                <label class="flex items-center gap-1">Y <input id="transform-y" type="number" step="0.1" class="w-16 rounded bg-black/30 border border-white/15 px-1.5 py-1 text-white"></label>
+                <label class="flex items-center gap-1">Z <input id="transform-z" type="number" step="0.1" class="w-16 rounded bg-black/30 border border-white/15 px-1.5 py-1 text-white"></label>
+            </div>
+            <div id="transform-rotation-fields" class="hidden items-center gap-1 text-[10px] font-mono">
+                <label class="flex items-center gap-1">X° <input id="transform-rotation-x" type="number" step="1" class="w-16 rounded bg-black/30 border border-white/15 px-1.5 py-1 text-white"></label>
+                <label class="flex items-center gap-1">Y° <input id="transform-rotation-y" type="number" step="1" class="w-16 rounded bg-black/30 border border-white/15 px-1.5 py-1 text-white"></label>
+                <label class="flex items-center gap-1">Z° <input id="transform-rotation-z" type="number" step="1" class="w-16 rounded bg-black/30 border border-white/15 px-1.5 py-1 text-white"></label>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Top-Right Info Callout Pill (Dynamic Selection / Fact Card) -->
+    <aside id="info-panel" class="fixed top-4 right-4 sm:top-6 sm:right-6 z-10 edutainment-card rounded-2xl p-3.5 sm:p-4 text-white max-w-[210px] sm:max-w-[260px] transition-all duration-300" style="z-index: 10000;">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span id="info-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#38bdf8]/25 text-[#7dd3fc] border border-[#38bdf8]/40">
+                EARTH SYSTEM
+            </span>
+            <span class="w-5 h-5 rounded-full bg-emerald-400/20 border border-emerald-400/50 flex items-center justify-center text-emerald-300 text-xs font-bold">
+                ✦
+            </span>
+        </div>
+        <h2 id="info-title" class="text-base sm:text-lg font-extrabold text-white">Close Orbit View</h2>
+        <p id="info-desc" class="text-[11px] sm:text-xs text-indigo-100/80 mt-1 leading-relaxed">
+            Stylized toon Earth with fluffy clouds, paired closely with a low-orbit communications satellite and the cratered Moon.
+        </p>
+        <button id="toggle-theatre-studio" class="btn-pill mt-2 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#ff5e9c]/20 text-[#ffacd0] border border-[#ff5e9c]/40 cursor-pointer" title="Open Theatre.js keyframe editor">
+            Edit Keyframes
+        </button>
+    </aside>
+
+    <!-- Master Timeline Studio Bar (Fixed at the very bottom) -->
+    <footer id="studio-timeline" class="fixed bottom-0 left-0 right-0 z-30 edutainment-card border-t border-white/20 text-white select-none">
+        <!-- Top Toolbar Row of Timeline Bar: Transport Controls, Time/Frame Indicator & Viewport Controls -->
+        <div class="px-3 py-2 border-b border-white/10 flex flex-wrap items-center justify-between gap-2 bg-[#1b0f38]/90">
+            <!-- Left: Playback & Scrub Transport Controls -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#ffd147]/20 text-[#ffd147] border border-[#ffd147]/40 tracking-wider">
+                    TIMELINE
+                </span>
+                <button id="btn-timeline-rewind" class="btn-pill w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs font-bold border border-white/15 cursor-pointer" title="Rewind to Start (0s)">
+                    ⏮
+                </button>
+                <button id="btn-timeline-prev-kf" class="btn-pill w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs font-bold border border-white/15 cursor-pointer" title="Previous Keyframe">
+                    ◀
+                </button>
+                <button id="toggle-play-sequence" class="btn-pill px-3.5 h-8 rounded-xl bg-[#10b981]/25 hover:bg-[#10b981]/40 text-[#6ee7b7] border border-[#10b981]/50 flex items-center gap-1.5 text-xs font-bold cursor-pointer" title="Play / Pause Sequence">
+                    <span id="play-icon">⏸</span>
+                    <span id="play-text">Pause</span>
+                </button>
+                <button id="btn-timeline-next-kf" class="btn-pill w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs font-bold border border-white/15 cursor-pointer" title="Next Keyframe">
+                    ▶
+                </button>
+                <button id="btn-timeline-end" class="btn-pill w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs font-bold border border-white/15 cursor-pointer" title="Jump to End (12s)">
+                    ⏭
+                </button>
+                <!-- Time & Frame Display -->
+                <div class="ml-1 sm:ml-2 flex items-center gap-1.5 font-mono text-xs">
+                    <span id="time-display" class="px-2 py-1 rounded-lg bg-black/40 text-[#7dd3fc] font-bold border border-white/10">00.00s / 12.00s</span>
+                    <span id="frame-display" class="px-2 py-1 rounded-lg bg-black/40 text-[#ffd147] font-bold border border-white/10 hidden sm:inline-block">FR 0 / 360</span>
+                </div>
+            </div>
+
+            <!-- Center: Camera Focus Presets -->
+            <div class="flex items-center gap-1 flex-wrap">
+                <button id="btn-overview" class="btn-pill btn-active px-2.5 py-1.5 rounded-xl text-xs font-bold border border-white/10 cursor-pointer">
+                    Overview
+                </button>
+                <button id="btn-satellite" class="btn-pill px-2.5 py-1.5 rounded-xl text-xs font-bold text-indigo-100 hover:bg-white/10 border border-white/10 cursor-pointer">
+                    Satellite
+                </button>
+                <button id="btn-astronaut" class="btn-pill px-2.5 py-1.5 rounded-xl text-xs font-bold text-indigo-100 hover:bg-white/10 border border-white/10 cursor-pointer">
+                    Astronaut
+                </button>
+                <button id="btn-moon" class="btn-pill px-2.5 py-1.5 rounded-xl text-xs font-bold text-indigo-100 hover:bg-white/10 border border-white/10 cursor-pointer">
+                    Moon
+                </button>
+            </div>
+
+            <!-- Right: Viewport Toggles & Collapse Button -->
+            <div class="flex items-center gap-1.5 ml-auto">
+                <button id="toggle-orbits" class="btn-pill px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#38bdf8]/20 text-[#7dd3fc] border border-[#38bdf8]/40 flex items-center gap-1 cursor-pointer" title="Toggle Orbit Guides">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#38bdf8]"></span>
+                    <span>Orbits</span>
+                </button>
+                <button id="toggle-timeline-collapse" class="btn-pill w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-xs font-bold border border-white/15 cursor-pointer" title="Collapse / Expand Tracks">
+                    ▼
+                </button>
+            </div>
+        </div>
+
+        <!-- Timeline Tracks & Scrubber Section -->
+        <div id="timeline-tracks-area" class="overflow-x-auto overflow-y-auto bg-[#140b2e]/95 transition-all duration-300 max-h-48">
+            <div class="min-w-[760px] relative py-2 px-3">
+                <!-- Time Ruler Header -->
+                <div class="flex items-center text-[10px] text-indigo-200/70 border-b border-white/10 pb-1 mb-1 font-mono">
+                    <div class="w-36 flex-shrink-0 font-bold text-indigo-100 tracking-wider">OBJECT / TRACK</div>
+                    <div id="ruler-container" class="relative flex-1 h-5 cursor-pointer">
+                        <!-- Ruler ticks rendered by script -->
+                    </div>
+                </div>
+
+                <!-- Track Rows Container with Playhead Overlay -->
+                <div id="tracks-wrapper" class="relative space-y-1 pb-20">
+                    <!-- Laser Playhead Line across all tracks -->
+                    <div id="timeline-playhead-line" class="absolute top-0 bottom-0 -translate-x-1/2 pointer-events-none z-20 flex flex-col items-center" style="left: 144px;">
+                        <div id="timeline-playhead-handle" class="w-3.5 h-3.5 bg-[#ff5e9c] border-2 border-white rounded-b-md shadow-md cursor-ew-resize pointer-events-auto -mt-6"></div>
+                        <div class="w-0.5 flex-1 bg-[#ff5e9c] shadow-[0_0_8px_#ff5e9c]"></div>
+                    </div>
+
+                    <!-- Track 1: Camera -->
+                    <div class="track-row flex items-center h-6 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] text-xs px-2 cursor-pointer transition-colors" data-object="Camera">
+                        <div class="w-36 flex-shrink-0 flex items-center gap-1.5 font-bold text-violet-300">
+                            <span>📷</span>
+                            <span>Camera</span>
+                            <span class="text-[9px] text-violet-300/60 font-mono">position + target</span>
+                        </div>
+                        <div class="track-lane track-lane-grid relative flex-1 h-full" data-object="Camera"></div>
+                    </div>
+
+                    <!-- Track 2: Earth -->
+                    <div class="track-row flex items-center h-6 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] text-xs px-2 cursor-pointer transition-colors" data-object="Earth">
+                        <div class="w-36 flex-shrink-0 flex items-center gap-1.5 font-bold text-emerald-300">
+                            <span>🌍</span>
+                            <span>Earth</span>
+                            <span class="text-[9px] text-emerald-400/60 font-mono">position + rot.y</span>
+                        </div>
+                        <div class="track-lane track-lane-grid relative flex-1 h-full" data-object="Earth"></div>
+                    </div>
+
+                    <!-- Track 2: Clouds -->
+                    <div class="track-row flex items-center h-6 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] text-xs px-2 cursor-pointer transition-colors" data-object="Clouds">
+                        <div class="w-36 flex-shrink-0 flex items-center gap-1.5 font-bold text-sky-200">
+                            <span>☁️</span>
+                            <span>Clouds</span>
+                            <span class="text-[9px] text-sky-300/60 font-mono">position + rot.y</span>
+                        </div>
+                        <div class="track-lane track-lane-grid relative flex-1 h-full" data-object="Clouds"></div>
+                    </div>
+
+                    <!-- Track 3: Satellite -->
+                    <div class="track-row flex items-center h-6 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] text-xs px-2 cursor-pointer transition-colors" data-object="Satellite">
+                        <div class="w-36 flex-shrink-0 flex items-center gap-1.5 font-bold text-yellow-300">
+                            <span>🛰️</span>
+                            <span>Satellite</span>
+                            <span class="text-[9px] text-yellow-400/60 font-mono">orbit 3D</span>
+                        </div>
+                        <div class="track-lane track-lane-grid relative flex-1 h-full" data-object="Satellite"></div>
+                    </div>
+
+                    <!-- Track 4: Moon -->
+                    <div class="track-row flex items-center h-6 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] text-xs px-2 cursor-pointer transition-colors" data-object="Moon">
+                        <div class="w-36 flex-shrink-0 flex items-center gap-1.5 font-bold text-amber-200">
+                            <span>🌕</span>
+                            <span>Moon</span>
+                            <span class="text-[9px] text-amber-300/60 font-mono">lunar orbit</span>
+                        </div>
+                        <div class="track-lane track-lane-grid relative flex-1 h-full" data-object="Moon"></div>
+                    </div>
+
+                    <!-- Track 5: Astronaut -->
+                    <div class="track-row flex items-center h-6 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] text-xs px-2 cursor-pointer transition-colors" data-object="Astronaut">
+                        <div class="w-36 flex-shrink-0 flex items-center gap-1.5 font-bold text-pink-300">
+                            <span>🧑‍🚀</span>
+                            <span>Astronaut</span>
+                            <span class="text-[9px] text-pink-400/60 font-mono">zero-G + limbs</span>
+                        </div>
+                        <div class="track-lane track-lane-grid relative flex-1 h-full" data-object="Astronaut"></div>
+                    </div>
+
+                    <!-- Track 7: Lamp -->
+                    <div class="track-row flex items-center h-6 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] text-xs px-2 cursor-pointer transition-colors" data-object="Lamp">
+                        <div class="w-36 flex-shrink-0 flex items-center gap-1.5 font-bold text-amber-300">
+                            <span>💡</span>
+                            <span>Lamp</span>
+                            <span class="text-[9px] text-amber-300/60 font-mono">position + intensity</span>
+                        </div>
+                        <div class="track-lane track-lane-grid relative flex-1 h-full" data-object="Lamp"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="editor.js"></script>
+</body>
+</html>

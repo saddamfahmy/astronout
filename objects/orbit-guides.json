@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "id": "OrbitGuides",
+  "builder": "orbit-guides",
+  "config": {
+    "segments": 128,
+    "dashSize": 0.32,
+    "gapSize": 0.28,
+    "opacity": 0.85
+  },
+  "model": {
+    "type": "orbitGuides"
+  }
+}

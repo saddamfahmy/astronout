@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "id": "Lamp",
+  "builder": "lamp",
+  "config": {
+    "defaultPosition": [7.5, 6, 8],
+    "defaultIntensity": 2.2,
+    "hood": { "topRadius": 0.24, "bottomRadius": 0.48, "length": 0.55, "color": "#ff5e9c" },
+    "bulb": { "radius": 0.32, "offsetZ": 0.25, "color": "#ffe066" },
+    "beam": { "radius": 1.75, "length": 4.2, "offsetZ": 2.35, "color": "#ffd147", "opacity": 0.16 },
+    "guide": { "length": 11, "color": "#ffd147", "dashSize": 0.28, "gapSize": 0.22, "opacity": 0.65 }
+  },
+  "model": {
+    "type": "group",
+    "name": "Lamp",
+    "position": { "$ref": "config.defaultPosition" },
+    "children": [
+      {
+        "type": "group",
+        "id": "rotationGroup",
+        "name": "Lamp housing",
+        "children": [
+          {
+            "type": "mesh",
+            "id": "hood",
+            "geometry": {
+              "type": "cylinder",
+              "args": [
+                { "$ref": "config.hood.topRadius" },
+                { "$ref": "config.hood.bottomRadius" },
+                { "$ref": "config.hood.length" },
+                16
+              ]
+            },
+            "material": {
+              "type": "toon",
+              "color": { "$ref": "config.hood.color" }
+            },
+            "rotation": [1.5707963267948966, 0, 0],
+            "outline": { "scale": 1.08, "color": "#000000" }
+          },
+          {
+            "type": "mesh",
+            "id": "bulb",
+            "geometry": {
+              "type": "sphere",
+              "args": [{ "$ref": "config.bulb.radius" }, 20, 16]
+            },
+            "material": {
+              "type": "basic",
+              "color": { "$ref": "config.bulb.color" }
+            },
+            "position": [0, 0, { "$ref": "config.bulb.offsetZ" }],
+            "outline": { "scale": 1.09, "color": "#000000" }
+          }
+        ]
+      },
+      {
+        "type": "mesh",
+        "id": "beam",
+        "geometry": {
+          "type": "cone",
+          "args": [
+            { "$ref": "config.beam.radius" },
+            { "$ref": "config.beam.length" },
+            24,
+            1,
+            true
+          ]
+        },
+        "material": {
+          "type": "basic",
+          "color": { "$ref": "config.beam.color" },
+          "transparent": true,
+          "opacity": { "$ref": "config.beam.opacity" },
+          "side": "double",
+          "depthWrite": false
+        },
+        "position": [0, 0, { "$ref": "config.beam.offsetZ" }],
+        "rotation": [-1.5707963267948966, 0, 0]
+      },
+      {
+        "type": "line",
+        "id": "guideLine",
+        "geometry": {
+          "type": "line",
+          "points": [
+            [0, 0, 0],
+            [0, 0, { "$ref": "config.guide.length" }]
+          ]
+        },
+        "material": {
+          "type": "dashedLine",
+          "color": { "$ref": "config.guide.color" },
+          "dashSize": { "$ref": "config.guide.dashSize" },
+          "gapSize": { "$ref": "config.guide.gapSize" },
+          "transparent": true,
+          "opacity": { "$ref": "config.guide.opacity" }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,1326 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "narration-a0d8dfed-0fcb-4e5d-92b6-3147dc2c1dfb",
+      "title": "Adrift in Space",
+      "sentenceId": "e460485b-5fcd-41d1-aa2a-c8f926fc9f09",
+      "startFrame": 0,
+      "durationFrames": 123,
+      "durationSeconds": 4.08,
+      "text": "[whispering] Imagine drifting away from a space station, with nothing to hold on to.",
+      "description": "Astronot terlepas dari stasiun; kamera mendekat perlahan saat tangannya meraih pegangan yang semakin jauh.",
+      "emotion": "automatic",
+      "generatedText": "[whispering] Imagine drifting away from a space station, with nothing to hold on to.",
+      "audioFile": "narasi/adrift-in-space-67d1f915/kalimat-001-e460485b-5fc.mp3",
+      "wordTimings": [
+        {
+          "word": "[whispering]",
+          "startSeconds": 0,
+          "endSeconds": 0.333,
+          "startFrame": 0,
+          "endFrame": 10
+        },
+        {
+          "word": "Imagine",
+          "startSeconds": 0.342,
+          "endSeconds": 0.4,
+          "startFrame": 10,
+          "endFrame": 12
+        },
+        {
+          "word": "drifting",
+          "startSeconds": 0.444,
+          "endSeconds": 0.8,
+          "startFrame": 13,
+          "endFrame": 24
+        },
+        {
+          "word": "away",
+          "startSeconds": 0.88,
+          "endSeconds": 1.2,
+          "startFrame": 26,
+          "endFrame": 36
+        },
+        {
+          "word": "from",
+          "startSeconds": 1.232,
+          "endSeconds": 1.36,
+          "startFrame": 36,
+          "endFrame": 41
+        },
+        {
+          "word": "a",
+          "startSeconds": 1.4,
+          "endSeconds": 1.44,
+          "startFrame": 42,
+          "endFrame": 44
+        },
+        {
+          "word": "space",
+          "startSeconds": 1.507,
+          "endSeconds": 1.84,
+          "startFrame": 45,
+          "endFrame": 56
+        },
+        {
+          "word": "station,",
+          "startSeconds": 1.89,
+          "endSeconds": 2.64,
+          "startFrame": 56,
+          "endFrame": 80
+        },
+        {
+          "word": "with",
+          "startSeconds": 2.672,
+          "endSeconds": 2.8,
+          "startFrame": 80,
+          "endFrame": 84
+        },
+        {
+          "word": "nothing",
+          "startSeconds": 2.85,
+          "endSeconds": 3.2,
+          "startFrame": 85,
+          "endFrame": 96
+        },
+        {
+          "word": "to",
+          "startSeconds": 3.227,
+          "endSeconds": 3.28,
+          "startFrame": 96,
+          "endFrame": 99
+        },
+        {
+          "word": "hold",
+          "startSeconds": 3.328,
+          "endSeconds": 3.52,
+          "startFrame": 99,
+          "endFrame": 106
+        },
+        {
+          "word": "on",
+          "startSeconds": 3.6,
+          "endSeconds": 3.76,
+          "startFrame": 108,
+          "endFrame": 113
+        },
+        {
+          "word": "to.",
+          "startSeconds": 3.867,
+          "endSeconds": 4.08,
+          "startFrame": 116,
+          "endFrame": 123
+        }
+      ]
+    },
+    {
+      "id": "narration-054606b1-686f-4438-bf50-a2cb7b603f2c",
+      "title": "Adrift in Space",
+      "sentenceId": "d48f3348-af65-4ab5-8079-9ee442ad8283",
+      "startFrame": 135,
+      "durationFrames": 68,
+      "durationSeconds": 2.24,
+      "text": "Ahead of you, Earth looks so close.",
+      "description": "Tampilkan Bumi besar di belakang astronot; kamera bergeser dari Bumi ke stasiun yang tampak jauh.",
+      "emotion": "automatic",
+      "generatedText": "Ahead of you, Earth looks so close.",
+      "audioFile": "narasi/adrift-in-space-67d1f915/kalimat-002-d48f3348-af6.mp3",
+      "wordTimings": [
+        {
+          "word": "Ahead",
+          "startSeconds": 0,
+          "endSeconds": 0.16,
+          "startFrame": 0,
+          "endFrame": 5
+        },
+        {
+          "word": "of",
+          "startSeconds": 0.187,
+          "endSeconds": 0.24,
+          "startFrame": 5,
+          "endFrame": 8
+        },
+        {
+          "word": "you,",
+          "startSeconds": 0.3,
+          "endSeconds": 0.8,
+          "startFrame": 9,
+          "endFrame": 24
+        },
+        {
+          "word": "Earth",
+          "startSeconds": 0.853,
+          "endSeconds": 1.12,
+          "startFrame": 25,
+          "endFrame": 34
+        },
+        {
+          "word": "looks",
+          "startSeconds": 1.173,
+          "endSeconds": 1.44,
+          "startFrame": 35,
+          "endFrame": 44
+        },
+        {
+          "word": "so",
+          "startSeconds": 1.493,
+          "endSeconds": 1.6,
+          "startFrame": 44,
+          "endFrame": 48
+        },
+        {
+          "word": "close.",
+          "startSeconds": 1.693,
+          "endSeconds": 2.24,
+          "startFrame": 50,
+          "endFrame": 68
+        }
+      ]
+    },
+    {
+      "id": "narration-ebaa5c2e-f27e-47ea-b16a-63797a2c39ce",
+      "title": "Adrift in Space",
+      "sentenceId": "2f1ea522-1d0e-438e-8ac7-439c484453bb",
+      "startFrame": 215,
+      "durationFrames": 147,
+      "durationSeconds": 4.88,
+      "text": "[gasping] You wave your arms with all your strength, but you get no closer to the station.",
+      "description": "Close-up astronot mengayunkan kedua tangan dengan panik; jarak terhadap stasiun tidak berkurang.",
+      "emotion": "automatic",
+      "generatedText": "[gasping] You wave your arms with all your strength, but you get no closer to the station.",
+      "audioFile": "narasi/adrift-in-space-67d1f915/kalimat-003-2f1ea522-1d0.mp3",
+      "wordTimings": [
+        {
+          "word": "[gasping]",
+          "startSeconds": 0,
+          "endSeconds": 0.48,
+          "startFrame": 0,
+          "endFrame": 15
+        },
+        {
+          "word": "You",
+          "startSeconds": 0.52,
+          "endSeconds": 0.64,
+          "startFrame": 15,
+          "endFrame": 20
+        },
+        {
+          "word": "wave",
+          "startSeconds": 0.688,
+          "endSeconds": 0.88,
+          "startFrame": 20,
+          "endFrame": 27
+        },
+        {
+          "word": "your",
+          "startSeconds": 0.912,
+          "endSeconds": 1.04,
+          "startFrame": 27,
+          "endFrame": 32
+        },
+        {
+          "word": "arms",
+          "startSeconds": 1.12,
+          "endSeconds": 1.44,
+          "startFrame": 33,
+          "endFrame": 44
+        },
+        {
+          "word": "with",
+          "startSeconds": 1.456,
+          "endSeconds": 1.52,
+          "startFrame": 43,
+          "endFrame": 46
+        },
+        {
+          "word": "all",
+          "startSeconds": 1.6,
+          "endSeconds": 1.84,
+          "startFrame": 48,
+          "endFrame": 56
+        },
+        {
+          "word": "your",
+          "startSeconds": 1.888,
+          "endSeconds": 2.08,
+          "startFrame": 56,
+          "endFrame": 63
+        },
+        {
+          "word": "strength,",
+          "startSeconds": 2.142,
+          "endSeconds": 3.04,
+          "startFrame": 64,
+          "endFrame": 92
+        },
+        {
+          "word": "but",
+          "startSeconds": 3.08,
+          "endSeconds": 3.2,
+          "startFrame": 92,
+          "endFrame": 96
+        },
+        {
+          "word": "you",
+          "startSeconds": 3.22,
+          "endSeconds": 3.28,
+          "startFrame": 96,
+          "endFrame": 99
+        },
+        {
+          "word": "get",
+          "startSeconds": 3.32,
+          "endSeconds": 3.44,
+          "startFrame": 99,
+          "endFrame": 104
+        },
+        {
+          "word": "no",
+          "startSeconds": 3.493,
+          "endSeconds": 3.6,
+          "startFrame": 104,
+          "endFrame": 108
+        },
+        {
+          "word": "closer",
+          "startSeconds": 3.669,
+          "endSeconds": 4.08,
+          "startFrame": 110,
+          "endFrame": 123
+        },
+        {
+          "word": "to",
+          "startSeconds": 4.107,
+          "endSeconds": 4.16,
+          "startFrame": 123,
+          "endFrame": 125
+        },
+        {
+          "word": "the",
+          "startSeconds": 4.2,
+          "endSeconds": 4.32,
+          "startFrame": 126,
+          "endFrame": 130
+        },
+        {
+          "word": "station.",
+          "startSeconds": 4.38,
+          "endSeconds": 4.88,
+          "startFrame": 131,
+          "endFrame": 147
+        }
+      ]
+    },
+    {
+      "id": "narration-8069ff96-14a7-4f6d-9bdd-c7438f8d37b0",
+      "title": "Adrift in Space",
+      "sentenceId": "db58cd5b-e8cc-45c5-b576-34d38f88fb7e",
+      "startFrame": 374,
+      "durationFrames": 142,
+      "durationSeconds": 4.72,
+      "text": "When you swim, your hands push water backward, and the water pushes you forward.",
+      "description": "Transisi ke ilustrasi perenang: tangan mendorong air ke belakang, panah menunjukkan tubuh bergerak maju.",
+      "emotion": "automatic",
+      "generatedText": "When you swim, your hands push water backward, and the water pushes you forward.",
+      "audioFile": "narasi/adrift-in-space-67d1f915/kalimat-004-db58cd5b-e8c.mp3",
+      "wordTimings": [
+        {
+          "word": "When",
+          "startSeconds": 0,
+          "endSeconds": 0.16,
+          "startFrame": 0,
+          "endFrame": 5
+        },
+        {
+          "word": "you",
+          "startSeconds": 0.2,
+          "endSeconds": 0.32,
+          "startFrame": 6,
+          "endFrame": 10
+        },
+        {
+          "word": "swim,",
+          "startSeconds": 0.4,
+          "endSeconds": 1.04,
+          "startFrame": 12,
+          "endFrame": 32
+        },
+        {
+          "word": "your",
+          "startSeconds": 1.072,
+          "endSeconds": 1.2,
+          "startFrame": 32,
+          "endFrame": 36
+        },
+        {
+          "word": "hands",
+          "startSeconds": 1.267,
+          "endSeconds": 1.6,
+          "startFrame": 38,
+          "endFrame": 48
+        },
+        {
+          "word": "push",
+          "startSeconds": 1.648,
+          "endSeconds": 1.84,
+          "startFrame": 49,
+          "endFrame": 56
+        },
+        {
+          "word": "water",
+          "startSeconds": 1.907,
+          "endSeconds": 2.24,
+          "startFrame": 57,
+          "endFrame": 68
+        },
+        {
+          "word": "backward,",
+          "startSeconds": 2.284,
+          "endSeconds": 3.04,
+          "startFrame": 68,
+          "endFrame": 92
+        },
+        {
+          "word": "and",
+          "startSeconds": 3.06,
+          "endSeconds": 3.12,
+          "startFrame": 91,
+          "endFrame": 94
+        },
+        {
+          "word": "the",
+          "startSeconds": 3.16,
+          "endSeconds": 3.28,
+          "startFrame": 94,
+          "endFrame": 99
+        },
+        {
+          "word": "water",
+          "startSeconds": 3.333,
+          "endSeconds": 3.6,
+          "startFrame": 99,
+          "endFrame": 108
+        },
+        {
+          "word": "pushes",
+          "startSeconds": 3.657,
+          "endSeconds": 4,
+          "startFrame": 109,
+          "endFrame": 120
+        },
+        {
+          "word": "you",
+          "startSeconds": 4.04,
+          "endSeconds": 4.16,
+          "startFrame": 121,
+          "endFrame": 125
+        },
+        {
+          "word": "forward.",
+          "startSeconds": 4.21,
+          "endSeconds": 4.72,
+          "startFrame": 126,
+          "endFrame": 142
+        }
+      ]
+    },
+    {
+      "id": "narration-db476f2b-fda6-483d-996e-1c01f0be4511",
+      "title": "Adrift in Space",
+      "sentenceId": "f0fca361-239d-4406-8eda-f40aea5ba287",
+      "startFrame": 528,
+      "durationFrames": 135,
+      "durationSeconds": 4.48,
+      "text": "[slowly] But space is almost empty, with too little air to push against.",
+      "description": "Kembali ke ruang angkasa; tampilkan tangan bergerak melalui kehampaan tanpa air untuk didorong.",
+      "emotion": "automatic",
+      "generatedText": "[slowly] But space is almost empty, with too little air to push against.",
+      "audioFile": "narasi/adrift-in-space-67d1f915/kalimat-005-f0fca361-239.mp3",
+      "wordTimings": [
+        {
+          "word": "[slowly]",
+          "startSeconds": 0,
+          "endSeconds": 0.064,
+          "startFrame": 0,
+          "endFrame": 2
+        },
+        {
+          "word": "But",
+          "startSeconds": 0.068,
+          "endSeconds": 0.08,
+          "startFrame": 2,
+          "endFrame": 3
+        },
+        {
+          "word": "space",
+          "startSeconds": 0.16,
+          "endSeconds": 0.56,
+          "startFrame": 4,
+          "endFrame": 17
+        },
+        {
+          "word": "is",
+          "startSeconds": 0.64,
+          "endSeconds": 0.8,
+          "startFrame": 19,
+          "endFrame": 24
+        },
+        {
+          "word": "almost",
+          "startSeconds": 0.88,
+          "endSeconds": 1.36,
+          "startFrame": 26,
+          "endFrame": 41
+        },
+        {
+          "word": "empty,",
+          "startSeconds": 1.453,
+          "endSeconds": 1.92,
+          "startFrame": 43,
+          "endFrame": 58
+        },
+        {
+          "word": "with",
+          "startSeconds": 2.08,
+          "endSeconds": 2.72,
+          "startFrame": 62,
+          "endFrame": 82
+        },
+        {
+          "word": "too",
+          "startSeconds": 2.78,
+          "endSeconds": 2.96,
+          "startFrame": 83,
+          "endFrame": 89
+        },
+        {
+          "word": "little",
+          "startSeconds": 3.006,
+          "endSeconds": 3.28,
+          "startFrame": 90,
+          "endFrame": 99
+        },
+        {
+          "word": "air",
+          "startSeconds": 3.36,
+          "endSeconds": 3.6,
+          "startFrame": 100,
+          "endFrame": 108
+        },
+        {
+          "word": "to",
+          "startSeconds": 3.627,
+          "endSeconds": 3.68,
+          "startFrame": 108,
+          "endFrame": 111
+        },
+        {
+          "word": "push",
+          "startSeconds": 3.728,
+          "endSeconds": 3.92,
+          "startFrame": 111,
+          "endFrame": 118
+        },
+        {
+          "word": "against.",
+          "startSeconds": 3.98,
+          "endSeconds": 4.48,
+          "startFrame": 119,
+          "endFrame": 135
+        }
+      ]
+    },
+    {
+      "id": "narration-276612f7-fff8-4d72-b8f6-2a7fe4fd05b0",
+      "title": "Adrift in Space",
+      "sentenceId": "83665fd6-f9bc-420d-9123-d220061a5b5a",
+      "startFrame": 675,
+      "durationFrames": 149,
+      "durationSeconds": 4.96,
+      "text": "Flailing your arms can change your orientation, but it cannot carry you back to the station.",
+      "description": "Astronot memutar tubuh saat menggerakkan lengan; tandai pusat massa yang tetap mengikuti lintasan semula.",
+      "emotion": "automatic",
+      "generatedText": "Flailing your arms can change your orientation, but it cannot carry you back to the station.",
+      "audioFile": "narasi/adrift-in-space-67d1f915/kalimat-006-83665fd6-f9b.mp3",
+      "wordTimings": [
+        {
+          "word": "Flailing",
+          "startSeconds": 0,
+          "endSeconds": 0.4,
+          "startFrame": 0,
+          "endFrame": 12
+        },
+        {
+          "word": "your",
+          "startSeconds": 0.432,
+          "endSeconds": 0.56,
+          "startFrame": 12,
+          "endFrame": 17
+        },
+        {
+          "word": "arms",
+          "startSeconds": 0.64,
+          "endSeconds": 0.96,
+          "startFrame": 19,
+          "endFrame": 29
+        },
+        {
+          "word": "can",
+          "startSeconds": 1,
+          "endSeconds": 1.12,
+          "startFrame": 30,
+          "endFrame": 34
+        },
+        {
+          "word": "change",
+          "startSeconds": 1.166,
+          "endSeconds": 1.44,
+          "startFrame": 34,
+          "endFrame": 44
+        },
+        {
+          "word": "your",
+          "startSeconds": 1.472,
+          "endSeconds": 1.6,
+          "startFrame": 44,
+          "endFrame": 48
+        },
+        {
+          "word": "orientation,",
+          "startSeconds": 1.667,
+          "endSeconds": 2.8,
+          "startFrame": 50,
+          "endFrame": 84
+        },
+        {
+          "word": "but",
+          "startSeconds": 2.82,
+          "endSeconds": 2.88,
+          "startFrame": 84,
+          "endFrame": 87
+        },
+        {
+          "word": "it",
+          "startSeconds": 2.933,
+          "endSeconds": 3.04,
+          "startFrame": 87,
+          "endFrame": 92
+        },
+        {
+          "word": "cannot",
+          "startSeconds": 3.086,
+          "endSeconds": 3.36,
+          "startFrame": 92,
+          "endFrame": 101
+        },
+        {
+          "word": "carry",
+          "startSeconds": 3.413,
+          "endSeconds": 3.68,
+          "startFrame": 102,
+          "endFrame": 111
+        },
+        {
+          "word": "you",
+          "startSeconds": 3.72,
+          "endSeconds": 3.84,
+          "startFrame": 111,
+          "endFrame": 116
+        },
+        {
+          "word": "back",
+          "startSeconds": 3.888,
+          "endSeconds": 4.08,
+          "startFrame": 116,
+          "endFrame": 123
+        },
+        {
+          "word": "to",
+          "startSeconds": 4.107,
+          "endSeconds": 4.16,
+          "startFrame": 123,
+          "endFrame": 125
+        },
+        {
+          "word": "the",
+          "startSeconds": 4.18,
+          "endSeconds": 4.24,
+          "startFrame": 125,
+          "endFrame": 128
+        },
+        {
+          "word": "station.",
+          "startSeconds": 4.31,
+          "endSeconds": 4.96,
+          "startFrame": 129,
+          "endFrame": 149
+        }
+      ]
+    },
+    {
+      "id": "narration-77494dd4-bc0b-4af8-834a-eb0a8b117956",
+      "title": "Adrift in Space",
+      "sentenceId": "95f026ac-85f7-4e24-8f18-36c749c50cd8",
+      "startFrame": 836,
+      "durationFrames": 120,
+      "durationSeconds": 4,
+      "text": "If you keep drifting away, the growing distance can become harder to cross.",
+      "description": "Wide shot memperlihatkan astronot dan stasiun semakin berjauhan, dengan indikator jarak meningkat.",
+      "emotion": "automatic",
+      "generatedText": "If you keep drifting away, the growing distance can become harder to cross.",
+      "audioFile": "narasi/adrift-in-space-67d1f915/kalimat-007-95f026ac-85f.mp3",
+      "wordTimings": [
+        {
+          "word": "If",
+          "startSeconds": 0,
+          "endSeconds": 0.08,
+          "startFrame": 0,
+          "endFrame": 3
+        },
+        {
+          "word": "you",
+          "startSeconds": 0.12,
+          "endSeconds": 0.24,
+          "startFrame": 3,
+          "endFrame": 8
+        },
+        {
+          "word": "keep",
+          "startSeconds": 0.288,
+          "endSeconds": 0.48,
+          "startFrame": 8,
+          "endFrame": 15
+        },
+        {
+          "word": "drifting",
+          "startSeconds": 0.524,
+          "endSeconds": 0.88,
+          "startFrame": 15,
+          "endFrame": 27
+        },
+        {
+          "word": "away,",
+          "startSeconds": 0.96,
+          "endSeconds": 1.52,
+          "startFrame": 28,
+          "endFrame": 46
+        },
+        {
+          "word": "the",
+          "startSeconds": 1.56,
+          "endSeconds": 1.68,
+          "startFrame": 46,
+          "endFrame": 51
+        },
+        {
+          "word": "growing",
+          "startSeconds": 1.72,
+          "endSeconds": 2,
+          "startFrame": 51,
+          "endFrame": 60
+        },
+        {
+          "word": "distance",
+          "startSeconds": 2.053,
+          "endSeconds": 2.48,
+          "startFrame": 61,
+          "endFrame": 75
+        },
+        {
+          "word": "can",
+          "startSeconds": 2.52,
+          "endSeconds": 2.64,
+          "startFrame": 75,
+          "endFrame": 80
+        },
+        {
+          "word": "become",
+          "startSeconds": 2.686,
+          "endSeconds": 2.96,
+          "startFrame": 80,
+          "endFrame": 89
+        },
+        {
+          "word": "harder",
+          "startSeconds": 3.017,
+          "endSeconds": 3.36,
+          "startFrame": 90,
+          "endFrame": 101
+        },
+        {
+          "word": "to",
+          "startSeconds": 3.413,
+          "endSeconds": 3.52,
+          "startFrame": 102,
+          "endFrame": 106
+        },
+        {
+          "word": "cross.",
+          "startSeconds": 3.587,
+          "endSeconds": 4,
+          "startFrame": 107,
+          "endFrame": 120
+        }
+      ]
+    },
+    {
+      "id": "narration-1028bb14-b26e-4384-bdc2-f0bb3432582a",
+      "title": "Adrift in Space",
+      "sentenceId": "1cbf607a-cc6e-4126-b778-200128f3ca90",
+      "startFrame": 968,
+      "durationFrames": 58,
+      "durationSeconds": 1.92,
+      "text": "[softly] There is still hope.",
+      "description": "Gerakan berhenti sejenak; sorot wajah astronot yang menyadari masih ada pilihan.",
+      "emotion": "automatic",
+      "generatedText": "[softly] There is still hope.",
+      "audioFile": "narasi/adrift-in-space-67d1f915/kalimat-008-1cbf607a-cc6.mp3",
+      "wordTimings": [
+        {
+          "word": "[softly]",
+          "startSeconds": 0,
+          "endSeconds": 0.2,
+          "startFrame": 0,
+          "endFrame": 6
+        },
+        {
+          "word": "There",
+          "startSeconds": 0.207,
+          "endSeconds": 0.24,
+          "startFrame": 6,
+          "endFrame": 8
+        },
+        {
+          "word": "is",
+          "startSeconds": 0.293,
+          "endSeconds": 0.4,
+          "startFrame": 8,
+          "endFrame": 12
+        },
+        {
+          "word": "still",
+          "startSeconds": 0.48,
+          "endSeconds": 0.88,
+          "startFrame": 14,
+          "endFrame": 27
+        },
+        {
+          "word": "hope.",
+          "startSeconds": 0.976,
+          "endSeconds": 1.92,
+          "startFrame": 29,
+          "endFrame": 58
+        }
+      ]
+    },
+    {
+      "id": "narration-795c6f6e-0786-42c0-a808-a65dc60d21ca",
+      "title": "Adrift in Space",
+      "sentenceId": "16b6fae1-2749-4c52-9ee8-13d13f6bb5af",
+      "startFrame": 1038,
+      "durationFrames": 147,
+      "durationSeconds": 4.88,
+      "text": "Throw an object in the opposite direction, and its recoil can push you toward the station.",
+      "description": "Astronot melempar benda ke arah berlawanan dari stasiun; panah memperlihatkan dorongan kecil menuju stasiun.",
+      "emotion": "automatic",
+      "generatedText": "Throw an object in the opposite direction, and its recoil can push you toward the station.",
+      "audioFile": "narasi/adrift-in-space-67d1f915/kalimat-009-16b6fae1-274.mp3",
+      "wordTimings": [
+        {
+          "word": "Throw",
+          "startSeconds": 0,
+          "endSeconds": 0.24,
+          "startFrame": 0,
+          "endFrame": 8
+        },
+        {
+          "word": "an",
+          "startSeconds": 0.293,
+          "endSeconds": 0.4,
+          "startFrame": 8,
+          "endFrame": 12
+        },
+        {
+          "word": "object",
+          "startSeconds": 0.457,
+          "endSeconds": 0.8,
+          "startFrame": 13,
+          "endFrame": 24
+        },
+        {
+          "word": "in",
+          "startSeconds": 0.827,
+          "endSeconds": 0.88,
+          "startFrame": 24,
+          "endFrame": 27
+        },
+        {
+          "word": "the",
+          "startSeconds": 0.92,
+          "endSeconds": 1.04,
+          "startFrame": 27,
+          "endFrame": 32
+        },
+        {
+          "word": "opposite",
+          "startSeconds": 1.076,
+          "endSeconds": 1.36,
+          "startFrame": 32,
+          "endFrame": 41
+        },
+        {
+          "word": "direction,",
+          "startSeconds": 1.416,
+          "endSeconds": 2.32,
+          "startFrame": 42,
+          "endFrame": 70
+        },
+        {
+          "word": "and",
+          "startSeconds": 2.34,
+          "endSeconds": 2.4,
+          "startFrame": 70,
+          "endFrame": 72
+        },
+        {
+          "word": "its",
+          "startSeconds": 2.44,
+          "endSeconds": 2.56,
+          "startFrame": 73,
+          "endFrame": 77
+        },
+        {
+          "word": "recoil",
+          "startSeconds": 2.651,
+          "endSeconds": 3.2,
+          "startFrame": 79,
+          "endFrame": 96
+        },
+        {
+          "word": "can",
+          "startSeconds": 3.24,
+          "endSeconds": 3.36,
+          "startFrame": 97,
+          "endFrame": 101
+        },
+        {
+          "word": "push",
+          "startSeconds": 3.408,
+          "endSeconds": 3.6,
+          "startFrame": 102,
+          "endFrame": 108
+        },
+        {
+          "word": "you",
+          "startSeconds": 3.64,
+          "endSeconds": 3.76,
+          "startFrame": 109,
+          "endFrame": 113
+        },
+        {
+          "word": "toward",
+          "startSeconds": 3.806,
+          "endSeconds": 4.08,
+          "startFrame": 114,
+          "endFrame": 123
+        },
+        {
+          "word": "the",
+          "startSeconds": 4.1,
+          "endSeconds": 4.16,
+          "startFrame": 122,
+          "endFrame": 125
+        },
+        {
+          "word": "station.",
+          "startSeconds": 4.24,
+          "endSeconds": 4.88,
+          "startFrame": 127,
+          "endFrame": 147
+        }
+      ]
+    },
+    {
+      "id": "narration-6064bdd0-217d-495e-9927-f89e6d6d9e71",
+      "title": "Adrift in Space",
+      "sentenceId": "dcb7bafb-5923-4398-b5c6-3aeab2c3c9b6",
+      "startFrame": 1197,
+      "durationFrames": 130,
+      "durationSeconds": 4.32,
+      "text": "Or, if you have one, use a rescue thruster while your crewmates try to help.",
+      "description": "Alternatif visual: nyalakan pendorong penyelamat pada pakaian; rekan di stasiun bersiap membantu.",
+      "emotion": "automatic",
+      "generatedText": "Or, if you have one, use a rescue thruster while your crewmates try to help.",
+      "audioFile": "narasi/adrift-in-space-67d1f915/kalimat-010-dcb7bafb-592.mp3",
+      "wordTimings": [
+        {
+          "word": "Or,",
+          "startSeconds": 0,
+          "endSeconds": 0.24,
+          "startFrame": 0,
+          "endFrame": 8
+        },
+        {
+          "word": "if",
+          "startSeconds": 0.293,
+          "endSeconds": 0.4,
+          "startFrame": 8,
+          "endFrame": 12
+        },
+        {
+          "word": "you",
+          "startSeconds": 0.44,
+          "endSeconds": 0.56,
+          "startFrame": 13,
+          "endFrame": 17
+        },
+        {
+          "word": "have",
+          "startSeconds": 0.592,
+          "endSeconds": 0.72,
+          "startFrame": 17,
+          "endFrame": 22
+        },
+        {
+          "word": "one,",
+          "startSeconds": 0.78,
+          "endSeconds": 1.28,
+          "startFrame": 23,
+          "endFrame": 39
+        },
+        {
+          "word": "use",
+          "startSeconds": 1.34,
+          "endSeconds": 1.52,
+          "startFrame": 40,
+          "endFrame": 46
+        },
+        {
+          "word": "a",
+          "startSeconds": 1.56,
+          "endSeconds": 1.6,
+          "startFrame": 46,
+          "endFrame": 48
+        },
+        {
+          "word": "rescue",
+          "startSeconds": 1.657,
+          "endSeconds": 2,
+          "startFrame": 49,
+          "endFrame": 60
+        },
+        {
+          "word": "thruster",
+          "startSeconds": 2.04,
+          "endSeconds": 2.48,
+          "startFrame": 61,
+          "endFrame": 75
+        },
+        {
+          "word": "while",
+          "startSeconds": 2.533,
+          "endSeconds": 2.8,
+          "startFrame": 75,
+          "endFrame": 84
+        },
+        {
+          "word": "your",
+          "startSeconds": 2.832,
+          "endSeconds": 2.96,
+          "startFrame": 84,
+          "endFrame": 89
+        },
+        {
+          "word": "crewmates",
+          "startSeconds": 3.024,
+          "endSeconds": 3.52,
+          "startFrame": 90,
+          "endFrame": 106
+        },
+        {
+          "word": "try",
+          "startSeconds": 3.58,
+          "endSeconds": 3.76,
+          "startFrame": 107,
+          "endFrame": 113
+        },
+        {
+          "word": "to",
+          "startSeconds": 3.787,
+          "endSeconds": 3.84,
+          "startFrame": 113,
+          "endFrame": 116
+        },
+        {
+          "word": "help.",
+          "startSeconds": 3.92,
+          "endSeconds": 4.32,
+          "startFrame": 117,
+          "endFrame": 130
+        }
+      ]
+    },
+    {
+      "id": "narration-7cba7bd6-29b2-4df4-8643-674ce790f49f",
+      "title": "Adrift in Space",
+      "sentenceId": "1c938987-bfed-43bd-ab58-4022d435b5f0",
+      "startFrame": 1339,
+      "durationFrames": 128,
+      "durationSeconds": 4.24,
+      "text": "[whispering] But without a way to change your motion, you will keep drifting along your path.",
+      "description": "Jika tidak ada dorongan, tampilkan astronot terus mengikuti lintasannya sementara stasiun menjauh.",
+      "emotion": "automatic",
+      "generatedText": "[whispering] But without a way to change your motion, you will keep drifting along your path.",
+      "audioFile": "narasi/adrift-in-space-67d1f915/kalimat-011-1c938987-bfe.mp3",
+      "wordTimings": [
+        {
+          "word": "[whispering]",
+          "startSeconds": 0,
+          "endSeconds": 0.067,
+          "startFrame": 0,
+          "endFrame": 3
+        },
+        {
+          "word": "But",
+          "startSeconds": 0.07,
+          "endSeconds": 0.08,
+          "startFrame": 2,
+          "endFrame": 3
+        },
+        {
+          "word": "without",
+          "startSeconds": 0.13,
+          "endSeconds": 0.48,
+          "startFrame": 3,
+          "endFrame": 15
+        },
+        {
+          "word": "a",
+          "startSeconds": 0.52,
+          "endSeconds": 0.56,
+          "startFrame": 15,
+          "endFrame": 17
+        },
+        {
+          "word": "way",
+          "startSeconds": 0.62,
+          "endSeconds": 0.8,
+          "startFrame": 18,
+          "endFrame": 24
+        },
+        {
+          "word": "to",
+          "startSeconds": 0.853,
+          "endSeconds": 0.96,
+          "startFrame": 25,
+          "endFrame": 29
+        },
+        {
+          "word": "change",
+          "startSeconds": 1.006,
+          "endSeconds": 1.28,
+          "startFrame": 30,
+          "endFrame": 39
+        },
+        {
+          "word": "your",
+          "startSeconds": 1.296,
+          "endSeconds": 1.36,
+          "startFrame": 38,
+          "endFrame": 41
+        },
+        {
+          "word": "motion,",
+          "startSeconds": 1.44,
+          "endSeconds": 2.32,
+          "startFrame": 43,
+          "endFrame": 70
+        },
+        {
+          "word": "you",
+          "startSeconds": 2.34,
+          "endSeconds": 2.4,
+          "startFrame": 70,
+          "endFrame": 72
+        },
+        {
+          "word": "will",
+          "startSeconds": 2.448,
+          "endSeconds": 2.64,
+          "startFrame": 73,
+          "endFrame": 80
+        },
+        {
+          "word": "keep",
+          "startSeconds": 2.688,
+          "endSeconds": 2.88,
+          "startFrame": 80,
+          "endFrame": 87
+        },
+        {
+          "word": "drifting",
+          "startSeconds": 2.924,
+          "endSeconds": 3.28,
+          "startFrame": 87,
+          "endFrame": 99
+        },
+        {
+          "word": "along",
+          "startSeconds": 3.32,
+          "endSeconds": 3.52,
+          "startFrame": 99,
+          "endFrame": 106
+        },
+        {
+          "word": "your",
+          "startSeconds": 3.568,
+          "endSeconds": 3.76,
+          "startFrame": 107,
+          "endFrame": 113
+        },
+        {
+          "word": "path.",
+          "startSeconds": 3.84,
+          "endSeconds": 4.24,
+          "startFrame": 115,
+          "endFrame": 128
+        }
+      ]
+    },
+    {
+      "id": "narration-b0616c6d-1b35-478f-9836-b058ddcb912e",
+      "title": "Adrift in Space",
+      "sentenceId": "f5048677-26c3-4588-8a1e-37f596bf3d89",
+      "startFrame": 1479,
+      "durationFrames": 171,
+      "durationSeconds": 5.68,
+      "text": "[slowly] You are not trapped forever, but you are racing against time before your oxygen runs out.",
+      "description": "Close-up indikator oksigen yang menurun, lalu tarik kamera menjauh untuk penutup dramatis.",
+      "emotion": "automatic",
+      "generatedText": "[slowly] You are not trapped forever, but you are racing against time before your oxygen runs out.",
+      "audioFile": "narasi/adrift-in-space-67d1f915/kalimat-012-f5048677-26c.mp3",
+      "wordTimings": [
+        {
+          "word": "[slowly]",
+          "startSeconds": 0,
+          "endSeconds": 0.128,
+          "startFrame": 0,
+          "endFrame": 4
+        },
+        {
+          "word": "You",
+          "startSeconds": 0.136,
+          "endSeconds": 0.16,
+          "startFrame": 4,
+          "endFrame": 5
+        },
+        {
+          "word": "are",
+          "startSeconds": 0.18,
+          "endSeconds": 0.24,
+          "startFrame": 5,
+          "endFrame": 8
+        },
+        {
+          "word": "not",
+          "startSeconds": 0.32,
+          "endSeconds": 0.56,
+          "startFrame": 9,
+          "endFrame": 17
+        },
+        {
+          "word": "trapped",
+          "startSeconds": 0.61,
+          "endSeconds": 0.96,
+          "startFrame": 18,
+          "endFrame": 29
+        },
+        {
+          "word": "forever,",
+          "startSeconds": 1.03,
+          "endSeconds": 1.96,
+          "startFrame": 30,
+          "endFrame": 59
+        },
+        {
+          "word": "but",
+          "startSeconds": 2.07,
+          "endSeconds": 2.4,
+          "startFrame": 62,
+          "endFrame": 72
+        },
+        {
+          "word": "you",
+          "startSeconds": 2.44,
+          "endSeconds": 2.56,
+          "startFrame": 73,
+          "endFrame": 77
+        },
+        {
+          "word": "are",
+          "startSeconds": 2.6,
+          "endSeconds": 2.72,
+          "startFrame": 78,
+          "endFrame": 82
+        },
+        {
+          "word": "racing",
+          "startSeconds": 2.777,
+          "endSeconds": 3.12,
+          "startFrame": 83,
+          "endFrame": 94
+        },
+        {
+          "word": "against",
+          "startSeconds": 3.17,
+          "endSeconds": 3.52,
+          "startFrame": 95,
+          "endFrame": 106
+        },
+        {
+          "word": "time",
+          "startSeconds": 3.584,
+          "endSeconds": 3.84,
+          "startFrame": 107,
+          "endFrame": 116
+        },
+        {
+          "word": "before",
+          "startSeconds": 3.886,
+          "endSeconds": 4.16,
+          "startFrame": 116,
+          "endFrame": 125
+        },
+        {
+          "word": "your",
+          "startSeconds": 4.208,
+          "endSeconds": 4.4,
+          "startFrame": 126,
+          "endFrame": 132
+        },
+        {
+          "word": "oxygen",
+          "startSeconds": 4.469,
+          "endSeconds": 4.88,
+          "startFrame": 134,
+          "endFrame": 147
+        },
+        {
+          "word": "runs",
+          "startSeconds": 4.944,
+          "endSeconds": 5.2,
+          "startFrame": 148,
+          "endFrame": 156
+        },
+        {
+          "word": "out.",
+          "startSeconds": 5.28,
+          "endSeconds": 5.68,
+          "startFrame": 158,
+          "endFrame": 171
+        }
+      ]
+    }
+  ]
+}

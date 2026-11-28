@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "enabled": false,
+  "sequenceLength": 56,
+  "explosion": {
+    "time": 20.2,
+    "debrisLifetime": 1.8,
+    "flashDuration": 0.35,
+    "fragmentCount": 36,
+    "fragmentSpeed": 1.7
+  },
+  "rocket": {
+    "positionKeys": [
+      { "time": 13.2, "value": [4.48, 7.48, 9.12] },
+      { "time": 14.4, "value": [4.52, 7.52, 9.19] },
+      { "time": 16, "value": [4.48, 7.54, 9.21] },
+      { "time": 18, "value": [4.38, 7.5, 9.15] },
+      { "time": 20, "value": [4.42, 7.47, 9.1] }
+    ],
+    "verticalRotationKeys": [
+      { "time": 13.2, "value": [0.64, -0.23, -0.52] },
+      { "time": 14.4, "value": [0.32, -0.11, -0.26] },
+      { "time": 15, "value": [0.14, -0.05, -0.11] },
+      { "time": 15.8, "value": [0, 0, 0] },
+      { "time": 16, "value": [0, 0, 0] },
+      { "time": 18, "value": [0, 0, 0] },
+      { "time": 20, "value": [0, 0, 0] }
+    ],
+    "hatchOpenKeys": [
+      { "time": 12, "value": 0 },
+      { "time": 14.4, "value": 0 },
+      { "time": 15, "value": 0.12 },
+      { "time": 15.8, "value": 1 },
+      { "time": 20, "value": 1 }
+    ]
+  },
+  "cameraTargetKeys": [
+    { "time": 0, "value": [0, 0, 0] },
+    { "time": 9.2, "value": [0.4, 1.3, 1.5] },
+    { "time": 10.2, "value": [1.5, 4.5, 4.5] },
+    { "time": 11.1, "value": [2.8, 5.6, 6.6] },
+    { "time": 12, "value": [4.3, 6.6, 8.7] },
+    { "time": 13.2, "value": [4.48, 6.8, 9] },
+    { "time": 14.4, "value": [4.52, 6.9, 9.1] },
+    { "time": 15.8, "value": [4.5, 7.3, 9.45] },
+    { "time": 16, "value": [4.45, 7, 9.3] },
+    { "time": 18, "value": [4.3, 7, 9.5] },
+    { "time": 20, "value": [4.35, 6.95, 9.5] }
+  ],
+  "cameraTargetLegacyKeyframeIds": [
+    "camera_vertical_target_x",
+    "camera_vertical_target_y",
+    "camera_vertical_target_z"
+  ],
+  "astronautExit": {
+    "scaleTransition": {
+      "startTime": 15.6,
+      "endTime": 17.6,
+      "startScale": 0.2
+    },
+    "legacyKeyframeIds": [
+      "astronaut_position_x_15_6",
+      "7ILDr5QM7A",
+      "astronaut_position_x_16_2",
+      "astronaut_position_x_17",
+      "astronaut_position_x_18_3",
+      "astronaut_position_x_20",
+      "astronaut_position_y_15_6",
+      "xqczzuG5a7",
+      "astronaut_position_y_16_2",
+      "astronaut_position_y_17",
+      "astronaut_position_y_18_3",
+      "astronaut_position_y_20",
+      "astronaut_position_z_15_6",
+      "ZOGVPaU0e5",
+      "astronaut_position_z_16_2",
+      "astronaut_position_z_17",
+      "astronaut_position_z_18_3",
+      "astronaut_position_z_20",
+      "astronaut_rotation_x_15_6",
+      "astronaut_rotation_x_16_2",
+      "astronaut_rotation_x_17",
+      "astronaut_rotation_x_18_3",
+      "astronaut_rotation_x_20",
+      "astronaut_rotation_y_15_6",
+      "astronaut_rotation_y_16_2",
+      "astronaut_rotation_y_17",
+      "astronaut_rotation_y_18_3",
+      "astronaut_rotation_y_20",
+      "astronaut_rotation_z_15_6",
+      "astronaut_rotation_z_16_2",
+      "astronaut_rotation_z_17",
+      "astronaut_rotation_z_18_3",
+      "astronaut_rotation_z_20"
+    ],
+    "localPoses": [
+      {
+        "time": 15.6,
+        "position": [0.016859420334291466, -0.265426444978833, 0.15236985470319073],
+        "rotation": [-0.03533280835065668, 0.01152536890940366, 0.027922410448085758]
+      },
+      {
+        "time": 16.167,
+        "position": [0.07338189773425474, -0.3711115766470918, 0.47185323781522504],
+        "rotation": [0, 0, 0],
+        "positionHandles": [0.5, 1, 0.5, 0]
+      },
+      {
+        "time": 16.2,
+        "position": [0.000000000028876795, -0.0500000001108474, 0.44000000001307205],
+        "rotation": [0, 0, 0]
+      },
+      {
+        "time": 17,
+        "position": [-0.000000000001663854, -0.050000000000665915, 0.8499999999274045],
+        "rotation": [0.0299999999947613, -0.07999999998603015, 0.039999999993015074]
+      },
+      {
+        "time": 18.3,
+        "position": [0.11999999998486406, 0.07999999998249745, 1.079999999967948],
+        "rotation": [0.059999999994761306, -0.11999999999301506, 0.08999999999126886]
+      },
+      {
+        "time": 20,
+        "position": [0.2599999999765501, 0.1399999999887745, 1.1799999999812898],
+        "rotation": [0.020000000006984927, -0.08000000000698494, 0.040000000008731156]
+      },
+      {
+        "time": 20.2,
+        "position": [0.45, 0.3, 0.7],
+        "rotation": [0.45, -0.15, 0.55]
+      },
+      {
+        "time": 20.45,
+        "position": [1.1, 0.8, 0.9],
+        "rotation": [1.1, 0.35, -0.75]
+      },
+      {
+        "time": 20.9,
+        "position": [2.1, 1.4, 1.1],
+        "rotation": [2.25, -0.6, 1.65]
+      },
+      {
+        "time": 21.4,
+        "position": [3.1, 1.9, 1.6],
+        "rotation": [3.55, 0.45, 2.35]
+      },
+      {
+        "time": 22,
+        "position": [3.8, 2.2, 2],
+        "rotation": [5, -0.2, 3.55]
+      }
+    ]
+  }
+}

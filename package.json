@@ -5,6 +5,10 @@
   "description": "Editor tulang 2D dan viewer animasi BVH",
   "scripts": {
     "build:theatre": "esbuild theatre-bootstrap.js --bundle --format=esm --minify --outfile=theatre.bundle.js",
+    "generate:rocket-exit": "node scripts/generate-rocket-exit-state.mjs",
+    "check:rocket-exit": "node scripts/generate-rocket-exit-state.mjs --check",
+    "test:audio": "node --test tests/audio-timeline.test.mjs",
+    "test:narration": "node --test tests/narration-timing.test.mjs",
     "prestart": "npm run build:theatre",
     "start": "node server.js"
   },

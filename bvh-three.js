@@ -405,22 +405,12 @@ function getFramePose() {
 }
 
 function getMappedDirections(pose) {
-  const vectors = new Map();
-  Object.entries(state.assignments).forEach(([sourceName, boneId]) => {
-    const node = state.nodesByName.get(sourceName);
-    if (!node || !pose[node.name]) return;
-
-    if (!node.parent || !pose[node.parent.name]) return;
-    const sourceVector = new THREE.Vector3(...pose[node.name].pos)
-      .sub(new THREE.Vector3(...pose[node.parent.name].pos));
-    if (!sourceVector || sourceVector.lengthSq() < 1e-8) return;
-    if (!vectors.has(boneId)) vectors.set(boneId, new THREE.Vector3());
-    vectors.get(boneId).add(sourceVector);
-  });
-  vectors.forEach(vector => {
-    if (vector.lengthSq() > 1e-8) vector.normalize();
-  });
-  return vectors;
+  return new Map(
+    Array.from(
+      window.BVHViewer.getMappedDirections(state.nodesByName, pose, state.assignments),
+      ([boneId, direction]) => [boneId, new THREE.Vector3(...direction)],
+    ),
+  );
 }
 
 function updateRig() {

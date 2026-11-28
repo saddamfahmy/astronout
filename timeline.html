@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Timeline Astronot</title>
+    <link rel="stylesheet" href="/timeline.css">
+    <script type="module" src="/timeline.js"></script>
+</head>
+<body>
+    <header class="toolbar">
+        <div class="brand">
+            <strong>ASTRONOT</strong>
+            <span>REMOTE TIMELINE</span>
+        </div>
+        <div class="transport" aria-label="Kontrol playback timeline">
+            <button type="button" data-command="rewind" title="Ke awal range">⏮</button>
+            <button type="button" data-command="previous-keyframe" title="Keyframe sebelumnya">◀</button>
+            <button id="play-button" type="button" data-command="toggle-play" class="play-button">▶ Play</button>
+            <button type="button" data-command="next-keyframe" title="Keyframe berikutnya">▶</button>
+            <button type="button" data-command="end" title="Ke akhir range">⏭</button>
+        </div>
+        <div class="clock">
+            <output id="time-display">00.00s / --</output>
+            <output id="frame-display">FR 0 / --</output>
+        </div>
+        <div class="range-controls">
+            <label>IN <input id="range-start" type="number" min="0" step="1"></label>
+            <label>OUT <input id="range-end" type="number" min="1" step="1"></label>
+            <button type="button" data-command="auto-range">AUTO</button>
+            <label class="loop"><input id="loop-enabled" type="checkbox"> LOOP</label>
+        </div>
+        <div class="clip-controls">
+            <select id="animation-select" aria-label="Pilih klip animasi"></select>
+            <button id="add-clip" type="button">+ KLIP</button>
+            <button id="delete-selection" type="button" disabled>HAPUS</button>
+        </div>
+        <div id="connection-status" class="connection-status" role="status">Menghubungkan ke editor...</div>
+    </header>
+    <main id="timeline-scroll" class="timeline-scroll">
+        <div id="timeline-content" class="timeline-content">
+            <div class="ruler-row">
+                <div class="row-label">FRAME / DETIK</div>
+                <div id="ruler" class="ruler"></div>
+            </div>
+            <div id="tracks" class="tracks"></div>
+            <div id="empty-state" class="empty-state">Menunggu editor utama mengirim timeline.</div>
+        </div>
+    </main>
+    <dialog id="narration-picker" class="narration-picker">
+        <div class="narration-picker-content">
+            <div class="narration-picker-heading">
+                <strong>Pilih judul narasi</strong>
+                <button id="narration-picker-close" type="button">Tutup</button>
+            </div>
+            <p>Semua MP3 judul terpilih disisipkan berurutan pada playhead editor.</p>
+            <div id="narration-project-list" class="narration-project-list"></div>
+            <p id="narration-picker-status" role="status">Memuat daftar narasi...</p>
+        </div>
+    </dialog>
+    <script>
+        const moduleScript = document.querySelector('script[type="module"]');
+        if (moduleScript) moduleScript.addEventListener('error', () => {
+            document.getElementById('connection-status').textContent =
+                'Gagal memuat modul timeline. Muat ulang halaman.';
+        });
+    </script>
+</body>
+</html>

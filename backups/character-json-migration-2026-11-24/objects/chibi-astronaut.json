@@ -1,0 +1,384 @@
+{
+  "version": 1,
+  "id": "ChibiAstronaut",
+  "builder": "chibi-astronaut",
+  "materials": {
+    "suitWhite": { "type": "toon", "color": "#ffffff", "map": "fabric" },
+    "suitLightTrim": { "type": "toon", "color": "#e6e8f8", "map": "fabric" },
+    "beltStrap": { "type": "toon", "color": "#ff8a65", "map": "fabric" },
+    "beltBuckle": { "type": "toon", "color": "#ffca28", "map": "fabric" },
+    "cuffRoll": { "type": "toon", "color": "#5c6bc0", "map": "fabric" },
+    "pantRoll": { "type": "toon", "color": "#4db6ac", "map": "fabric" },
+    "hingeCylinder": { "type": "toon", "color": "#ff7043", "map": "fabric" },
+    "hingeSphere": { "type": "toon", "color": "#ffd54f", "map": "fabric" },
+    "visor": { "type": "basic", "map": "visor" },
+    "buttonBlue": { "type": "basic", "color": "#29b6f6" },
+    "backpackTrim": { "type": "toon", "color": "#dce0f5", "map": "fabric" },
+    "visorShadow": {
+      "type": "basic",
+      "color": "#0b0314",
+      "transparent": true,
+      "opacity": 0.35,
+      "side": "back"
+    },
+    "visorHighlight": { "type": "basic", "color": "#ffffff" },
+    "visorDots": { "type": "basic", "color": "#9b92b0" },
+    "divider": { "type": "basic", "color": "#000000" }
+  },
+  "model": {
+    "type": "group",
+    "name": "Chibi Astronaut",
+    "children": [
+      {
+        "type": "group",
+        "id": "leftLegGroup",
+        "position": [-0.34, 0, 0],
+        "children": [
+          {
+            "type": "mesh",
+            "geometry": { "type": "cylinder", "args": [0.26, 0.25, 0.52, 24] },
+            "material": "suitWhite",
+            "position": [0, 0.54, 0],
+            "outline": [1.11, 1.06, 1.11]
+          },
+          {
+            "type": "mesh",
+            "geometry": { "type": "torus", "args": [0.24, 0.055, 12, 24] },
+            "material": "pantRoll",
+            "position": [0, 0.3, 0],
+            "rotation": [1.5707963267948966, 0, 0],
+            "outline": 1.14
+          },
+          {
+            "type": "group",
+            "id": "leftFootGroup",
+            "position": [0, 0.3, 0],
+            "children": [
+              {
+                "type": "mesh",
+                "geometry": { "type": "cylinder", "args": [0.24, 0.27, 0.24, 24] },
+                "material": "suitWhite",
+                "position": [0, -0.16, 0.04],
+                "outline": [1.11, 1.12, 1.11]
+              },
+              {
+                "type": "mesh",
+                "geometry": { "type": "sphere", "args": [0.26, 20, 20] },
+                "material": "suitWhite",
+                "position": [0, -0.15, 0.16],
+                "scale": [1, 0.72, 1.15],
+                "outline": 1.11
+              },
+              {
+                "type": "mesh",
+                "geometry": { "type": "sphere", "args": [0.26, 24, 16] },
+                "material": "suitLightTrim",
+                "position": [0, -0.27, 0.09],
+                "scale": [0.96, 0.18, 1.27],
+                "outline": [1.08, 1.35, 1.07]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "id": "rightLegGroup",
+        "position": [0.34, 0, 0],
+        "children": [
+          {
+            "type": "mesh",
+            "geometry": { "type": "cylinder", "args": [0.26, 0.25, 0.52, 24] },
+            "material": "suitWhite",
+            "position": [0, 0.54, 0],
+            "outline": [1.11, 1.06, 1.11]
+          },
+          {
+            "type": "mesh",
+            "geometry": { "type": "torus", "args": [0.24, 0.055, 12, 24] },
+            "material": "pantRoll",
+            "position": [0, 0.3, 0],
+            "rotation": [1.5707963267948966, 0, 0],
+            "outline": 1.14
+          },
+          {
+            "type": "group",
+            "id": "rightFootGroup",
+            "position": [0, 0.3, 0],
+            "children": [
+              {
+                "type": "mesh",
+                "geometry": { "type": "cylinder", "args": [0.24, 0.27, 0.24, 24] },
+                "material": "suitWhite",
+                "position": [0, -0.16, 0.04],
+                "outline": [1.11, 1.12, 1.11]
+              },
+              {
+                "type": "mesh",
+                "geometry": { "type": "sphere", "args": [0.26, 20, 20] },
+                "material": "suitWhite",
+                "position": [0, -0.15, 0.16],
+                "scale": [1, 0.72, 1.15],
+                "outline": 1.11
+              },
+              {
+                "type": "mesh",
+                "geometry": { "type": "sphere", "args": [0.26, 24, 16] },
+                "material": "suitLightTrim",
+                "position": [0, -0.27, 0.09],
+                "scale": [0.96, 0.18, 1.27],
+                "outline": [1.08, 1.35, 1.07]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "id": "torsoGroup",
+        "position": [0, 1.28, 0],
+        "children": [
+          {
+            "type": "mesh",
+            "geometry": { "type": "sphere", "args": [0.68, 32, 32] },
+            "material": "suitWhite",
+            "scale": [1.04, 1.16, 0.96],
+            "outline": 1.06
+          },
+          {
+            "type": "mesh",
+            "geometry": { "type": "torus", "args": [0.46, 0.075, 14, 32] },
+            "material": "suitLightTrim",
+            "position": [0, 0.66, 0],
+            "rotation": [1.5707963267948966, 0, 0],
+            "outline": 1.1
+          },
+          {
+            "type": "mesh",
+            "geometry": { "type": "cylinder", "args": [0.68, 0.7, 0.15, 32] },
+            "material": "beltStrap",
+            "position": [0, -0.14, 0],
+            "scale": [1.04, 1, 0.96],
+            "outline": [1.06, 1.18, 1.06]
+          },
+          {
+            "type": "mesh",
+            "geometry": { "type": "box", "args": [0.54, 0.34, 0.22] },
+            "material": "beltBuckle",
+            "position": [0, -0.05, 0.64],
+            "outline": [1.09, 1.13, 1.18]
+          },
+          {
+            "type": "mesh",
+            "geometry": { "type": "cylinder", "args": [0.065, 0.065, 0.05, 20] },
+            "material": "buttonBlue",
+            "position": [0.11, -0.04, 0.75],
+            "rotation": [1.5707963267948966, 0, 0],
+            "outline": [1.22, 1.35, 1.22]
+          },
+          {
+            "type": "mesh",
+            "geometry": { "type": "box", "args": [0.03, 0.26, 0.04] },
+            "material": "divider",
+            "position": [-0.04, -0.05, 0.745]
+          },
+          {
+            "type": "group",
+            "position": [0, 0.08, -0.66],
+            "children": [
+              {
+                "type": "mesh",
+                "geometry": { "type": "box", "args": [0.76, 0.92, 0.42] },
+                "material": "suitWhite",
+                "outline": [1.07, 1.06, 1.12]
+              },
+              {
+                "type": "mesh",
+                "geometry": { "type": "box", "args": [0.68, 0.16, 0.36] },
+                "material": "backpackTrim",
+                "position": [0, 0.5, 0],
+                "outline": [1.08, 1.22, 1.13]
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "id": "leftArmGroup",
+            "position": [-0.64, 0.4, 0],
+            "rotation": [0, 0, 0.22],
+            "children": [
+              {
+                "type": "mesh",
+                "geometry": { "type": "sphere", "args": [0.25, 20, 20] },
+                "material": "suitWhite",
+                "outline": 1.11
+              },
+              {
+                "type": "mesh",
+                "geometry": { "type": "cylinder", "args": [0.21, 0.19, 0.66, 20] },
+                "material": "suitWhite",
+                "position": [-0.33, 0, 0],
+                "rotation": [0, 0, 1.5707963267948966],
+                "outline": [1.13, 1.06, 1.13]
+              },
+              {
+                "type": "mesh",
+                "geometry": { "type": "torus", "args": [0.19, 0.048, 12, 24] },
+                "material": "cuffRoll",
+                "position": [-0.66, 0, 0],
+                "rotation": [0, 1.5707963267948966, 0],
+                "outline": 1.15
+              },
+              {
+                "type": "mesh",
+                "geometry": { "type": "sphere", "args": [0.22, 20, 20] },
+                "material": "suitWhite",
+                "position": [-0.74, -0.02, 0.02],
+                "scale": [1.12, 0.96, 0.96],
+                "outline": 1.11
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "id": "rightArmGroup",
+            "position": [0.64, 0.4, 0],
+            "rotation": [0, 0, -0.22],
+            "children": [
+              {
+                "type": "mesh",
+                "geometry": { "type": "sphere", "args": [0.25, 20, 20] },
+                "material": "suitWhite",
+                "outline": 1.11
+              },
+              {
+                "type": "mesh",
+                "geometry": { "type": "cylinder", "args": [0.21, 0.19, 0.66, 20] },
+                "material": "suitWhite",
+                "position": [0.33, 0, 0],
+                "rotation": [0, 0, 1.5707963267948966],
+                "outline": [1.13, 1.06, 1.13]
+              },
+              {
+                "type": "mesh",
+                "geometry": { "type": "torus", "args": [0.19, 0.048, 12, 24] },
+                "material": "cuffRoll",
+                "position": [0.66, 0, 0],
+                "rotation": [0, 1.5707963267948966, 0],
+                "outline": 1.15
+              },
+              {
+                "type": "mesh",
+                "geometry": { "type": "sphere", "args": [0.22, 20, 20] },
+                "material": "suitWhite",
+                "position": [0.74, -0.02, 0.02],
+                "scale": [1.12, 0.96, 0.96],
+                "outline": 1.11
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "id": "headGroup",
+        "position": [0, 2.66, 0.02],
+        "children": [
+          {
+            "type": "mesh",
+            "geometry": { "type": "sphere", "args": [0.88, 64, 64] },
+            "material": "suitWhite",
+            "outline": 1.052
+          },
+          {
+            "type": "mesh",
+            "geometry": { "type": "sphere", "args": [0.68, 64, 64] },
+            "material": "visor",
+            "position": [0, 0.03, 0.44],
+            "outline": 1.045
+          },
+          {
+            "type": "mesh",
+            "geometry": { "type": "sphere", "args": [0.67728, 64, 64] },
+            "material": "visorShadow",
+            "position": [0, 0.03, 0.44]
+          },
+          {
+            "type": "mesh",
+            "geometry": {
+              "type": "tube",
+              "points": [
+                [-0.42, 0.14, 0.9296],
+                [-0.36, 0.34, 0.956],
+                [-0.2, 0.46, 0.9704],
+                [0.01, 0.5, 0.984]
+              ],
+              "tubularSegments": 48,
+              "radius": 0.028,
+              "radialSegments": 16,
+              "closed": false
+            },
+            "material": "visorHighlight",
+            "position": [0, 0.03, 0]
+          },
+          {
+            "type": "mesh",
+            "geometry": { "type": "sphere", "args": [0.045, 24, 24] },
+            "material": "visorDots",
+            "position": [0.26, -0.18, 1.0384],
+            "scale": [1, 1, 0.25]
+          },
+          {
+            "type": "mesh",
+            "geometry": { "type": "sphere", "args": [0.028, 24, 24] },
+            "material": "visorDots",
+            "position": [0.36, -0.11, 1.0248],
+            "scale": [1, 1, 0.25]
+          },
+          {
+            "type": "group",
+            "position": [-0.9, 0, 0.06],
+            "rotation": [0, 0, 1.5707963267948966],
+            "children": [
+              {
+                "type": "mesh",
+                "geometry": { "type": "cylinder", "args": [0.22, 0.25, 0.16, 24] },
+                "material": "hingeCylinder",
+                "outline": [1.12, 1.25, 1.12]
+              },
+              {
+                "type": "mesh",
+                "geometry": { "type": "sphere", "args": [0.185, 20, 20] },
+                "material": "hingeSphere",
+                "position": [0, 0.075, 0],
+                "scale": [1, 0.68, 1],
+                "outline": 1.13
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "position": [0.9, 0, 0.06],
+            "rotation": [0, 0, 1.5707963267948966],
+            "children": [
+              {
+                "type": "mesh",
+                "geometry": { "type": "cylinder", "args": [0.22, 0.25, 0.16, 24] },
+                "material": "hingeCylinder",
+                "outline": [1.12, 1.25, 1.12]
+              },
+              {
+                "type": "mesh",
+                "geometry": { "type": "sphere", "args": [0.185, 20, 20] },
+                "material": "hingeSphere",
+                "position": [0, -0.075, 0],
+                "scale": [1, 0.68, 1],
+                "outline": 1.13
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

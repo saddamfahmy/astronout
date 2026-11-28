@@ -11,7 +11,12 @@ export default {
         "tracksByObject": {
           "Earth": {
             "trackIdByPropPath": {
-              "[\"rotation\",\"y\"]": "Earth_rotation_y_track"
+              "[\"rotation\",\"y\"]": "Earth_rotation_y_track",
+              "[\"position\",\"x\"]": "Earth_position_x_track",
+              "[\"position\",\"y\"]": "Earth_position_y_track",
+              "[\"position\",\"z\"]": "Earth_position_z_track",
+              "[\"rotation\",\"x\"]": "Earth_rotation_x_track",
+              "[\"rotation\",\"z\"]": "Earth_rotation_z_track"
             },
             "trackData": {
               "Earth_rotation_y_track": {
@@ -58,12 +63,177 @@ export default {
                     "type": "bezier"
                   }
                 ]
+              },
+              "Earth_position_x_track": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Earth:[\"position\",\"x\"]",
+                "keyframes": [
+                  {
+                    "id": "earth_position_x_0",
+                    "value": 0,
+                    "position": 0,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "earth_position_x_12",
+                    "value": 0,
+                    "position": 12,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": false,
+                    "type": "bezier"
+                  }
+                ]
+              },
+              "Earth_position_y_track": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Earth:[\"position\",\"y\"]",
+                "keyframes": [
+                  {
+                    "id": "earth_position_y_0",
+                    "value": 0,
+                    "position": 0,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "earth_position_y_12",
+                    "value": 0,
+                    "position": 12,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": false,
+                    "type": "bezier"
+                  }
+                ]
+              },
+              "Earth_position_z_track": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Earth:[\"position\",\"z\"]",
+                "keyframes": [
+                  {
+                    "id": "earth_position_z_0",
+                    "value": 0,
+                    "position": 0,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "earth_position_z_12",
+                    "value": 0,
+                    "position": 12,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": false,
+                    "type": "bezier"
+                  }
+                ]
+              },
+              "Earth_rotation_x_track": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Earth:[\"rotation\",\"x\"]",
+                "keyframes": [
+                  {
+                    "id": "earth_rx_0",
+                    "value": 0,
+                    "position": 0,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "earth_rx_12",
+                    "value": 0,
+                    "position": 12,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": false,
+                    "type": "bezier"
+                  }
+                ]
+              },
+              "Earth_rotation_z_track": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Earth:[\"rotation\",\"z\"]",
+                "keyframes": [
+                  {
+                    "id": "earth_rz_0",
+                    "value": 0,
+                    "position": 0,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "earth_rz_12",
+                    "value": 0,
+                    "position": 12,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": false,
+                    "type": "bezier"
+                  }
+                ]
               }
             }
           },
           "Clouds": {
             "trackIdByPropPath": {
-              "[\"rotation\",\"y\"]": "Clouds_rotation_y_track"
+              "[\"rotation\",\"y\"]": "Clouds_rotation_y_track",
+              "[\"position\",\"x\"]": "Clouds_position_x_track",
+              "[\"position\",\"y\"]": "Clouds_position_y_track",
+              "[\"position\",\"z\"]": "Clouds_position_z_track",
+              "[\"rotation\",\"x\"]": "Clouds_rotation_x_track",
+              "[\"rotation\",\"z\"]": "Clouds_rotation_z_track"
             },
             "trackData": {
               "Clouds_rotation_y_track": {
@@ -99,6 +269,166 @@ export default {
                   {
                     "id": "clouds_ry_12",
                     "value": 8.7965,
+                    "position": 12,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": false,
+                    "type": "bezier"
+                  }
+                ]
+              },
+              "Clouds_position_x_track": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Clouds:[\"position\",\"x\"]",
+                "keyframes": [
+                  {
+                    "id": "clouds_position_x_0",
+                    "value": 0,
+                    "position": 0,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "clouds_position_x_12",
+                    "value": 0,
+                    "position": 12,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": false,
+                    "type": "bezier"
+                  }
+                ]
+              },
+              "Clouds_position_y_track": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Clouds:[\"position\",\"y\"]",
+                "keyframes": [
+                  {
+                    "id": "clouds_position_y_0",
+                    "value": 0,
+                    "position": 0,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "clouds_position_y_12",
+                    "value": 0,
+                    "position": 12,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": false,
+                    "type": "bezier"
+                  }
+                ]
+              },
+              "Clouds_position_z_track": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Clouds:[\"position\",\"z\"]",
+                "keyframes": [
+                  {
+                    "id": "clouds_position_z_0",
+                    "value": 0,
+                    "position": 0,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "clouds_position_z_12",
+                    "value": 0,
+                    "position": 12,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": false,
+                    "type": "bezier"
+                  }
+                ]
+              },
+              "Clouds_rotation_x_track": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Clouds:[\"rotation\",\"x\"]",
+                "keyframes": [
+                  {
+                    "id": "clouds_rx_0",
+                    "value": 0,
+                    "position": 0,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "clouds_rx_12",
+                    "value": 0,
+                    "position": 12,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": false,
+                    "type": "bezier"
+                  }
+                ]
+              },
+              "Clouds_rotation_z_track": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Clouds:[\"rotation\",\"z\"]",
+                "keyframes": [
+                  {
+                    "id": "clouds_rz_0",
+                    "value": 0,
+                    "position": 0,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "clouds_rz_12",
+                    "value": 0,
                     "position": 12,
                     "handles": [
                       0.5,
@@ -1624,7 +1954,8 @@ export default {
               "[\"leftArmZ\"]": "Astronaut_leftArmZ_track",
               "[\"rightArmZ\"]": "Astronaut_rightArmZ_track",
               "[\"leftLegX\"]": "Astronaut_leftLegX_track",
-              "[\"rightLegX\"]": "Astronaut_rightLegX_track"
+              "[\"rightLegX\"]": "Astronaut_rightLegX_track",
+              "[\"rotation\",\"x\"]": "Astronaut_rotation_x_track"
             },
             "trackData": {
               "Astronaut_position_x_track": {
@@ -2856,6 +3187,869 @@ export default {
                     "type": "bezier"
                   }
                 ]
+              },
+              "Astronaut_rotation_x_track": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Astronaut:[\"rotation\",\"x\"]",
+                "keyframes": [
+                  {
+                    "id": "astronaut_rx_0",
+                    "value": 0,
+                    "position": 0,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "astronaut_rx_12",
+                    "value": 0,
+                    "position": 12,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": false,
+                    "type": "bezier"
+                  }
+                ]
+              }
+            }
+          },
+          "Camera": {
+            "trackIdByPropPath": {
+              "[\"position\",\"x\"]": "Camera_position_x_track",
+              "[\"position\",\"y\"]": "Camera_position_y_track",
+              "[\"position\",\"z\"]": "Camera_position_z_track",
+              "[\"target\",\"x\"]": "Camera_target_x_track",
+              "[\"target\",\"y\"]": "Camera_target_y_track",
+              "[\"target\",\"z\"]": "Camera_target_z_track"
+            },
+            "trackData": {
+              "Camera_position_x_track": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Camera:[\"position\",\"x\"]",
+                "keyframes": [
+                  {
+                    "id": "camera_position_x_0",
+                    "value": 0,
+                    "position": 0,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "camera_position_x_3",
+                    "value": 3.8,
+                    "position": 3,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "camera_position_x_6",
+                    "value": -8.5,
+                    "position": 6,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "camera_position_x_9",
+                    "value": 8.1075,
+                    "position": 9,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "camera_position_x_12",
+                    "value": 0,
+                    "position": 12,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": false,
+                    "type": "bezier"
+                  }
+                ]
+              },
+              "Camera_position_y_track": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Camera:[\"position\",\"y\"]",
+                "keyframes": [
+                  {
+                    "id": "camera_position_y_0",
+                    "value": 7.2,
+                    "position": 0,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "camera_position_y_3",
+                    "value": 3.6,
+                    "position": 3,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "camera_position_y_6",
+                    "value": 6.2,
+                    "position": 6,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "camera_position_y_9",
+                    "value": 2.75,
+                    "position": 9,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "camera_position_y_12",
+                    "value": 7.2,
+                    "position": 12,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": false,
+                    "type": "bezier"
+                  }
+                ]
+              },
+              "Camera_position_z_track": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Camera:[\"position\",\"z\"]",
+                "keyframes": [
+                  {
+                    "id": "camera_position_z_0",
+                    "value": 17.5,
+                    "position": 0,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "camera_position_z_3",
+                    "value": 9.2,
+                    "position": 3,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "camera_position_z_6",
+                    "value": 13.5,
+                    "position": 6,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "camera_position_z_9",
+                    "value": 6.4625,
+                    "position": 9,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "camera_position_z_12",
+                    "value": 17.5,
+                    "position": 12,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": false,
+                    "type": "bezier"
+                  }
+                ]
+              },
+              "Camera_target_x_track": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Camera:[\"target\",\"x\"]",
+                "keyframes": [
+                  {
+                    "id": "camera_target_x_0",
+                    "value": 0,
+                    "position": 0,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "camera_target_x_3",
+                    "value": 0,
+                    "position": 3,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "camera_target_x_6",
+                    "value": 0,
+                    "position": 6,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "camera_target_x_9",
+                    "value": 4.35,
+                    "position": 9,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "camera_target_x_12",
+                    "value": 0,
+                    "position": 12,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": false,
+                    "type": "bezier"
+                  }
+                ]
+              },
+              "Camera_target_y_track": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Camera:[\"target\",\"y\"]",
+                "keyframes": [
+                  {
+                    "id": "camera_target_y_0",
+                    "value": 0,
+                    "position": 0,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "camera_target_y_3",
+                    "value": 0,
+                    "position": 3,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "camera_target_y_6",
+                    "value": 0,
+                    "position": 6,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "camera_target_y_9",
+                    "value": 1.35,
+                    "position": 9,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "camera_target_y_12",
+                    "value": 0,
+                    "position": 12,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": false,
+                    "type": "bezier"
+                  }
+                ]
+              },
+              "Camera_target_z_track": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Camera:[\"target\",\"z\"]",
+                "keyframes": [
+                  {
+                    "id": "camera_target_z_0",
+                    "value": 0,
+                    "position": 0,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "camera_target_z_3",
+                    "value": 0,
+                    "position": 3,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "camera_target_z_6",
+                    "value": 0,
+                    "position": 6,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "camera_target_z_9",
+                    "value": 2.25,
+                    "position": 9,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "camera_target_z_12",
+                    "value": 0,
+                    "position": 12,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": false,
+                    "type": "bezier"
+                  }
+                ]
+              }
+            }
+          },
+          "Lamp": {
+            "trackIdByPropPath": {
+              "[\"position\",\"x\"]": "Lamp_position_x_track",
+              "[\"position\",\"y\"]": "Lamp_position_y_track",
+              "[\"position\",\"z\"]": "Lamp_position_z_track",
+              "[\"intensity\"]": "Lamp_intensity_track",
+              "[\"rotation\",\"x\"]": "Lamp_rotation_x_track",
+              "[\"rotation\",\"y\"]": "Lamp_rotation_y_track",
+              "[\"rotation\",\"z\"]": "Lamp_rotation_z_track"
+            },
+            "trackData": {
+              "Lamp_position_x_track": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Lamp:[\"position\",\"x\"]",
+                "keyframes": [
+                  {
+                    "id": "lamp_position_x_0",
+                    "value": 7.5,
+                    "position": 0,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "lamp_position_x_3",
+                    "value": -4,
+                    "position": 3,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "lamp_position_x_6",
+                    "value": -7.5,
+                    "position": 6,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "lamp_position_x_9",
+                    "value": 4,
+                    "position": 9,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "lamp_position_x_12",
+                    "value": 7.5,
+                    "position": 12,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": false,
+                    "type": "bezier"
+                  }
+                ]
+              },
+              "Lamp_position_y_track": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Lamp:[\"position\",\"y\"]",
+                "keyframes": [
+                  {
+                    "id": "lamp_position_y_0",
+                    "value": 6,
+                    "position": 0,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "lamp_position_y_3",
+                    "value": 8,
+                    "position": 3,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "lamp_position_y_6",
+                    "value": 6,
+                    "position": 6,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "lamp_position_y_9",
+                    "value": 4.5,
+                    "position": 9,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "lamp_position_y_12",
+                    "value": 6,
+                    "position": 12,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": false,
+                    "type": "bezier"
+                  }
+                ]
+              },
+              "Lamp_position_z_track": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Lamp:[\"position\",\"z\"]",
+                "keyframes": [
+                  {
+                    "id": "lamp_position_z_0",
+                    "value": 8,
+                    "position": 0,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "lamp_position_z_3",
+                    "value": 6,
+                    "position": 3,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "lamp_position_z_6",
+                    "value": 8,
+                    "position": 6,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "lamp_position_z_9",
+                    "value": 7,
+                    "position": 9,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "lamp_position_z_12",
+                    "value": 8,
+                    "position": 12,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": false,
+                    "type": "bezier"
+                  }
+                ]
+              },
+              "Lamp_intensity_track": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Lamp:[\"intensity\"]",
+                "keyframes": [
+                  {
+                    "id": "lamp_intensity_0",
+                    "value": 2.2,
+                    "position": 0,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "lamp_intensity_3",
+                    "value": 2.4,
+                    "position": 3,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "lamp_intensity_6",
+                    "value": 1.9,
+                    "position": 6,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "lamp_intensity_9",
+                    "value": 2.3,
+                    "position": 9,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "lamp_intensity_12",
+                    "value": 2.2,
+                    "position": 12,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": false,
+                    "type": "bezier"
+                  }
+                ]
+              },
+              "Lamp_rotation_x_track": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Lamp:[\"rotation\",\"x\"]",
+                "keyframes": [
+                  {
+                    "id": "lamp_rx_0",
+                    "value": 0,
+                    "position": 0,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "lamp_rx_12",
+                    "value": 0,
+                    "position": 12,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": false,
+                    "type": "bezier"
+                  }
+                ]
+              },
+              "Lamp_rotation_y_track": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Lamp:[\"rotation\",\"y\"]",
+                "keyframes": [
+                  {
+                    "id": "lamp_ry_0",
+                    "value": 0,
+                    "position": 0,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "lamp_ry_12",
+                    "value": 0,
+                    "position": 12,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": false,
+                    "type": "bezier"
+                  }
+                ]
+              },
+              "Lamp_rotation_z_track": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Lamp:[\"rotation\",\"z\"]",
+                "keyframes": [
+                  {
+                    "id": "lamp_rz_0",
+                    "value": 0,
+                    "position": 0,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "lamp_rz_12",
+                    "value": 0,
+                    "position": 12,
+                    "handles": [
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5
+                    ],
+                    "connectedRight": false,
+                    "type": "bezier"
+                  }
+                ]
               }
             }
           }
@@ -2865,4 +4059,4 @@ export default {
   },
   "definitionVersion": "0.4.0",
   "revisionHistory": []
-};
+}

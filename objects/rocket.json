@@ -1,0 +1,262 @@
+{
+  "version": 1,
+  "id": "Rocket",
+  "builder": "rocket",
+  "config": {
+    "defaultPosition": [-1.06894, 2.5646, 1.81731],
+    "modelScale": 0.9,
+    "body": {
+      "radius": 0.32,
+      "height": 1.35,
+      "color": "#f8fafc"
+    },
+    "nose": {
+      "radius": 0.33,
+      "height": 0.68,
+      "color": "#fb7185"
+    },
+    "fins": {
+      "color": "#38bdf8"
+    },
+    "window": {
+      "color": "#60a5fa",
+      "highlightColor": "#e0f2fe"
+    },
+    "trimColor": "#fbbf24",
+    "engineColor": "#475569",
+    "flameColor": "#fb923c",
+    "innerFlameColor": "#fde047"
+  },
+  "model": {
+    "type": "group",
+    "name": "Rocket",
+    "position": { "$ref": "config.defaultPosition" },
+    "scale": { "$ref": "config.modelScale" },
+    "children": [
+      {
+        "type": "mesh",
+        "id": "rocketBody",
+        "geometry": {
+          "type": "cylinder",
+          "args": [
+            { "$ref": "config.body.radius" },
+            { "$ref": "config.body.radius" },
+            { "$ref": "config.body.height" },
+            16
+          ]
+        },
+        "material": {
+          "type": "toon",
+          "color": { "$ref": "config.body.color" }
+        },
+        "position": [0, 0.12, 0],
+        "outline": { "scale": 1.08, "color": "#000000" }
+      },
+      {
+        "type": "mesh",
+        "id": "noseCone",
+        "geometry": {
+          "type": "cone",
+          "args": [
+            { "$ref": "config.nose.radius" },
+            { "$ref": "config.nose.height" },
+            16
+          ]
+        },
+        "material": {
+          "type": "toon",
+          "color": { "$ref": "config.nose.color" }
+        },
+        "position": [0, 1.12, 0],
+        "outline": { "scale": 1.08, "color": "#000000" }
+      },
+      {
+        "type": "mesh",
+        "id": "noseStripe",
+        "geometry": {
+          "type": "torus",
+          "args": [0.31, 0.035, 8, 20]
+        },
+        "material": {
+          "type": "toon",
+          "color": { "$ref": "config.trimColor" }
+        },
+        "position": [0, 0.58, 0],
+        "rotation": [1.5707963267948966, 0, 0],
+        "outline": { "scale": 1.08, "color": "#000000" }
+      },
+      {
+        "type": "mesh",
+        "id": "leftFin",
+        "geometry": {
+          "type": "box",
+          "args": [0.12, 0.58, 0.1]
+        },
+        "material": {
+          "type": "toon",
+          "color": { "$ref": "config.fins.color" }
+        },
+        "position": [-0.29, -0.39, 0],
+        "rotation": [0, 0, -0.62],
+        "outline": { "scale": 1.08, "color": "#000000" }
+      },
+      {
+        "type": "mesh",
+        "id": "rightFin",
+        "geometry": {
+          "type": "box",
+          "args": [0.12, 0.58, 0.1]
+        },
+        "material": {
+          "type": "toon",
+          "color": { "$ref": "config.fins.color" }
+        },
+        "position": [0.29, -0.39, 0],
+        "rotation": [0, 0, 0.62],
+        "outline": { "scale": 1.08, "color": "#000000" }
+      },
+      {
+        "type": "mesh",
+        "id": "rearFin",
+        "geometry": {
+          "type": "box",
+          "args": [0.12, 0.58, 0.1]
+        },
+        "material": {
+          "type": "toon",
+          "color": { "$ref": "config.fins.color" }
+        },
+        "position": [0, -0.39, -0.28],
+        "rotation": [0, 0, 0],
+        "outline": { "scale": 1.08, "color": "#000000" }
+      },
+      {
+        "type": "mesh",
+        "id": "window",
+        "geometry": {
+          "type": "sphere",
+          "args": [0.17, 20, 16]
+        },
+        "material": {
+          "type": "toon",
+          "color": { "$ref": "config.window.color" }
+        },
+        "position": [0, 0.27, 0.29],
+        "scale": [1, 1, 0.42],
+        "outline": { "scale": 1.12, "color": "#000000" }
+      },
+      {
+        "type": "mesh",
+        "id": "windowHighlight",
+        "geometry": {
+          "type": "sphere",
+          "args": [0.045, 12, 10]
+        },
+        "material": {
+          "type": "basic",
+          "color": { "$ref": "config.window.highlightColor" }
+        },
+        "position": [0.045, 0.33, 0.356],
+        "scale": [1, 1.35, 0.4]
+      },
+      {
+        "type": "mesh",
+        "id": "rocketHatchOpening",
+        "geometry": {
+          "type": "box",
+          "args": [0.42, 0.56, 0.035]
+        },
+        "material": {
+          "type": "basic",
+          "color": "#0f172a"
+        },
+        "position": [0, -0.05, 0.3]
+      },
+      {
+        "type": "group",
+        "id": "rocketHatchDoor",
+        "position": [0, -0.05, 0.34],
+        "children": [
+          {
+            "type": "mesh",
+            "geometry": {
+              "type": "box",
+              "args": [0.46, 0.62, 0.06]
+            },
+            "material": {
+              "type": "toon",
+              "color": "#f8fafc"
+            },
+            "outline": { "scale": 1.08, "color": "#000000" }
+          },
+          {
+            "type": "mesh",
+            "geometry": {
+              "type": "box",
+              "args": [0.34, 0.48, 0.02]
+            },
+            "material": {
+              "type": "toon",
+              "color": "#cbd5e1"
+            },
+            "position": [0, 0, 0.04]
+          },
+          {
+            "type": "mesh",
+            "geometry": {
+              "type": "box",
+              "args": [0.035, 0.42, 0.02]
+            },
+            "material": {
+              "type": "toon",
+              "color": { "$ref": "config.trimColor" }
+            },
+            "position": [0.14, 0, 0.055]
+          }
+        ]
+      },
+      {
+        "type": "mesh",
+        "id": "engineNozzle",
+        "geometry": {
+          "type": "cylinder",
+          "args": [0.18, 0.27, 0.3, 12]
+        },
+        "material": {
+          "type": "toon",
+          "color": { "$ref": "config.engineColor" }
+        },
+        "position": [0, -0.74, 0],
+        "outline": { "scale": 1.08, "color": "#000000" }
+      },
+      {
+        "type": "mesh",
+        "id": "exhaustFlame",
+        "geometry": {
+          "type": "cone",
+          "args": [0.24, 0.72, 12]
+        },
+        "material": {
+          "type": "basic",
+          "color": { "$ref": "config.flameColor" }
+        },
+        "position": [0, -1.21, 0],
+        "rotation": [0, 0, 3.141592653589793]
+      },
+      {
+        "type": "mesh",
+        "id": "innerExhaustFlame",
+        "geometry": {
+          "type": "cone",
+          "args": [0.13, 0.48, 12]
+        },
+        "material": {
+          "type": "basic",
+          "color": { "$ref": "config.innerFlameColor" }
+        },
+        "position": [0, -1.13, 0.01],
+        "rotation": [0, 0, 3.141592653589793]
+      }
+    ]
+  }
+}

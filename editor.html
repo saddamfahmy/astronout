@@ -92,6 +92,11 @@
             box-shadow: 0 2px 8px rgba(255, 209, 71, 0.6);
         }
 
+        .track-row-selected {
+            background: rgba(56, 189, 248, 0.18) !important;
+            box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.8);
+        }
+
         /* Dedicated Bottom Timeline Studio Styling */
         .keyframe-diamond {
             position: absolute;
@@ -103,6 +108,8 @@
             border: 1.5px solid #000000;
             border-radius: 1px;
             cursor: pointer;
+            touch-action: none;
+            user-select: none;
             z-index: 10;
             transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
             box-shadow: 0 1px 4px rgba(0,0,0,0.5);
@@ -118,11 +125,208 @@
             border-color: #ffffff !important;
             transform: translate(-50%, -50%) rotate(45deg) scale(1.3) !important;
         }
+        .astronaut-animation-clip {
+            position: absolute;
+            top: 2px;
+            height: 20px;
+            min-width: 4px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.8);
+            border-radius: 5px;
+            background: linear-gradient(90deg, rgba(244,114,182,0.95), rgba(129,140,248,0.9));
+            color: #fff;
+            box-shadow: 0 1px 5px rgba(0,0,0,0.45);
+            font-size: 9px;
+            font-weight: 700;
+            line-height: 18px;
+            padding: 0 12px 0 5px;
+            white-space: nowrap;
+            cursor: grab;
+            touch-action: none;
+            user-select: none;
+        }
+        .astronaut-animation-clip-resize-handle {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 9px;
+            border-left: 1px solid rgba(255,255,255,0.55);
+            background: rgba(15,23,42,0.3);
+            cursor: ew-resize;
+            z-index: 11;
+        }
+        .astronaut-animation-clip-resize-handle::after {
+            position: absolute;
+            top: 50%;
+            left: 3px;
+            width: 2px;
+            height: 8px;
+            border-right: 1px solid rgba(255,255,255,0.9);
+            border-left: 1px solid rgba(255,255,255,0.9);
+            content: "";
+            transform: translateY(-50%);
+        }
+        .astronaut-animation-clip-resizing,
+        .astronaut-animation-clip-resizing .astronaut-animation-clip-resize-handle {
+            cursor: ew-resize;
+        }
+        .astronaut-animation-clip-selected {
+            outline: 2px solid #ffd147;
+            outline-offset: 1px;
+        }
         .track-lane-grid {
-            background-image: repeating-linear-gradient(to right, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 1px, transparent 1px, transparent calc(100% / 12));
+            background-image: linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px);
             background-color: rgba(255, 255, 255, 0.02);
             border-radius: 6px;
         }
+        .audio-track-row {
+            display: flex;
+            align-items: center;
+            height: 26px;
+            padding: 0 8px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.035);
+        }
+        .audio-cue-bar,
+        .audio-cue-marker {
+            position: absolute;
+            top: 50%;
+            z-index: 8;
+            touch-action: none;
+            user-select: none;
+            cursor: pointer;
+        }
+        .audio-cue-bar {
+            height: 20px;
+            min-width: 6px;
+            overflow: hidden;
+            transform: translateY(-50%);
+            padding: 0 4px;
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            border-radius: 5px;
+            color: white;
+            font-size: 8px;
+            font-weight: 700;
+            line-height: 18px;
+            white-space: nowrap;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.45);
+        }
+        .audio-cue-layer-bar {
+            background: linear-gradient(90deg, rgba(139, 92, 246, 0.9), rgba(79, 70, 229, 0.82));
+        }
+        .audio-cue-event-bar {
+            background: linear-gradient(90deg, rgba(34, 211, 238, 0.92), rgba(14, 165, 233, 0.84));
+        }
+        .audio-cue-marker {
+            width: 11px;
+            height: 11px;
+            transform: translate(-50%, -50%) rotate(45deg);
+            border: 1px solid white;
+            border-radius: 2px;
+            background: #22d3ee;
+            box-shadow: 0 0 7px rgba(34, 211, 238, 0.65);
+        }
+        .audio-cue-bar:hover,
+        .audio-cue-marker:hover {
+            z-index: 12;
+            filter: brightness(1.3);
+            box-shadow: 0 0 9px rgba(103, 232, 249, 0.75);
+        }
+        .narration-track-label {
+            position: sticky;
+            left: 0;
+            z-index: 9;
+            display: flex;
+            width: 168px;
+            min-width: 168px;
+            height: 26px;
+            align-items: center;
+            gap: 5px;
+            padding: 0 4px;
+            border-radius: 7px 0 0 7px;
+            background: #10233a;
+            color: #a7f3d0;
+            font-size: 10px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+        .narration-track-label button {
+            display: inline-flex;
+            width: 18px;
+            min-width: 18px;
+            height: 18px;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            border: 1px solid rgba(167, 243, 208, .4);
+            border-radius: 5px;
+            background: rgba(16, 185, 129, .12);
+            color: #d1fae5;
+            font-size: 12px;
+            line-height: 1;
+            cursor: pointer;
+        }
+        .narration-track-label button:hover:not(:disabled) {
+            background: rgba(16, 185, 129, .3);
+        }
+        .narration-bar {
+            position: absolute;
+            top: 3px;
+            z-index: 8;
+            height: 20px;
+            min-width: 7px;
+            overflow: hidden;
+            padding: 0 5px;
+            border: 1px solid rgba(209, 250, 229, .78);
+            border-radius: 5px;
+            background: linear-gradient(90deg, rgba(16, 185, 129, .94), rgba(13, 148, 136, .9));
+            color: #f0fdf4;
+            font-size: 8px;
+            font-weight: 800;
+            line-height: 18px;
+            text-align: left;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            touch-action: none;
+            user-select: none;
+            cursor: grab;
+        }
+        .narration-bar.selected {
+            outline: 2px solid #fde68a;
+            outline-offset: 1px;
+            z-index: 10;
+        }
+        .narration-picker {
+            width: min(94vw, 560px);
+            max-height: min(80vh, 700px);
+            padding: 0;
+            border: 1px solid rgba(167, 243, 208, .35);
+            border-radius: 18px;
+            background: #101b2c;
+            color: #e2e8f0;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, .6);
+        }
+        .narration-picker::backdrop { background: rgba(1, 7, 18, .78); }
+        .narration-picker-inner { padding: 20px; }
+        .narration-project-list { display: grid; max-height: 55vh; gap: 8px; overflow: auto; }
+        .narration-project-option {
+            display: flex;
+            width: 100%;
+            min-height: 48px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 3px;
+            padding: 9px 12px;
+            border: 1px solid rgba(148, 163, 184, .2);
+            border-radius: 10px;
+            background: rgba(255,255,255,.04);
+            color: #e2e8f0;
+            text-align: left;
+            cursor: pointer;
+        }
+        .narration-project-option small { color: #9fb0c6; font-size: 11px; }
+        .narration-project-status { min-height: 18px; color: #a7f3d0; font-size: 12px; }
     </style>
 
     <!-- Import Map for Three.js & Addons via ES Modules CDN -->
@@ -134,6 +338,8 @@
             }
         }
     </script>
+    <script src="cel-shaded.js"></script>
+    <script src="character-json-model.js"></script>
 </head>
 <body>
     <!-- 3D WebGL Viewport Container -->
@@ -154,7 +360,7 @@
                     <span>Sorotan (Intensity)</span>
                     <span id="val-intensity" class="text-[#ffd147]">2.2</span>
                 </div>
-                <input id="slider-intensity" type="range" min="0.2" max="4.5" step="0.1" value="2.2" class="cosmic-slider w-full" />
+                <input id="slider-intensity" type="range" min="0.2" max="4.5" step="0.1" value="2.2" class="cosmic-slider w-full" disabled />
             </div>
 
             <div>
@@ -162,7 +368,7 @@
                     <span>Geser X (Kiri - Kanan)</span>
                     <span id="val-light-x" class="text-[#7dd3fc]">7.5</span>
                 </div>
-                <input id="slider-light-x" type="range" min="-14" max="14" step="0.5" value="7.5" class="cosmic-slider w-full" />
+                <input id="slider-light-x" type="range" min="-14" max="14" step="0.5" value="7.5" class="cosmic-slider w-full" disabled />
             </div>
 
             <div>
@@ -170,7 +376,7 @@
                     <span>Geser Y (Bawah - Atas)</span>
                     <span id="val-light-y" class="text-[#7dd3fc]">6.0</span>
                 </div>
-                <input id="slider-light-y" type="range" min="-12" max="12" step="0.5" value="6.0" class="cosmic-slider w-full" />
+                <input id="slider-light-y" type="range" min="-12" max="12" step="0.5" value="6.0" class="cosmic-slider w-full" disabled />
             </div>
 
             <div>
@@ -178,17 +384,45 @@
                     <span>Geser Z (Belakang - Depan)</span>
                     <span id="val-light-z" class="text-[#7dd3fc]">8.0</span>
                 </div>
-                <input id="slider-light-z" type="range" min="-14" max="14" step="0.5" value="8.0" class="cosmic-slider w-full" />
+                <input id="slider-light-z" type="range" min="-14" max="14" step="0.5" value="8.0" class="cosmic-slider w-full" disabled />
             </div>
 
-            <button id="btn-reset-light" class="btn-pill w-full mt-1 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white border border-white/15 cursor-pointer">
-                Reset Posisi Lampu
+            <button id="btn-select-lamp-track" class="btn-pill w-full mt-1 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white border border-white/15 cursor-pointer">
+                Edit Keyframe Lampu
             </button>
         </div>
     </aside>
 
+    <aside id="transform-toolbar" class="fixed top-4 left-1/2 -translate-x-1/2 z-20 hidden pointer-events-auto max-w-[calc(100vw-1rem)]">
+        <div class="edutainment-card rounded-2xl p-3 text-white flex flex-wrap items-center justify-center gap-3">
+            <div class="min-w-[6rem]">
+                <div class="text-[9px] uppercase tracking-wider text-indigo-200/70">Objek terpilih</div>
+                <div id="transform-selection-name" class="text-xs font-bold text-sky-200">—</div>
+            </div>
+            <button id="transform-move-mode" type="button" class="btn-pill px-3 py-2 rounded-lg text-xs font-bold bg-[#38bdf8]/25 text-[#7dd3fc] border border-[#38bdf8]/50">Geser</button>
+            <button id="transform-rotate-mode" type="button" class="btn-pill px-3 py-2 rounded-lg text-xs font-bold bg-white/10 border border-white/15">Rotasi</button>
+            <button id="transform-undo" type="button" class="btn-pill px-2.5 py-2 rounded-lg text-xs font-bold bg-white/10 border border-white/15" title="Undo (Ctrl+Z)">Undo</button>
+            <button id="transform-redo" type="button" class="btn-pill px-2.5 py-2 rounded-lg text-xs font-bold bg-white/10 border border-white/15" title="Redo (Ctrl+Y)">Redo</button>
+            <button id="transform-space" type="button" class="btn-pill px-3 py-2 rounded-lg text-xs font-bold bg-white/10 border border-white/15">World</button>
+            <label class="flex items-center gap-1.5 text-[10px] text-indigo-100 whitespace-nowrap">
+                <input id="transform-snap" type="checkbox" class="accent-sky-400">
+                <span id="transform-snap-label">Snap 0.25</span>
+            </label>
+            <div id="transform-position-fields" class="flex items-center gap-1 text-[10px] font-mono">
+                <label class="flex items-center gap-1">X <input id="transform-x" type="number" step="0.1" class="w-16 rounded bg-black/30 border border-white/15 px-1.5 py-1 text-white"></label>
+                <label class="flex items-center gap-1">Y <input id="transform-y" type="number" step="0.1" class="w-16 rounded bg-black/30 border border-white/15 px-1.5 py-1 text-white"></label>
+                <label class="flex items-center gap-1">Z <input id="transform-z" type="number" step="0.1" class="w-16 rounded bg-black/30 border border-white/15 px-1.5 py-1 text-white"></label>
+            </div>
+            <div id="transform-rotation-fields" class="hidden items-center gap-1 text-[10px] font-mono">
+                <label class="flex items-center gap-1">X° <input id="transform-rotation-x" type="number" step="1" class="w-16 rounded bg-black/30 border border-white/15 px-1.5 py-1 text-white"></label>
+                <label class="flex items-center gap-1">Y° <input id="transform-rotation-y" type="number" step="1" class="w-16 rounded bg-black/30 border border-white/15 px-1.5 py-1 text-white"></label>
+                <label class="flex items-center gap-1">Z° <input id="transform-rotation-z" type="number" step="1" class="w-16 rounded bg-black/30 border border-white/15 px-1.5 py-1 text-white"></label>
+            </div>
+        </div>
+    </aside>
+
     <!-- Top-Right Info Callout Pill (Dynamic Selection / Fact Card) -->
-    <aside id="info-panel" class="fixed top-4 right-4 sm:top-6 sm:right-6 z-10 edutainment-card rounded-2xl p-3.5 sm:p-4 text-white max-w-[210px] sm:max-w-[260px] transition-all duration-300">
+    <aside id="info-panel" class="fixed top-4 right-4 sm:top-6 sm:right-6 z-10 edutainment-card rounded-2xl p-3.5 sm:p-4 text-white max-w-[210px] sm:max-w-[260px] transition-all duration-300" style="z-index: 10000;">
         <div class="flex items-center justify-between gap-2 mb-1.5">
             <span id="info-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#38bdf8]/25 text-[#7dd3fc] border border-[#38bdf8]/40">
                 EARTH SYSTEM
@@ -201,6 +435,9 @@
         <p id="info-desc" class="text-[11px] sm:text-xs text-indigo-100/80 mt-1 leading-relaxed">
             Stylized toon Earth with fluffy clouds, paired closely with a low-orbit communications satellite and the cratered Moon.
         </p>
+        <button id="toggle-theatre-studio" class="btn-pill mt-2 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#ff5e9c]/20 text-[#ffacd0] border border-[#ff5e9c]/40 cursor-pointer" title="Open Theatre.js keyframe editor">
+            Edit Keyframes
+        </button>
     </aside>
 
     <!-- Master Timeline Studio Bar (Fixed at the very bottom) -->
@@ -212,20 +449,20 @@
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#ffd147]/20 text-[#ffd147] border border-[#ffd147]/40 tracking-wider">
                     TIMELINE
                 </span>
-                <button id="btn-timeline-rewind" class="btn-pill w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs font-bold border border-white/15 cursor-pointer" title="Rewind to Start (0s)">
+                <button id="btn-timeline-rewind" class="btn-pill w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs font-bold border border-white/15 cursor-pointer" title="Kembali ke awal range">
                     ⏮
                 </button>
                 <button id="btn-timeline-prev-kf" class="btn-pill w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs font-bold border border-white/15 cursor-pointer" title="Previous Keyframe">
                     ◀
                 </button>
-                <button id="toggle-play-sequence" class="btn-pill px-3.5 h-8 rounded-xl bg-[#10b981]/25 hover:bg-[#10b981]/40 text-[#6ee7b7] border border-[#10b981]/50 flex items-center gap-1.5 text-xs font-bold cursor-pointer" title="Play / Pause Sequence">
-                    <span id="play-icon">⏸</span>
-                    <span id="play-text">Pause</span>
+                <button id="toggle-play-sequence" class="btn-pill px-3.5 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-indigo-200 border border-white/20 flex items-center gap-1.5 text-xs font-bold cursor-pointer" title="Play / Pause Sequence">
+                    <span id="play-icon">▶</span>
+                    <span id="play-text">Play</span>
                 </button>
                 <button id="btn-timeline-next-kf" class="btn-pill w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs font-bold border border-white/15 cursor-pointer" title="Next Keyframe">
                     ▶
                 </button>
-                <button id="btn-timeline-end" class="btn-pill w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs font-bold border border-white/15 cursor-pointer" title="Jump to End (12s)">
+                <button id="btn-timeline-end" class="btn-pill w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs font-bold border border-white/15 cursor-pointer" title="Ke akhir range">
                     ⏭
                 </button>
                 <!-- Time & Frame Display -->
@@ -233,6 +470,38 @@
                     <span id="time-display" class="px-2 py-1 rounded-lg bg-black/40 text-[#7dd3fc] font-bold border border-white/10">00.00s / 12.00s</span>
                     <span id="frame-display" class="px-2 py-1 rounded-lg bg-black/40 text-[#ffd147] font-bold border border-white/10 hidden sm:inline-block">FR 0 / 360</span>
                 </div>
+                <button id="toggle-8bit-audio" type="button" aria-pressed="false" title="Aktifkan efek suara chiptune 8-bit" class="btn-pill px-2.5 py-1.5 rounded-xl text-xs font-bold bg-cyan-400/10 text-cyan-100 border border-cyan-200/30 hover:bg-cyan-400/20 cursor-pointer">
+                    <span aria-hidden="true">🔈</span>
+                    <span id="toggle-8bit-audio-text">Audio 8-bit Off</span>
+                </button>
+                <div class="flex items-center gap-1.5 rounded-lg border border-white/10 bg-black/20 px-2 py-1 text-[10px] font-mono">
+                    <label class="flex items-center gap-1 text-indigo-100/80" for="timeline-range-start">
+                        IN
+                        <input id="timeline-range-start" type="number" min="0" step="1" value="0" aria-label="Playback range start frame" class="w-14 rounded border border-white/15 bg-black/40 px-1 py-0.5 text-center text-white">
+                    </label>
+                    <label class="flex items-center gap-1 text-indigo-100/80" for="timeline-range-end">
+                        OUT
+                        <input id="timeline-range-end" type="number" min="1" step="1" value="360" aria-label="Playback range end frame" class="w-14 rounded border border-white/15 bg-black/40 px-1 py-0.5 text-center text-white">
+                    </label>
+                    <button id="timeline-range-end-auto" type="button" class="text-emerald-200 hover:text-emerald-100" title="Ikuti akhir keyframe atau klip terakhir">Auto</button>
+                    <label class="flex items-center gap-1 text-indigo-100/80" for="timeline-loop-enabled">
+                        <input id="timeline-loop-enabled" type="checkbox" checked class="accent-emerald-400">
+                        Loop
+                    </label>
+                </div>
+                <button id="btn-add-astronaut-animation" type="button" class="btn-pill px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#ec4899]/20 text-pink-100 border border-pink-300/40 hover:bg-[#ec4899]/35 cursor-pointer" title="Pilih klip JSON dan sisipkan pada frame aktif">
+                    + Animasi JSON
+                </button>
+                <button id="btn-copy-astronaut-animation" type="button" disabled class="btn-pill px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white/5 text-slate-400 border border-white/10 disabled:opacity-40 disabled:cursor-not-allowed enabled:bg-indigo-500/20 enabled:text-indigo-100 enabled:border-indigo-300/40" title="Salin klip Astronaut terpilih (Ctrl+C)">
+                    Salin
+                </button>
+                <button id="btn-paste-astronaut-animation" type="button" disabled class="btn-pill px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white/5 text-slate-400 border border-white/10 disabled:opacity-40 disabled:cursor-not-allowed enabled:bg-indigo-500/20 enabled:text-indigo-100 enabled:border-indigo-300/40" title="Tempel klip pada playhead (Ctrl+V); jika di dalam klip, tempel di ujungnya">
+                    Tempel
+                </button>
+                <button id="btn-remove-astronaut-animation" type="button" disabled class="btn-pill px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white/5 text-slate-400 border border-white/10 disabled:opacity-40 disabled:cursor-not-allowed enabled:bg-red-500/20 enabled:text-red-100 enabled:border-red-300/40" title="Hapus klip Astronaut yang dipilih">
+                    Hapus Klip
+                </button>
+                <span id="astronaut-animation-timeline-status" class="max-w-48 truncate text-[10px] text-pink-100/80" aria-live="polite"></span>
             </div>
 
             <!-- Center: Camera Focus Presets -->
@@ -257,13 +526,7 @@
                     <span class="w-1.5 h-1.5 rounded-full bg-[#38bdf8]"></span>
                     <span>Orbits</span>
                 </button>
-                <button id="toggle-rotate" class="btn-pill px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#ffd147]/20 text-[#ffe07d] border border-[#ffd147]/40 flex items-center gap-1 cursor-pointer" title="Toggle Auto Rotation">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#ffd147]"></span>
-                    <span>Spin</span>
-                </button>
-                <button id="toggle-theatre-studio" class="btn-pill px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#ff5e9c]/20 text-[#ffacd0] border border-[#ff5e9c]/40 cursor-pointer" title="Toggle Theatre Studio GUI">
-                    Theatre GUI
-                </button>
+                <button id="btn-open-detached-timeline" type="button" class="btn-pill w-8 h-8 rounded-xl bg-cyan-400/10 hover:bg-cyan-400/20 text-cyan-100 flex items-center justify-center text-sm font-bold border border-cyan-200/30 cursor-pointer" title="Buka timeline di tab atau browser lain" aria-label="Buka timeline di tab baru">↗</button>
                 <button id="toggle-timeline-collapse" class="btn-pill w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-xs font-bold border border-white/15 cursor-pointer" title="Collapse / Expand Tracks">
                     ▼
                 </button>
@@ -271,8 +534,8 @@
         </div>
 
         <!-- Timeline Tracks & Scrubber Section -->
-        <div id="timeline-tracks-area" class="overflow-x-auto bg-[#140b2e]/95 transition-all duration-300 max-h-48">
-            <div class="min-w-[760px] relative py-2 px-3">
+        <div id="timeline-tracks-area" class="overflow-x-auto overflow-y-auto bg-[#140b2e]/95 transition-all duration-300 max-h-48">
+            <div id="timeline-content" class="min-w-[760px] relative py-2 px-3">
                 <!-- Time Ruler Header -->
                 <div class="flex items-center text-[10px] text-indigo-200/70 border-b border-white/10 pb-1 mb-1 font-mono">
                     <div class="w-36 flex-shrink-0 font-bold text-indigo-100 tracking-wider">OBJECT / TRACK</div>
@@ -282,19 +545,29 @@
                 </div>
 
                 <!-- Track Rows Container with Playhead Overlay -->
-                <div id="tracks-wrapper" class="relative space-y-1">
+                <div id="tracks-wrapper" class="relative space-y-1 pb-20">
                     <!-- Laser Playhead Line across all tracks -->
-                    <div id="timeline-playhead-line" class="absolute top-0 bottom-0 pointer-events-none z-20 flex flex-col items-center transition-[left] duration-75" style="left: 144px;">
-                        <div class="w-3.5 h-3.5 bg-[#ff5e9c] border-2 border-white rounded-b-md shadow-md cursor-ew-resize pointer-events-auto -mt-6"></div>
+                    <div id="timeline-playhead-line" class="absolute top-0 bottom-0 -translate-x-1/2 pointer-events-none z-20 flex flex-col items-center" style="left: 144px;">
+                        <div id="timeline-playhead-handle" class="w-3.5 h-3.5 bg-[#ff5e9c] border-2 border-white rounded-b-md shadow-md cursor-ew-resize pointer-events-auto -mt-6"></div>
                         <div class="w-0.5 flex-1 bg-[#ff5e9c] shadow-[0_0_8px_#ff5e9c]"></div>
                     </div>
 
-                    <!-- Track 1: Earth -->
+                    <!-- Track 1: Camera -->
+                    <div class="track-row flex items-center h-6 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] text-xs px-2 cursor-pointer transition-colors" data-object="Camera">
+                        <div class="w-36 flex-shrink-0 flex items-center gap-1.5 font-bold text-violet-300">
+                            <span>📷</span>
+                            <span>Camera</span>
+                            <span class="text-[9px] text-violet-300/60 font-mono">position + target</span>
+                        </div>
+                        <div class="track-lane track-lane-grid relative flex-1 h-full" data-object="Camera"></div>
+                    </div>
+
+                    <!-- Track 2: Earth -->
                     <div class="track-row flex items-center h-6 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] text-xs px-2 cursor-pointer transition-colors" data-object="Earth">
                         <div class="w-36 flex-shrink-0 flex items-center gap-1.5 font-bold text-emerald-300">
                             <span>🌍</span>
                             <span>Earth</span>
-                            <span class="text-[9px] text-emerald-400/60 font-mono">rot.y</span>
+                            <span class="text-[9px] text-emerald-400/60 font-mono">position + rot.y</span>
                         </div>
                         <div class="track-lane track-lane-grid relative flex-1 h-full" data-object="Earth"></div>
                     </div>
@@ -304,7 +577,7 @@
                         <div class="w-36 flex-shrink-0 flex items-center gap-1.5 font-bold text-sky-200">
                             <span>☁️</span>
                             <span>Clouds</span>
-                            <span class="text-[9px] text-sky-300/60 font-mono">rot.y</span>
+                            <span class="text-[9px] text-sky-300/60 font-mono">position + rot.y</span>
                         </div>
                         <div class="track-lane track-lane-grid relative flex-1 h-full" data-object="Clouds"></div>
                     </div>
@@ -334,1539 +607,87 @@
                         <div class="w-36 flex-shrink-0 flex items-center gap-1.5 font-bold text-pink-300">
                             <span>🧑‍🚀</span>
                             <span>Astronaut</span>
-                            <span class="text-[9px] text-pink-400/60 font-mono">zero-G + limbs</span>
+                            <span class="text-[9px] text-pink-400/60 font-mono">posisi + klip rig</span>
                         </div>
                         <div class="track-lane track-lane-grid relative flex-1 h-full" data-object="Astronaut"></div>
                     </div>
+
+                    <!-- Track: Rocket -->
+                    <div class="track-row flex items-center h-6 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] text-xs px-2 cursor-pointer transition-colors" data-object="Rocket">
+                        <div class="w-36 flex-shrink-0 flex items-center gap-1.5 font-bold text-orange-300">
+                            <span>🚀</span>
+                            <span>Rocket</span>
+                            <span class="text-[9px] text-orange-300/60 font-mono">gerak + pintu</span>
+                        </div>
+                        <div class="track-lane track-lane-grid relative flex-1 h-full" data-object="Rocket"></div>
+                    </div>
+
+                    <!-- Track 7: Lamp -->
+                    <div class="track-row flex items-center h-6 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] text-xs px-2 cursor-pointer transition-colors" data-object="Lamp">
+                        <div class="w-36 flex-shrink-0 flex items-center gap-1.5 font-bold text-amber-300">
+                            <span>💡</span>
+                            <span>Lamp</span>
+                            <span class="text-[9px] text-amber-300/60 font-mono">position + intensity</span>
+                        </div>
+                        <div class="track-lane track-lane-grid relative flex-1 h-full" data-object="Lamp"></div>
+                    </div>
+
+                    <div id="audio-track-rows" class="space-y-1 border-t border-cyan-300/15 pt-1" aria-label="Timeline efek suara"></div>
+                    <div id="narration-track-rows" class="space-y-1 border-t border-emerald-300/20 pt-1" aria-label="Timeline narasi"></div>
                 </div>
             </div>
         </div>
     </footer>
 
-    <script type="module">
-        import * as THREE from 'three';
-        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-        import { getProject, types, studio } from './theatre.bundle.js';
-        import defaultTheatreState from './theatre-state.js';
-
-        studio.initialize();
-
-        /**
-         * ============================================================================
-         * 1. SCENE, CAMERA & RENDERER INITIALIZATION
-         * ============================================================================
-         */
-        const container = document.getElementById('canvas-container');
-        const scene = new THREE.Scene();
-        scene.fog = new THREE.FogExp2(0x211247, 0.0085);
-
-        const camera = new THREE.PerspectiveCamera(
-            45,
-            window.innerWidth / window.innerHeight,
-            0.1,
-            500
-        );
-        camera.position.set(0, 7.2, 17.5);
-
-        const renderer = new THREE.WebGLRenderer({
-            antialias: true,
-            powerPreference: 'high-performance'
-        });
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        renderer.outputColorSpace = THREE.SRGBColorSpace;
-        renderer.toneMapping = THREE.NoToneMapping; // Keep vibrant flat/toon explainer colors crisp
-        container.appendChild(renderer.domElement);
-
-        // Smooth OrbitControls for mouse & touch navigation
-        const controls = new OrbitControls(camera, renderer.domElement);
-        controls.enableDamping = true;
-        controls.dampingFactor = 0.06;
-        controls.minDistance = 6.0;
-        controls.maxDistance = 42;
-        controls.maxPolarAngle = Math.PI * 0.88;
-        controls.autoRotate = true;
-        controls.autoRotateSpeed = 0.65;
-
-        /**
-         * ============================================================================
-         * 2. PROCEDURAL TEXTURES & TOON GRADIENT MAP
-         * ============================================================================
-         */
-        function createToonGradientMap(steps = 4) {
-            const data = new Uint8Array(steps);
-            for (let i = 0; i < steps; i++) {
-                data[i] = Math.round(((i + 1) / steps) * 255);
-            }
-            const texture = new THREE.DataTexture(data, steps, 1, THREE.RedFormat);
-            texture.minFilter = THREE.NearestFilter;
-            texture.magFilter = THREE.NearestFilter;
-            texture.needsUpdate = true;
-            return texture;
-        }
-
-        const toonGradient = createToonGradientMap(4);
-
-        /**
-         * Generates a crisp, flat-vector style Earth texture with a uniform ocean color,
-         * smooth rounded continents (no sharp triangles or stray green dots), and polar caps.
-         */
-        function createEarthTexture() {
-            const canvas = document.createElement('canvas');
-            canvas.width = 1024;
-            canvas.height = 512;
-            const ctx = canvas.getContext('2d');
-
-            // 1. Uniform vibrant ocean base (single consistent color across the globe)
-            ctx.fillStyle = '#0ea5e9';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            // Helper to draw smooth, organic rounded continents using Chaikin's corner-cutting algorithm
-            // so there are zero sharp triangles or stray green dots
-            function drawSmoothContinent(points, fillColor, shadowColor) {
-                let smoothPts = points.map(p => [...p]);
-                for (let iter = 0; iter < 3; iter++) {
-                    const nextPts = [];
-                    for (let i = 0; i < smoothPts.length; i++) {
-                        const p0 = smoothPts[i];
-                        const p1 = smoothPts[(i + 1) % smoothPts.length];
-                        nextPts.push([0.75 * p0[0] + 0.25 * p1[0], 0.75 * p0[1] + 0.25 * p1[1]]);
-                        nextPts.push([0.25 * p0[0] + 0.75 * p1[0], 0.25 * p0[1] + 0.75 * p1[1]]);
-                    }
-                    smoothPts = nextPts;
-                }
-
-                function tracePath(offsetY = 0) {
-                    ctx.beginPath();
-                    smoothPts.forEach((pt, idx) => {
-                        if (idx === 0) ctx.moveTo(pt[0], pt[1] + offsetY);
-                        else ctx.lineTo(pt[0], pt[1] + offsetY);
-                    });
-                    ctx.closePath();
-                }
-
-                ctx.fillStyle = shadowColor;
-                tracePath(7);
-                ctx.fill();
-
-                ctx.fillStyle = fillColor;
-                tracePath(0);
-                ctx.fill();
-
-                ctx.strokeStyle = '#000000';
-                ctx.lineWidth = 4;
-                ctx.stroke();
-            }
-
-            drawSmoothContinent([
-                [150, 110], [230, 100], [260, 155], [225, 210],
-                [260, 265], [295, 325], [260, 395], [215, 405],
-                [195, 320], [160, 245], [125, 175]
-            ], '#34d399', '#059669');
-
-            drawSmoothContinent([
-                [475, 105], [630, 92], [745, 125], [775, 195],
-                [705, 240], [640, 228], [615, 305], [575, 380],
-                [515, 370], [495, 280], [445, 230], [440, 155]
-            ], '#4ade80', '#16a34a');
-
-            drawSmoothContinent([
-                [780, 300], [855, 292], [880, 342], [835, 380], [770, 358]
-            ], '#2dd4bf', '#0d9488');
-
-            ctx.fillStyle = '#f8fafc';
-            ctx.beginPath();
-            ctx.moveTo(0, 0);
-            ctx.lineTo(canvas.width, 0);
-            ctx.lineTo(canvas.width, 44);
-            for (let x = canvas.width; x >= 0; x -= 32) {
-                const wave = Math.sin((x / canvas.width) * Math.PI * 8) * 6;
-                ctx.lineTo(x, 42 + wave);
-            }
-            ctx.closePath();
-            ctx.fill();
-            ctx.strokeStyle = '#000000';
-            ctx.lineWidth = 3;
-            ctx.stroke();
-
-            ctx.beginPath();
-            ctx.moveTo(0, canvas.height);
-            ctx.lineTo(canvas.width, canvas.height);
-            ctx.lineTo(canvas.width, canvas.height - 42);
-            for (let x = canvas.width; x >= 0; x -= 32) {
-                const wave = Math.cos((x / canvas.width) * Math.PI * 8) * 6;
-                ctx.lineTo(x, canvas.height - 40 + wave);
-            }
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
-
-            const tex = new THREE.CanvasTexture(canvas);
-            tex.colorSpace = THREE.SRGBColorSpace;
-            tex.wrapS = THREE.RepeatWrapping;
-            tex.wrapT = THREE.ClampToEdgeWrapping;
-            return tex;
-        }
-
-        /**
-         * Generates a crisp solar-panel grid texture for the artificial satellite's wings.
-         */
-        function createSolarPanelTexture() {
-            const canvas = document.createElement('canvas');
-            canvas.width = 256;
-            canvas.height = 128;
-            const ctx = canvas.getContext('2d');
-
-            ctx.fillStyle = '#0284c7';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            ctx.fillStyle = 'rgba(125, 211, 252, 0.25)';
-            ctx.beginPath();
-            ctx.moveTo(0, 0);
-            ctx.lineTo(130, 0);
-            ctx.lineTo(65, 128);
-            ctx.lineTo(0, 128);
-            ctx.closePath();
-            ctx.fill();
-
-            ctx.strokeStyle = '#7dd3fc';
-            ctx.lineWidth = 3;
-            const cols = 6;
-            const rows = 3;
-            for (let c = 1; c < cols; c++) {
-                const x = (c / cols) * canvas.width;
-                ctx.beginPath();
-                ctx.moveTo(x, 0);
-                ctx.lineTo(x, canvas.height);
-                ctx.stroke();
-            }
-            for (let r = 1; r < rows; r++) {
-                const y = (r / rows) * canvas.height;
-                ctx.beginPath();
-                ctx.moveTo(0, y);
-                ctx.lineTo(canvas.width, y);
-                ctx.stroke();
-            }
-
-            ctx.strokeStyle = '#fde047';
-            ctx.lineWidth = 8;
-            ctx.strokeRect(4, 4, canvas.width - 8, canvas.height - 8);
-
-            const tex = new THREE.CanvasTexture(canvas);
-            tex.colorSpace = THREE.SRGBColorSpace;
-            return tex;
-        }
-
-        /**
-         * Generates a soft 4-point sparkle star sprite texture for cosmic background stars.
-         */
-        function createSparkleTexture() {
-            const canvas = document.createElement('canvas');
-            canvas.width = 128;
-            canvas.height = 128;
-            const ctx = canvas.getContext('2d');
-            const c = 64;
-
-            const grad = ctx.createRadialGradient(c, c, 2, c, c, 54);
-            grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-            grad.addColorStop(0.35, 'rgba(200, 225, 255, 0.45)');
-            grad.addColorStop(1, 'rgba(200, 225, 255, 0)');
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, 128, 128);
-
-            ctx.fillStyle = '#ffffff';
-            ctx.beginPath();
-            ctx.moveTo(c, 10);
-            ctx.quadraticCurveTo(c, c, 118, c);
-            ctx.quadraticCurveTo(c, c, c, 118);
-            ctx.quadraticCurveTo(c, c, 10, c);
-            ctx.quadraticCurveTo(c, c, c, 10);
-            ctx.closePath();
-            ctx.fill();
-
-            const tex = new THREE.CanvasTexture(canvas);
-            tex.colorSpace = THREE.SRGBColorSpace;
-            return tex;
-        }
-
-        /**
-         * ============================================================================
-         * 3. LIGHTING SETUP (Vibrant Edutainment Key, Fill & Rim Lights)
-         * ============================================================================
-         */
-        const ambientLight = new THREE.HemisphereLight(0xb892ff, 0x2d165c, 1.35);
-        scene.add(ambientLight);
-
-        const keyLight = new THREE.DirectionalLight(0xfff5e4, 2.2);
-        keyLight.position.set(7.5, 6.0, 8.0);
-        scene.add(keyLight);
-
-        const rimLight = new THREE.DirectionalLight(0x38bdf8, 1.7);
-        rimLight.position.set(-18, 8, -14);
-        scene.add(rimLight);
-
-        const bottomRimLight = new THREE.DirectionalLight(0xff5e9c, 1.1);
-        bottomRimLight.position.set(0, -16, -8);
-        scene.add(bottomRimLight);
-
-        /**
-         * ============================================================================
-         * 4. COSMIC PURPLE-INDIGO SKY DOME & TWINKLING 4-POINT STARS
-         * ============================================================================
-         */
-        function createCosmicBackground() {
-            const skyGeo = new THREE.SphereGeometry(160, 32, 32);
-            const skyMat = new THREE.ShaderMaterial({
-                side: THREE.BackSide,
-                depthWrite: false,
-                uniforms: {
-                    topColor: { value: new THREE.Color(0x1b0e3d) },
-                    midColor: { value: new THREE.Color(0x351a6e) },
-                    bottomColor: { value: new THREE.Color(0x160b33) }
-                },
-                vertexShader: `
-                    varying vec3 vWorldPosition;
-                    void main() {
-                        vec4 worldPosition = modelMatrix * vec4(position, 1.0);
-                        vWorldPosition = worldPosition.xyz;
-                        gl_Position = projectionMatrix * viewMatrix * worldPosition;
-                    }
-                `,
-                fragmentShader: `
-                    uniform vec3 topColor;
-                    uniform vec3 midColor;
-                    uniform vec3 bottomColor;
-                    varying vec3 vWorldPosition;
-                    void main() {
-                        float h = normalize(vWorldPosition).y;
-                        vec3 col = mix(midColor, topColor, smoothstep(0.0, 0.75, h));
-                        col = mix(col, bottomColor, smoothstep(0.0, -0.75, h));
-                        gl_FragColor = vec4(col, 1.0);
-                    }
-                `
-            });
-            const skyDome = new THREE.Mesh(skyGeo, skyMat);
-            scene.add(skyDome);
-
-            const starCount = 750;
-            const starGeo = new THREE.BufferGeometry();
-            const starPositions = new Float32Array(starCount * 3);
-            const starColors = new Float32Array(starCount * 3);
-
-            const palette = [
-                new THREE.Color(0xffffff),
-                new THREE.Color(0x93c5fd),
-                new THREE.Color(0xf9a8d4),
-                new THREE.Color(0xfde047)
-            ];
-
-            for (let i = 0; i < starCount; i++) {
-                const r = 55 + Math.random() * 85;
-                const theta = Math.random() * Math.PI * 2;
-                const phi = Math.acos(2 * Math.random() - 1);
-
-                starPositions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-                starPositions[i * 3 + 1] = r * Math.cos(phi);
-                starPositions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
-
-                const c = palette[Math.floor(Math.random() * palette.length)];
-                starColors[i * 3] = c.r;
-                starColors[i * 3 + 1] = c.g;
-                starColors[i * 3 + 2] = c.b;
-            }
-
-            starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
-            starGeo.setAttribute('color', new THREE.BufferAttribute(starColors, 3));
-
-            const starMat = new THREE.PointsMaterial({
-                size: 0.65,
-                vertexColors: true,
-                transparent: true,
-                opacity: 0.85
-            });
-            const starField = new THREE.Points(starGeo, starMat);
-            scene.add(starField);
-
-            const sparkleTex = createSparkleTexture();
-            const sparkles = [];
-            for (let i = 0; i < 42; i++) {
-                const mat = new THREE.SpriteMaterial({
-                    map: sparkleTex,
-                    color: i % 3 === 0 ? 0xffd147 : (i % 2 === 0 ? 0x7dd3fc : 0xffffff),
-                    transparent: true,
-                    opacity: 0.9,
-                    blending: THREE.AdditiveBlending
-                });
-                const sprite = new THREE.Sprite(mat);
-                const dist = 32 + Math.random() * 55;
-                const angle = Math.random() * Math.PI * 2;
-                const y = (Math.random() - 0.5) * 48;
-                sprite.position.set(Math.cos(angle) * dist, y, Math.sin(angle) * dist);
-                const baseScale = 1.1 + Math.random() * 1.6;
-                sprite.scale.set(baseScale, baseScale, 1);
-                sprite.userData = {
-                    baseScale,
-                    phase: Math.random() * Math.PI * 2,
-                    speed: 1.5 + Math.random() * 2.2
-                };
-                scene.add(sprite);
-                sparkles.push(sprite);
-            }
-
-            return sparkles;
-        }
-
-        const sparkleSprites = createCosmicBackground();
-
-        /**
-         * ============================================================================
-         * 5. HELPER: CLEAN BLACK CARTOON OUTLINE & DOTTED ORBIT BUILDER
-         * ============================================================================
-         */
-        function addToonOutline(mesh, scale = 1.045, color = 0x000000) {
-            const outlineMat = new THREE.MeshBasicMaterial({
-                color,
-                side: THREE.BackSide
-            });
-            const outlineMesh = new THREE.Mesh(mesh.geometry, outlineMat);
-            outlineMesh.scale.setScalar(scale);
-            mesh.add(outlineMesh);
-            return outlineMesh;
-        }
-
-        /**
-         * ============================================================================
-         * 5B. 3D CEL-SHADED LAMP MARKER (VISUAL ANCHOR FOR KEY LIGHT & BEAM)
-         * ============================================================================
-         */
-        function createInteractiveLampMarker() {
-            const lampGroup = new THREE.Group();
-
-            // Lamp hood / reflector housing
-            const hoodGeo = new THREE.CylinderGeometry(0.24, 0.48, 0.55, 16);
-            const hoodMat = new THREE.MeshToonMaterial({
-                color: 0xff5e9c,
-                gradientMap: toonGradient
-            });
-            const hoodMesh = new THREE.Mesh(hoodGeo, hoodMat);
-            hoodMesh.rotation.x = Math.PI / 2;
-            addToonOutline(hoodMesh, 1.08, 0x000000);
-            lampGroup.add(hoodMesh);
-
-            // Glowing bulb core
-            const bulbGeo = new THREE.SphereGeometry(0.32, 20, 16);
-            const bulbMat = new THREE.MeshBasicMaterial({
-                color: 0xffe066
-            });
-            const bulbMesh = new THREE.Mesh(bulbGeo, bulbMat);
-            bulbMesh.position.z = 0.25;
-            addToonOutline(bulbMesh, 1.09, 0x000000);
-            lampGroup.add(bulbMesh);
-
-            // Soft spotlight cone beam pointing toward origin (0,0,0)
-            const beamGeo = new THREE.ConeGeometry(1.75, 4.2, 24, 1, true);
-            const beamMat = new THREE.MeshBasicMaterial({
-                color: 0xffd147,
-                transparent: true,
-                opacity: 0.16,
-                side: THREE.DoubleSide,
-                depthWrite: false
-            });
-            const beamMesh = new THREE.Mesh(beamGeo, beamMat);
-            beamMesh.rotation.x = -Math.PI / 2;
-            beamMesh.position.z = 2.35;
-            lampGroup.add(beamMesh);
-
-            // Dashed guide line from lamp to scene center so light angle is crystal clear
-            const guideGeo = new THREE.BufferGeometry().setFromPoints([
-                new THREE.Vector3(0, 0, 0),
-                new THREE.Vector3(0, 0, 11)
-            ]);
-            const guideMat = new THREE.LineDashedMaterial({
-                color: 0xffd147,
-                dashSize: 0.28,
-                gapSize: 0.22,
-                transparent: true,
-                opacity: 0.65
-            });
-            const guideLine = new THREE.Line(guideGeo, guideMat);
-            guideLine.computeLineDistances();
-            lampGroup.add(guideLine);
-
-            lampGroup.position.copy(keyLight.position);
-            lampGroup.lookAt(0, 0, 0);
-            scene.add(lampGroup);
-
-            return { group: lampGroup, bulbMat, beamMat, guideLine };
-        }
-
-        const lampMarker = createInteractiveLampMarker();
-
-        const orbitLinesGroup = new THREE.Group();
-        scene.add(orbitLinesGroup);
-
-        function createDottedOrbit(radius, tiltX, tiltZ, accentColor) {
-            const points = [];
-            const segments = 128;
-            const euler = new THREE.Euler(tiltX, 0, tiltZ, 'XYZ');
-
-            for (let i = 0; i <= segments; i++) {
-                const theta = (i / segments) * Math.PI * 2;
-                const pt = new THREE.Vector3(
-                    Math.cos(theta) * radius,
-                    0,
-                    Math.sin(theta) * radius
-                ).applyEuler(euler);
-                points.push(pt);
-            }
-
-            const geometry = new THREE.BufferGeometry().setFromPoints(points);
-            const material = new THREE.LineDashedMaterial({
-                color: accentColor,
-                dashSize: 0.32,
-                gapSize: 0.28,
-                transparent: true,
-                opacity: 0.85
-            });
-            const line = new THREE.Line(geometry, material);
-            line.computeLineDistances();
-            orbitLinesGroup.add(line);
-            return line;
-        }
-
-        /**
-         * ============================================================================
-         * 6. FOCAL POINT: STYLIZED PLANET EARTH, FLUFFY 3D CLOUDS & ATMOSPHERE GLOW
-         * ============================================================================
-         */
-        const earthGroup = new THREE.Group();
-        earthGroup.rotation.z = THREE.MathUtils.degToRad(14);
-        scene.add(earthGroup);
-
-        const earthRadius = 3.1;
-        const earthGeo = new THREE.SphereGeometry(earthRadius, 64, 48);
-        const earthMat = new THREE.MeshBasicMaterial({
-            map: createEarthTexture()
-        });
-        const earthMesh = new THREE.Mesh(earthGeo, earthMat);
-        earthGroup.add(earthMesh);
-
-        addToonOutline(earthMesh, 1.032, 0x000000);
-
-        const atmoGeo = new THREE.SphereGeometry(earthRadius * 1.075, 48, 36);
-        const atmoMat = new THREE.MeshBasicMaterial({
-            color: 0x38bdf8,
-            transparent: true,
-            opacity: 0.22,
-            side: THREE.BackSide
-        });
-        earthGroup.add(new THREE.Mesh(atmoGeo, atmoMat));
-
-        const cloudGroup = new THREE.Group();
-        earthGroup.add(cloudGroup);
-
-        const cloudMat = new THREE.MeshToonMaterial({
-            color: 0xffffff,
-            gradientMap: toonGradient
-        });
-
-        function createCloudCluster(latDeg, lonDeg, scale = 1) {
-            const cluster = new THREE.Group();
-            const puffs = [
-                { x: 0, y: 0, z: 0, r: 0.34 },
-                { x: 0.28, y: -0.04, z: 0.06, r: 0.26 },
-                { x: -0.27, y: -0.05, z: 0.04, r: 0.25 },
-                { x: 0.12, y: 0.12, z: -0.08, r: 0.22 }
-            ];
-
-            puffs.forEach(p => {
-                const puffGeo = new THREE.SphereGeometry(p.r, 20, 16);
-                const puffMesh = new THREE.Mesh(puffGeo, cloudMat);
-                puffMesh.position.set(p.x, p.y, p.z);
-                addToonOutline(puffMesh, 1.065, 0x000000);
-                cluster.add(puffMesh);
-            });
-
-            const phi = THREE.MathUtils.degToRad(90 - latDeg);
-            const theta = THREE.MathUtils.degToRad(lonDeg);
-            const r = earthRadius + 0.18;
-
-            const pos = new THREE.Vector3(
-                r * Math.sin(phi) * Math.cos(theta),
-                r * Math.cos(phi),
-                r * Math.sin(phi) * Math.sin(theta)
-            );
-            cluster.position.copy(pos);
-            cluster.lookAt(pos.clone().multiplyScalar(2));
-            cluster.scale.setScalar(scale);
-            cloudGroup.add(cluster);
-        }
-
-        createCloudCluster(24, 20, 1.05);
-        createCloudCluster(-18, 75, 0.95);
-        createCloudCluster(35, 145, 1.1);
-        createCloudCluster(-28, 210, 0.9);
-        createCloudCluster(12, 285, 1.0);
-        createCloudCluster(-8, 340, 0.85);
-
-        /**
-         * ============================================================================
-         * 7. NEARBY STYLIZED ARTIFICIAL SATELLITE (LOW EARTH ORBIT)
-         * ============================================================================
-         */
-        const satelliteConfig = {
-            radius: 4.55,
-            tiltX: THREE.MathUtils.degToRad(26),
-            tiltZ: THREE.MathUtils.degToRad(-18),
-            speed: 0.72,
-            angle: 0.65
-        };
-
-        createDottedOrbit(
-            satelliteConfig.radius,
-            satelliteConfig.tiltX,
-            satelliteConfig.tiltZ,
-            0x38bdf8
-        );
-
-        function createStylizedSatellite() {
-            const satGroup = new THREE.Group();
-
-            const bodyGeo = new THREE.CylinderGeometry(0.32, 0.32, 0.72, 12);
-            const bodyMat = new THREE.MeshToonMaterial({
-                color: 0xffd147,
-                gradientMap: toonGradient
-            });
-            const bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
-            addToonOutline(bodyMesh, 1.075, 0x000000);
-            satGroup.add(bodyMesh);
-
-            const capGeo = new THREE.CylinderGeometry(0.35, 0.35, 0.1, 12);
-            const capMat = new THREE.MeshToonMaterial({
-                color: 0xa78bfa,
-                gradientMap: toonGradient
-            });
-            const topCap = new THREE.Mesh(capGeo, capMat);
-            topCap.position.y = 0.36;
-            addToonOutline(topCap, 1.075, 0x000000);
-            satGroup.add(topCap);
-
-            const bottomCap = new THREE.Mesh(capGeo, capMat);
-            bottomCap.position.y = -0.36;
-            addToonOutline(bottomCap, 1.075, 0x000000);
-            satGroup.add(bottomCap);
-
-            const strutGeo = new THREE.CylinderGeometry(0.045, 0.045, 2.55, 8);
-            const strutMat = new THREE.MeshToonMaterial({
-                color: 0xe2e8f0,
-                gradientMap: toonGradient
-            });
-            const strut = new THREE.Mesh(strutGeo, strutMat);
-            strut.rotation.z = Math.PI / 2;
-            addToonOutline(strut, 1.08, 0x000000);
-            satGroup.add(strut);
-
-            const solarTex = createSolarPanelTexture();
-            const panelGeo = new THREE.BoxGeometry(0.92, 0.05, 0.46);
-            const panelMat = new THREE.MeshToonMaterial({
-                map: solarTex,
-                gradientMap: toonGradient
-            });
-
-            const leftPanel = new THREE.Mesh(panelGeo, panelMat);
-            leftPanel.position.x = -0.92;
-            leftPanel.rotation.x = 0.25;
-            addToonOutline(leftPanel, 1.075, 0x000000);
-            satGroup.add(leftPanel);
-
-            const rightPanel = new THREE.Mesh(panelGeo, panelMat);
-            rightPanel.position.x = 0.92;
-            rightPanel.rotation.x = 0.25;
-            addToonOutline(rightPanel, 1.075, 0x000000);
-            satGroup.add(rightPanel);
-
-            const dishGeo = new THREE.SphereGeometry(0.28, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.45);
-            const dishMat = new THREE.MeshToonMaterial({
-                color: 0xf8fafc,
-                gradientMap: toonGradient,
-                side: THREE.DoubleSide
-            });
-            const dish = new THREE.Mesh(dishGeo, dishMat);
-            dish.position.y = -0.45;
-            dish.rotation.x = Math.PI;
-            addToonOutline(dish, 1.08, 0x000000);
-            satGroup.add(dish);
-
-            const hornGeo = new THREE.CylinderGeometry(0.025, 0.035, 0.22, 8);
-            const horn = new THREE.Mesh(hornGeo, bodyMat);
-            horn.position.y = -0.58;
-            addToonOutline(horn, 1.12, 0x000000);
-            satGroup.add(horn);
-
-            const beaconGeo = new THREE.SphereGeometry(0.11, 16, 16);
-            const beaconMat = new THREE.MeshBasicMaterial({
-                color: 0xff5e9c
-            });
-            const beacon = new THREE.Mesh(beaconGeo, beaconMat);
-            beacon.position.y = 0.52;
-            addToonOutline(beacon, 1.15, 0x000000);
-            satGroup.add(beacon);
-
-            const pulseRingGeo = new THREE.RingGeometry(0.16, 0.23, 24);
-            const pulseRingMat = new THREE.MeshBasicMaterial({
-                color: 0xff7eb3,
-                side: THREE.DoubleSide,
-                transparent: true,
-                opacity: 0.85
-            });
-            const pulseRing = new THREE.Mesh(pulseRingGeo, pulseRingMat);
-            pulseRing.position.y = 0.52;
-            pulseRing.rotation.x = Math.PI / 2;
-            satGroup.add(pulseRing);
-
-            satGroup.scale.setScalar(0.88);
-            scene.add(satGroup);
-
-            return { group: satGroup, beacon, pulseRing };
-        }
-
-        const satelliteObj = createStylizedSatellite();
-
-        /**
-         * ============================================================================
-         * 8. NEARBY STYLIZED MOON (CLOSER LUNAR ORBIT & DETAILED CARTOON CRATERS)
-         * ============================================================================
-         */
-        const moonConfig = {
-            radius: 1.02,
-            orbitRadius: 5.55,
-            tiltX: THREE.MathUtils.degToRad(-8),
-            tiltZ: THREE.MathUtils.degToRad(10),
-            speed: 0.34,
-            angle: 2.35
-        };
-
-        createDottedOrbit(
-            moonConfig.orbitRadius,
-            moonConfig.tiltX,
-            moonConfig.tiltZ,
-            0xfde047
-        );
-
-        function createStylizedMoon() {
-            const moonGroup = new THREE.Group();
-
-            const geo = new THREE.IcosahedronGeometry(moonConfig.radius, 4);
-            const mat = new THREE.MeshToonMaterial({
-                color: 0xfef3c7,
-                gradientMap: toonGradient
-            });
-            const mesh = new THREE.Mesh(geo, mat);
-            addToonOutline(mesh, 1.05, 0x000000);
-            moonGroup.add(mesh);
-
-            const craters = [
-                { dir: new THREE.Vector3(0.68, 0.45, 0.58).normalize(), size: 0.27 },
-                { dir: new THREE.Vector3(-0.55, 0.52, 0.65).normalize(), size: 0.22 },
-                { dir: new THREE.Vector3(0.22, -0.62, 0.75).normalize(), size: 0.29 },
-                { dir: new THREE.Vector3(-0.68, -0.35, -0.64).normalize(), size: 0.24 },
-                { dir: new THREE.Vector3(0.45, 0.15, -0.88).normalize(), size: 0.20 },
-                { dir: new THREE.Vector3(-0.15, 0.85, -0.48).normalize(), size: 0.19 },
-                { dir: new THREE.Vector3(0.12, 0.22, 0.96).normalize(), size: 0.18 },
-                { dir: new THREE.Vector3(-0.32, -0.18, 0.93).normalize(), size: 0.15 },
-                { dir: new THREE.Vector3(0.84, -0.32, -0.43).normalize(), size: 0.21 },
-                { dir: new THREE.Vector3(-0.82, 0.24, -0.52).normalize(), size: 0.18 },
-                { dir: new THREE.Vector3(0.05, -0.92, -0.38).normalize(), size: 0.23 },
-                { dir: new THREE.Vector3(0.48, 0.76, -0.43).normalize(), size: 0.16 },
-                { dir: new THREE.Vector3(-0.42, -0.78, 0.46).normalize(), size: 0.17 },
-                { dir: new THREE.Vector3(0.75, -0.05, 0.66).normalize(), size: 0.14 }
-            ];
-
-            craters.forEach(c => {
-                const craterUnit = new THREE.Group();
-
-                const rimGeo = new THREE.TorusGeometry(c.size * 0.85, c.size * 0.17, 12, 24);
-                const rimMat = new THREE.MeshToonMaterial({
-                    color: 0xfde68a,
-                    gradientMap: toonGradient
-                });
-                const rimMesh = new THREE.Mesh(rimGeo, rimMat);
-                rimMesh.rotation.x = Math.PI / 2;
-                addToonOutline(rimMesh, 1.14, 0x000000);
-                craterUnit.add(rimMesh);
-
-                const bowlGeo = new THREE.CylinderGeometry(c.size * 0.8, c.size * 0.72, 0.05, 20);
-                const bowlMat = new THREE.MeshToonMaterial({
-                    color: 0xcbd5e1,
-                    gradientMap: toonGradient
-                });
-                const bowlMesh = new THREE.Mesh(bowlGeo, bowlMat);
-                bowlMesh.position.y = -0.01;
-                addToonOutline(bowlMesh, 1.06, 0x000000);
-                craterUnit.add(bowlMesh);
-
-                craterUnit.position.copy(c.dir).multiplyScalar(moonConfig.radius * 0.985);
-                craterUnit.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), c.dir);
-                moonGroup.add(craterUnit);
-            });
-
-            scene.add(moonGroup);
-            return moonGroup;
-        }
-
-        const moonMesh = createStylizedMoon();
-
-        /**
-         * ============================================================================
-         * 8B. CUTE & COOL STYLIZED ASTRONAUT FLOATING FREELY NEARBY
-         * ============================================================================
-         */
-        const astronautBasePos = new THREE.Vector3(4.35, 1.35, 2.25);
-
-        function createCuteCoolAstronaut() {
-            const astroGroup = new THREE.Group();
-
-            const suitWhiteMat = new THREE.MeshToonMaterial({
-                color: 0xffffff,
-                gradientMap: toonGradient
-            });
-            const visorMat = new THREE.MeshToonMaterial({
-                color: 0x1e1b4b,
-                gradientMap: toonGradient
-            });
-            const visorGlossMat = new THREE.MeshBasicMaterial({
-                color: 0x38bdf8,
-                transparent: true,
-                opacity: 0.45
-            });
-            const accentPinkMat = new THREE.MeshToonMaterial({
-                color: 0xff5e9c,
-                gradientMap: toonGradient
-            });
-            const accentGoldMat = new THREE.MeshToonMaterial({
-                color: 0xffd147,
-                gradientMap: toonGradient
-            });
-
-            const headGroup = new THREE.Group();
-            headGroup.position.set(0, 0.56, 0);
-
-            const helmetGeo = new THREE.SphereGeometry(0.42, 24, 20);
-            const helmetMesh = new THREE.Mesh(helmetGeo, suitWhiteMat);
-            addToonOutline(helmetMesh, 1.07, 0x000000);
-            headGroup.add(helmetMesh);
-
-            const visorGeo = new THREE.SphereGeometry(0.35, 24, 20);
-            const visorMesh = new THREE.Mesh(visorGeo, visorMat);
-            visorMesh.scale.set(1.02, 0.82, 0.52);
-            visorMesh.position.set(0, 0.02, 0.23);
-            addToonOutline(visorMesh, 1.07, 0x000000);
-            headGroup.add(visorMesh);
-
-            const shineGeo = new THREE.BoxGeometry(0.08, 0.24, 0.04);
-            const shineMesh = new THREE.Mesh(shineGeo, visorGlossMat);
-            shineMesh.position.set(-0.14, 0.08, 0.39);
-            shineMesh.rotation.z = -0.35;
-            headGroup.add(shineMesh);
-
-            const cheekGeo = new THREE.SphereGeometry(0.055, 12, 12);
-            const leftCheek = new THREE.Mesh(cheekGeo, accentPinkMat);
-            leftCheek.position.set(-0.22, -0.05, 0.35);
-            headGroup.add(leftCheek);
-
-            const rightCheek = new THREE.Mesh(cheekGeo, accentPinkMat);
-            rightCheek.position.set(0.22, -0.05, 0.35);
-            headGroup.add(rightCheek);
-
-            const antennaStem = new THREE.Mesh(
-                new THREE.CylinderGeometry(0.022, 0.022, 0.22, 8),
-                accentGoldMat
-            );
-            antennaStem.position.set(0.36, 0.32, 0);
-            antennaStem.rotation.z = -0.35;
-            addToonOutline(antennaStem, 1.12, 0x000000);
-            headGroup.add(antennaStem);
-
-            const antennaTip = new THREE.Mesh(
-                new THREE.SphereGeometry(0.065, 12, 12),
-                accentPinkMat
-            );
-            antennaTip.position.set(0.41, 0.43, 0);
-            addToonOutline(antennaTip, 1.15, 0x000000);
-            headGroup.add(antennaTip);
-
-            astroGroup.add(headGroup);
-
-            const torsoGeo = new THREE.CapsuleGeometry(0.28, 0.24, 10, 16);
-            const torsoMesh = new THREE.Mesh(torsoGeo, suitWhiteMat);
-            torsoMesh.position.set(0, 0.02, 0);
-            addToonOutline(torsoMesh, 1.075, 0x000000);
-            astroGroup.add(torsoMesh);
-
-            const chestBadge = new THREE.Mesh(
-                new THREE.BoxGeometry(0.24, 0.14, 0.08),
-                accentGoldMat
-            );
-            chestBadge.position.set(0, 0.08, 0.25);
-            addToonOutline(chestBadge, 1.09, 0x000000);
-            astroGroup.add(chestBadge);
-
-            const beltMesh = new THREE.Mesh(
-                new THREE.CylinderGeometry(0.295, 0.295, 0.09, 16),
-                accentPinkMat
-            );
-            beltMesh.position.set(0, -0.1, 0);
-            addToonOutline(beltMesh, 1.06, 0x000000);
-            astroGroup.add(beltMesh);
-
-            const packMesh = new THREE.Mesh(
-                new THREE.BoxGeometry(0.44, 0.46, 0.24),
-                accentGoldMat
-            );
-            packMesh.position.set(0, 0.04, -0.32);
-            addToonOutline(packMesh, 1.075, 0x000000);
-            astroGroup.add(packMesh);
-
-            const leftArmGroup = new THREE.Group();
-            leftArmGroup.position.set(-0.34, 0.16, 0);
-            const leftArm = new THREE.Mesh(
-                new THREE.CapsuleGeometry(0.095, 0.18, 8, 12),
-                suitWhiteMat
-            );
-            leftArm.position.set(-0.08, -0.06, 0.06);
-            leftArm.rotation.z = 0.65;
-            addToonOutline(leftArm, 1.09, 0x000000);
-            leftArmGroup.add(leftArm);
-
-            const leftGlove = new THREE.Mesh(
-                new THREE.SphereGeometry(0.125, 14, 12),
-                accentPinkMat
-            );
-            leftGlove.position.set(-0.19, -0.14, 0.11);
-            addToonOutline(leftGlove, 1.1, 0x000000);
-            leftArmGroup.add(leftGlove);
-            astroGroup.add(leftArmGroup);
-
-            const rightArmGroup = new THREE.Group();
-            rightArmGroup.position.set(0.34, 0.16, 0);
-            const rightArm = new THREE.Mesh(
-                new THREE.CapsuleGeometry(0.095, 0.18, 8, 12),
-                suitWhiteMat
-            );
-            rightArm.position.set(0.12, 0.06, 0.08);
-            rightArm.rotation.z = -0.85;
-            addToonOutline(rightArm, 1.09, 0x000000);
-            rightArmGroup.add(rightArm);
-
-            const rightGlove = new THREE.Mesh(
-                new THREE.SphereGeometry(0.125, 14, 12),
-                accentPinkMat
-            );
-            rightGlove.position.set(0.24, 0.17, 0.14);
-            addToonOutline(rightGlove, 1.1, 0x000000);
-            rightArmGroup.add(rightGlove);
-            astroGroup.add(rightArmGroup);
-
-            const leftLegGroup = new THREE.Group();
-            leftLegGroup.position.set(-0.15, -0.24, 0);
-            const leftLeg = new THREE.Mesh(
-                new THREE.CapsuleGeometry(0.1, 0.14, 8, 12),
-                suitWhiteMat
-            );
-            leftLeg.position.set(0, -0.1, 0.04);
-            leftLeg.rotation.x = 0.25;
-            addToonOutline(leftLeg, 1.09, 0x000000);
-            leftLegGroup.add(leftLeg);
-
-            const leftBoot = new THREE.Mesh(
-                new THREE.SphereGeometry(0.13, 14, 12),
-                accentGoldMat
-            );
-            leftBoot.scale.set(1.0, 0.85, 1.25);
-            leftBoot.position.set(0, -0.21, 0.09);
-            addToonOutline(leftBoot, 1.1, 0x000000);
-            leftLegGroup.add(leftBoot);
-            astroGroup.add(leftLegGroup);
-
-            const rightLegGroup = new THREE.Group();
-            rightLegGroup.position.set(0.15, -0.24, 0);
-            const rightLeg = new THREE.Mesh(
-                new THREE.CapsuleGeometry(0.1, 0.14, 8, 12),
-                suitWhiteMat
-            );
-            rightLeg.position.set(0, -0.12, -0.05);
-            rightLeg.rotation.x = -0.35;
-            addToonOutline(rightLeg, 1.09, 0x000000);
-            rightLegGroup.add(rightLeg);
-
-            const rightBoot = new THREE.Mesh(
-                new THREE.SphereGeometry(0.13, 14, 12),
-                accentGoldMat
-            );
-            rightBoot.scale.set(1.0, 0.85, 1.25);
-            rightBoot.position.set(0, -0.22, -0.1);
-            addToonOutline(rightBoot, 1.1, 0x000000);
-            rightLegGroup.add(rightBoot);
-            astroGroup.add(rightLegGroup);
-
-            astroGroup.scale.setScalar(0.95);
-            astroGroup.position.copy(astronautBasePos);
-            scene.add(astroGroup);
-
-            return {
-                group: astroGroup,
-                headGroup,
-                leftArmGroup,
-                rightArmGroup,
-                leftLegGroup,
-                rightLegGroup
-            };
-        }
-
-        const astronautObj = createCuteCoolAstronaut();
-
-        /**
-         * ============================================================================
-         * 8C. THEATRE.JS INTEGRATION & TIMELINE KEYFRAMED OBJECTS
-         * ============================================================================
-         */
-        const theatreProject = getProject('Cosmic Edutainment 3D', { state: defaultTheatreState });
-        const theatreSheet = theatreProject.sheet('Scene');
-
-        // 1. Earth Object (Rotasi bumi pada poros miringnya)
-        const earthTheatre = theatreSheet.object('Earth', {
-            rotation: types.compound({
-                x: types.number(0, { range: [-Math.PI * 2, Math.PI * 2] }),
-                y: types.number(0, { range: [-Math.PI * 4, Math.PI * 4] }),
-                z: types.number(0, { range: [-Math.PI * 2, Math.PI * 2] })
-            })
-        });
-        earthTheatre.onValuesChange(({ rotation }) => {
-            earthMesh.rotation.set(rotation.x, rotation.y, rotation.z);
-        });
-
-        // 2. Clouds Object (Pergerakan dan hanyutan awan kartun)
-        const cloudsTheatre = theatreSheet.object('Clouds', {
-            rotation: types.compound({
-                y: types.number(0, { range: [-Math.PI * 4, Math.PI * 4] })
-            })
-        });
-        cloudsTheatre.onValuesChange(({ rotation }) => {
-            cloudGroup.rotation.y = rotation.y;
-        });
-
-        // 3. Satellite Object (Orbit miring satelit LEO di sekeliling bumi)
-        const satelliteTheatre = theatreSheet.object('Satellite', {
-            position: types.compound({
-                x: types.number(0, { range: [-15, 15] }),
-                y: types.number(0, { range: [-15, 15] }),
-                z: types.number(0, { range: [-15, 15] })
-            }),
-            rotation: types.compound({
-                x: types.number(0, { range: [-Math.PI * 2, Math.PI * 2] }),
-                y: types.number(0, { range: [-Math.PI * 2, Math.PI * 2] }),
-                z: types.number(0, { range: [-Math.PI * 2, Math.PI * 2] })
-            })
-        });
-        satelliteTheatre.onValuesChange(({ position, rotation }) => {
-            satelliteObj.group.position.set(position.x, position.y, position.z);
-            satelliteObj.group.rotation.set(rotation.x, rotation.y, rotation.z);
-        });
-
-        // 4. Moon Object (Orbit lunar dekat dengan rotasi terkunci / tidal lock)
-        const moonTheatre = theatreSheet.object('Moon', {
-            position: types.compound({
-                x: types.number(0, { range: [-20, 20] }),
-                y: types.number(0, { range: [-20, 20] }),
-                z: types.number(0, { range: [-20, 20] })
-            }),
-            rotation: types.compound({
-                x: types.number(0, { range: [-Math.PI * 2, Math.PI * 2] }),
-                y: types.number(0, { range: [-Math.PI * 2, Math.PI * 2] }),
-                z: types.number(0, { range: [-Math.PI * 2, Math.PI * 2] })
-            })
-        });
-        moonTheatre.onValuesChange(({ position, rotation }) => {
-            moonMesh.position.set(position.x, position.y, position.z);
-            moonMesh.rotation.set(rotation.x, rotation.y, rotation.z);
-        });
-
-        // 5. Astronaut Object (Astronot Chibi melayang di gravitasi nol & animasi anggota badan)
-        const astronautTheatre = theatreSheet.object('Astronaut', {
-            position: types.compound({
-                x: types.number(astronautBasePos.x, { range: [-15, 15] }),
-                y: types.number(astronautBasePos.y, { range: [-15, 15] }),
-                z: types.number(astronautBasePos.z, { range: [-15, 15] })
-            }),
-            rotation: types.compound({
-                y: types.number(0, { range: [-Math.PI * 2, Math.PI * 2] }),
-                z: types.number(0, { range: [-Math.PI * 2, Math.PI * 2] })
-            }),
-            headRotationY: types.number(0, { range: [-1, 1] }),
-            leftArmZ: types.number(0, { range: [-1.5, 1.5] }),
-            rightArmZ: types.number(0, { range: [-1.5, 1.5] }),
-            leftLegX: types.number(0.25, { range: [-1.5, 1.5] }),
-            rightLegX: types.number(-0.35, { range: [-1.5, 1.5] })
-        });
-        astronautTheatre.onValuesChange((vals) => {
-            astronautObj.group.position.set(vals.position.x, vals.position.y, vals.position.z);
-            astronautObj.group.rotation.y = vals.rotation.y;
-            astronautObj.group.rotation.z = vals.rotation.z;
-            astronautObj.headGroup.rotation.y = vals.headRotationY;
-            astronautObj.leftArmGroup.rotation.z = vals.leftArmZ;
-            astronautObj.rightArmGroup.rotation.z = vals.rightArmZ;
-            astronautObj.leftLegGroup.rotation.x = vals.leftLegX;
-            astronautObj.rightLegGroup.rotation.x = vals.rightLegX;
-        });
-
-        // Jalankan timeline sequence Theatre.js secara looping otomatis
-        theatreSheet.sequence.play({ iterationCount: Infinity, range: [0, 12] });
-
-        // Seleksikan sheet ke Studio agar timeline internal Theatre.js juga langsung aktif
-        try {
-            studio.setSelection([theatreSheet]);
-        } catch (e) {
-            console.warn('Theatre Studio selection initialized:', e);
-        }
-
-        /**
-         * ============================================================================
-         * 8D. BOTTOM MASTER TIMELINE STUDIO CONTROLLER
-         * ============================================================================
-         */
-        const SEQUENCE_DURATION = 12; // 12 detik
-        const TOTAL_FRAMES = 360; // 30 fps * 12 detik
-
-        const timeDisplay = document.getElementById('time-display');
-        const frameDisplay = document.getElementById('frame-display');
-        const rulerContainer = document.getElementById('ruler-container');
-        const tracksWrapper = document.getElementById('tracks-wrapper');
-        const playheadLine = document.getElementById('timeline-playhead-line');
-        const timelineTracksArea = document.getElementById('timeline-tracks-area');
-        const toggleTimelineCollapseBtn = document.getElementById('toggle-timeline-collapse');
-
-        const btnRewind = document.getElementById('btn-timeline-rewind');
-        const btnEnd = document.getElementById('btn-timeline-end');
-        const btnPrevKf = document.getElementById('btn-timeline-prev-kf');
-        const btnNextKf = document.getElementById('btn-timeline-next-kf');
-
-        // Keyframe timestamp mapping untuk masing-masing objek
-        const keyframeMap = {
-            Earth: [0, 6, 12],
-            Clouds: [0, 6, 12],
-            Satellite: [0, 1.5, 3, 4.5, 6, 7.5, 9, 10.5, 12],
-            Moon: [0, 1.5, 3, 4.5, 6, 7.5, 9, 10.5, 12],
-            Astronaut: [0, 1.5, 3, 4.5, 6, 7.5, 9, 10.5, 12]
-        };
-
-        const allKeyframeTimes = [...new Set(Object.values(keyframeMap).flat())].sort((a, b) => a - b);
-
-        // 1. Gambar ruler skala detik dan frame
-        function buildRuler() {
-            rulerContainer.innerHTML = '';
-            for (let s = 0; s <= SEQUENCE_DURATION; s++) {
-                const pct = (s / SEQUENCE_DURATION) * 100;
-                const tick = document.createElement('div');
-                tick.className = 'absolute top-0 bottom-0 flex flex-col items-center pointer-events-none';
-                tick.style.left = `${pct}%`;
-                tick.style.transform = 'translateX(-50%)';
-
-                tick.innerHTML = `
-                    <div class="h-2 w-0.5 bg-white/40"></div>
-                    <span class="text-[9px] text-indigo-200/80 font-mono select-none">${s}s</span>
-                `;
-                rulerContainer.appendChild(tick);
-
-                if (s < SEQUENCE_DURATION) {
-                    const subTick = document.createElement('div');
-                    subTick.className = 'absolute top-0 h-1 w-0.5 bg-white/20 pointer-events-none';
-                    subTick.style.left = `${((s + 0.5) / SEQUENCE_DURATION) * 100}%`;
-                    rulerContainer.appendChild(subTick);
-                }
-            }
-        }
-        buildRuler();
-
-        // 2. Pasang diamond keyframe interaktif pada tiap track lane
-        function populateKeyframes() {
-            Object.entries(keyframeMap).forEach(([objName, times]) => {
-                const lane = document.querySelector(`.track-lane[data-object="${objName}"]`);
-                if (!lane) return;
-                lane.innerHTML = '';
-
-                times.forEach(t => {
-                    const pct = (t / SEQUENCE_DURATION) * 100;
-                    const diamond = document.createElement('div');
-                    diamond.className = 'keyframe-diamond';
-                    diamond.style.left = `${pct}%`;
-                    const frame = Math.round(t * 30);
-                    diamond.title = `${objName} Keyframe: ${t.toFixed(1)}s (Frame ${frame})`;
-
-                    diamond.addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        seekTimeline(t);
-                    });
-
-                    lane.appendChild(diamond);
-                });
-            });
-        }
-        populateKeyframes();
-
-        // 3. Highlight dan seleksi objek ketika baris track diklik
-        const trackObjectsMap = {
-            Earth: earthTheatre,
-            Clouds: cloudsTheatre,
-            Satellite: satelliteTheatre,
-            Moon: moonTheatre,
-            Astronaut: astronautTheatre
-        };
-
-        document.querySelectorAll('.track-row').forEach(row => {
-            row.addEventListener('click', () => {
-                const objName = row.dataset.object;
-                const theatreObj = trackObjectsMap[objName];
-                if (theatreObj) {
-                    try {
-                        studio.setSelection([theatreSheet, theatreObj]);
-                    } catch (err) {}
-                }
-            });
-        });
-
-        // 4. Update posisi playhead dan label waktu
-        function updatePlayheadUI(time) {
-            const clamped = Math.max(0, Math.min(SEQUENCE_DURATION, time));
-            const pct = (clamped / SEQUENCE_DURATION);
-
-            const sampleLane = document.querySelector('.track-lane');
-            if (sampleLane && rulerContainer && tracksWrapper) {
-                const laneRect = sampleLane.getBoundingClientRect();
-                const wrapperRect = tracksWrapper.getBoundingClientRect();
-                const laneOffsetLeft = laneRect.left - wrapperRect.left;
-                const playheadX = laneOffsetLeft + (pct * laneRect.width);
-                playheadLine.style.left = `${playheadX}px`;
-            }
-
-            const frame = Math.round(clamped * 30);
-            const secStr = clamped < 10 ? `0${clamped.toFixed(2)}` : clamped.toFixed(2);
-            timeDisplay.textContent = `${secStr}s / 12.00s`;
-            if (frameDisplay) {
-                frameDisplay.textContent = `FR ${frame} / 360`;
-            }
-        }
-
-        // 5. Seek / Scrubbing
-        let isScrubbing = false;
-
-        function seekTimeline(time) {
-            const clamped = Math.max(0, Math.min(SEQUENCE_DURATION, time));
-            theatreSheet.sequence.position = clamped;
-            updatePlayheadUI(clamped);
-        }
-
-        function handleScrub(e) {
-            const sampleLane = document.querySelector('.track-lane');
-            if (!sampleLane) return;
-            const rect = sampleLane.getBoundingClientRect();
-            const relX = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
-            const targetTime = (relX / rect.width) * SEQUENCE_DURATION;
-            seekTimeline(targetTime);
-        }
-
-        rulerContainer.addEventListener('pointerdown', (e) => {
-            isScrubbing = true;
-            handleScrub(e);
-            const onMove = (ev) => handleScrub(ev);
-            const onUp = () => {
-                isScrubbing = false;
-                window.removeEventListener('pointermove', onMove);
-                window.removeEventListener('pointerup', onUp);
-            };
-            window.addEventListener('pointermove', onMove);
-            window.addEventListener('pointerup', onUp);
-        });
-
-        document.querySelectorAll('.track-lane').forEach(lane => {
-            lane.addEventListener('pointerdown', (e) => {
-                if (e.target.classList.contains('keyframe-diamond')) return;
-                isScrubbing = true;
-                handleScrub(e);
-                const onMove = (ev) => handleScrub(ev);
-                const onUp = () => {
-                    isScrubbing = false;
-                    window.removeEventListener('pointermove', onMove);
-                    window.removeEventListener('pointerup', onUp);
-                };
-                window.addEventListener('pointermove', onMove);
-                window.addEventListener('pointerup', onUp);
-            });
-        });
-
-        // 6. Tombol-tombol navigasi playhead
-        btnRewind.addEventListener('click', () => seekTimeline(0));
-        btnEnd.addEventListener('click', () => seekTimeline(SEQUENCE_DURATION));
-
-        btnPrevKf.addEventListener('click', () => {
-            const cur = theatreSheet.sequence.position;
-            const prev = allKeyframeTimes.slice().reverse().find(t => t < cur - 0.05);
-            seekTimeline(prev !== undefined ? prev : 0);
-        });
-
-        btnNextKf.addEventListener('click', () => {
-            const cur = theatreSheet.sequence.position;
-            const next = allKeyframeTimes.find(t => t > cur + 0.05);
-            seekTimeline(next !== undefined ? next : SEQUENCE_DURATION);
-        });
-
-        // 7. Collapse / Expand Tracks Panel
-        let isTimelineCollapsed = false;
-        toggleTimelineCollapseBtn.addEventListener('click', () => {
-            isTimelineCollapsed = !isTimelineCollapsed;
-            if (isTimelineCollapsed) {
-                timelineTracksArea.classList.add('hidden');
-                toggleTimelineCollapseBtn.textContent = '▲';
-            } else {
-                timelineTracksArea.classList.remove('hidden');
-                toggleTimelineCollapseBtn.textContent = '▼';
-            }
-        });
-
-        /**
-         * ============================================================================
-         * 9. INTERACTIVE EDUTAINMENT UI CONTROLS & CAMERA PRESETS
-         * ============================================================================
-         */
-        const infoBadge = document.getElementById('info-badge');
-        const infoTitle = document.getElementById('info-title');
-        const infoDesc = document.getElementById('info-desc');
-
-        const btnOverview = document.getElementById('btn-overview');
-        const btnSatellite = document.getElementById('btn-satellite');
-        const btnAstronaut = document.getElementById('btn-astronaut');
-        const btnMoon = document.getElementById('btn-moon');
-        const toggleOrbitsBtn = document.getElementById('toggle-orbits');
-        const toggleRotateBtn = document.getElementById('toggle-rotate');
-        const toggleTheatreStudioBtn = document.getElementById('toggle-theatre-studio');
-
-        let targetCameraPos = new THREE.Vector3(0, 7.2, 17.5);
-        let targetLookAt = new THREE.Vector3(0, 0, 0);
-        let cameraMode = 'overview';
-        let isTransitioningCamera = false;
-
-        function setActivePresetButton(activeBtn) {
-            [btnOverview, btnSatellite, btnAstronaut, btnMoon].forEach(btn => {
-                btn.classList.remove('btn-active');
-                btn.classList.add('text-indigo-100');
-            });
-            activeBtn.classList.add('btn-active');
-            activeBtn.classList.remove('text-indigo-100');
-        }
-
-        btnOverview.addEventListener('click', () => {
-            setActivePresetButton(btnOverview);
-            cameraMode = 'overview';
-            targetCameraPos.set(0, 7.2, 17.5);
-            targetLookAt.set(0, 0, 0);
-            isTransitioningCamera = true;
-
-            infoBadge.textContent = 'EARTH SYSTEM';
-            infoTitle.textContent = 'Close Orbit View';
-            infoDesc.textContent = 'Stylized toon Earth with fluffy clouds, paired closely with a low-orbit satellite, cute astronaut, and the cratered Moon.';
-        });
-
-        btnSatellite.addEventListener('click', () => {
-            setActivePresetButton(btnSatellite);
-            cameraMode = 'satellite';
-            targetCameraPos.set(3.8, 3.6, 9.2);
-            targetLookAt.set(0, 0, 0);
-            isTransitioningCamera = true;
-
-            infoBadge.textContent = 'LOW EARTH ORBIT';
-            infoTitle.textContent = 'Artificial Satellite';
-            infoDesc.textContent = 'Golden telemetry bus with twin cyan solar wings and parabolic dish keeping its antenna pointed toward Earth.';
-        });
-
-        btnAstronaut.addEventListener('click', () => {
-            setActivePresetButton(btnAstronaut);
-            cameraMode = 'astronaut';
-            targetCameraPos.set(
-                astronautObj.group.position.x * 1.45 + 1.8,
-                astronautObj.group.position.y + 1.4,
-                astronautObj.group.position.z * 1.45 + 3.2
-            );
-            targetLookAt.copy(astronautObj.group.position);
-            isTransitioningCamera = true;
-
-            infoBadge.textContent = 'SPACEWALK';
-            infoTitle.textContent = 'Cosmic Astronaut';
-            infoDesc.textContent = 'Cute & cool zero-gravity explorer with a dark visor, cyan reflection, rosy cheeks, jetpack, and pink gloves.';
-        });
-
-        btnMoon.addEventListener('click', () => {
-            setActivePresetButton(btnMoon);
-            cameraMode = 'moon';
-            targetCameraPos.set(-8.5, 6.2, 13.5);
-            targetLookAt.set(0, 0, 0);
-            isTransitioningCamera = true;
-
-            infoBadge.textContent = 'NATURAL SATELLITE';
-            infoTitle.textContent = 'The Moon';
-            infoDesc.textContent = 'Tidally locked cream-toned Moon dotted with rounded craters, orbiting closely along its dashed golden trajectory.';
-        });
-
-        controls.addEventListener('start', () => {
-            isTransitioningCamera = false;
-        });
-
-        let showOrbits = true;
-        toggleOrbitsBtn.addEventListener('click', () => {
-            showOrbits = !showOrbits;
-            orbitLinesGroup.visible = showOrbits;
-            toggleOrbitsBtn.style.opacity = showOrbits ? '1' : '0.45';
-        });
-
-        toggleRotateBtn.addEventListener('click', () => {
-            controls.autoRotate = !controls.autoRotate;
-            toggleRotateBtn.style.opacity = controls.autoRotate ? '1' : '0.45';
-        });
-
-        toggleTheatreStudioBtn.addEventListener('click', () => {
-            if (studio.ui.isHidden) {
-                studio.ui.restore();
-                toggleTheatreStudioBtn.textContent = 'Hide Timeline';
-            } else {
-                studio.ui.hide();
-                toggleTheatreStudioBtn.textContent = 'Show Timeline';
-            }
-        });
-
-        let isSequencePlaying = true;
-        const togglePlayBtn = document.getElementById('toggle-play-sequence');
-        const playIcon = document.getElementById('play-icon');
-        const playText = document.getElementById('play-text');
-
-        togglePlayBtn.addEventListener('click', () => {
-            if (isSequencePlaying) {
-                theatreSheet.sequence.pause();
-                isSequencePlaying = false;
-                playIcon.textContent = '▶';
-                playText.textContent = 'Play';
-                togglePlayBtn.classList.remove('bg-[#10b981]/20', 'text-[#6ee7b7]', 'border-[#10b981]/40');
-                togglePlayBtn.classList.add('bg-white/10', 'text-indigo-200', 'border-white/20');
-            } else {
-                theatreSheet.sequence.play({ iterationCount: Infinity, range: [0, 12] });
-                isSequencePlaying = true;
-                playIcon.textContent = '⏸';
-                playText.textContent = 'Pause';
-                togglePlayBtn.classList.remove('bg-white/10', 'text-indigo-200', 'border-white/20');
-                togglePlayBtn.classList.add('bg-[#10b981]/20', 'text-[#6ee7b7]', 'border-[#10b981]/40');
-            }
-        });
-
-        // Light Beam Intensity & Position Sliders
-        const sliderIntensity = document.getElementById('slider-intensity');
-        const sliderLightX = document.getElementById('slider-light-x');
-        const sliderLightY = document.getElementById('slider-light-y');
-        const sliderLightZ = document.getElementById('slider-light-z');
-
-        const valIntensity = document.getElementById('val-intensity');
-        const valLightX = document.getElementById('val-light-x');
-        const valLightY = document.getElementById('val-light-y');
-        const valLightZ = document.getElementById('val-light-z');
-        const btnResetLight = document.getElementById('btn-reset-light');
-
-        function updateLightFromSliders() {
-            const intensity = parseFloat(sliderIntensity.value);
-            const lx = parseFloat(sliderLightX.value);
-            const ly = parseFloat(sliderLightY.value);
-            const lz = parseFloat(sliderLightZ.value);
-
-            valIntensity.textContent = intensity.toFixed(1);
-            valLightX.textContent = lx.toFixed(1);
-            valLightY.textContent = ly.toFixed(1);
-            valLightZ.textContent = lz.toFixed(1);
-
-            keyLight.intensity = intensity;
-            keyLight.position.set(lx, ly, lz);
-
-            // Sync 3D lamp visual marker & orient beam toward Earth (0,0,0)
-            lampMarker.group.position.copy(keyLight.position);
-            lampMarker.group.lookAt(0, 0, 0);
-
-            // Scale beam glow opacity with intensity
-            const norm = (intensity - 0.2) / 4.3;
-            lampMarker.beamMat.opacity = 0.05 + norm * 0.26;
-        }
-
-        [sliderIntensity, sliderLightX, sliderLightY, sliderLightZ].forEach(slider => {
-            slider.addEventListener('input', updateLightFromSliders);
-        });
-
-        btnResetLight.addEventListener('click', () => {
-            sliderIntensity.value = '2.2';
-            sliderLightX.value = '7.5';
-            sliderLightY.value = '6.0';
-            sliderLightZ.value = '8.0';
-            updateLightFromSliders();
-        });
-
-        updateLightFromSliders();
-
-        /**
-         * ============================================================================
-         * 10. RESPONSIVE RESIZE HANDLER & MAIN ANIMATION LOOP
-         * ============================================================================
-         */
-        window.addEventListener('resize', () => {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        });
-
-        const clock = new THREE.Clock();
-        const satEuler = new THREE.Euler(satelliteConfig.tiltX, 0, satelliteConfig.tiltZ, 'XYZ');
-        const moonEuler = new THREE.Euler(moonConfig.tiltX, 0, moonConfig.tiltZ, 'XYZ');
-
-        function animate() {
-            requestAnimationFrame(animate);
-
-            const elapsed = clock.getElapsedTime();
-
-            // 1. Sinyal denyut pemancar satelit (beacon pulse ring)
-            const pulse = 1 + 0.55 * ((elapsed * 1.8) % 1);
-            satelliteObj.pulseRing.scale.setScalar(pulse);
-            satelliteObj.pulseRing.material.opacity = 1 - ((elapsed * 1.8) % 1);
-
-            // 2. Kelap-kelip 4-point cosmic sparkle stars
-            sparkleSprites.forEach(sp => {
-                const { baseScale, phase, speed } = sp.userData;
-                const twinkle = 0.72 + 0.38 * Math.sin(elapsed * speed + phase);
-                sp.scale.set(baseScale * twinkle, baseScale * twinkle, 1);
-            });
-
-            // 3. Transisi halus posisi kamera saat memilih preset
-            if (isTransitioningCamera) {
-                camera.position.lerp(targetCameraPos, 0.06);
-                controls.target.lerp(targetLookAt, 0.06);
-                if (camera.position.distanceTo(targetCameraPos) < 0.08) {
-                    isTransitioningCamera = false;
-                }
-            }
-
-            // 4. Sinkronkan jarum playhead timeline dengan posisi sequence Theatre.js
-            if (!isScrubbing) {
-                updatePlayheadUI(theatreSheet.sequence.position);
-            }
-
-            controls.update();
-            renderer.render(scene, camera);
-        }
-
-        window.onload = () => {
-            animate();
-        };
-    </script>
+    <dialog id="timeline-share-dialog" class="w-[min(92vw,36rem)] rounded-2xl border border-cyan-200/25 bg-[#1b0f38] p-5 text-white shadow-2xl backdrop:bg-black/70">
+        <form method="dialog">
+            <h2 class="text-base font-extrabold text-cyan-100">Timeline terpisah</h2>
+            <p class="mt-2 text-xs leading-relaxed text-indigo-100/80">Tab timeline sudah dibuka. URL jaringan di bawah bisa dibuka dari browser/perangkat lain yang berada di jaringan yang sama. URL berisi token akses, jadi bagikan hanya di jaringan tepercaya.</p>
+            <input id="timeline-share-url" type="text" readonly class="mt-3 w-full rounded-lg border border-white/15 bg-black/35 px-3 py-2 font-mono text-xs text-cyan-100">
+            <div class="mt-4 flex justify-end gap-2">
+                <button id="btn-copy-timeline-url" type="button" class="btn-pill rounded-lg border border-cyan-300/40 bg-cyan-400/15 px-3 py-2 text-xs font-bold text-cyan-100 hover:bg-cyan-400/25">Salin URL</button>
+                <button type="submit" class="btn-pill rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-xs font-bold text-indigo-100 hover:bg-white/10">Tutup</button>
+            </div>
+            <p id="timeline-share-status" class="mt-2 min-h-4 text-xs text-indigo-200" aria-live="polite"></p>
+        </form>
+    </dialog>
+
+    <dialog id="narration-picker" class="narration-picker">
+        <div class="narration-picker-inner">
+            <div class="mb-1 flex items-start justify-between gap-3">
+                <div>
+                    <h2 class="text-base font-extrabold text-emerald-100">Tambahkan Narasi ke Timeline</h2>
+                    <p id="narration-picker-frame" class="mt-1 text-xs text-indigo-200">Kalimat disusun berurutan mulai dari playhead.</p>
+                </div>
+                <button id="narration-picker-close" type="button" class="rounded-lg border border-white/15 bg-white/5 px-3 py-1 text-xs">Tutup</button>
+            </div>
+            <p class="my-3 text-xs leading-relaxed text-slate-300">Pilih judul untuk menyisipkan semua MP3 yang tersedia. Bar disusun berurutan, lalu dapat dipindah atau disalin terpisah di timeline.</p>
+            <div id="narration-project-list" class="narration-project-list"></div>
+            <p id="narration-picker-status" class="narration-project-status mt-3" role="status" aria-live="polite"></p>
+        </div>
+    </dialog>
+
+    <div id="astronaut-animation-picker" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4">
+        <section class="w-full max-w-md rounded-2xl border border-pink-200/30 bg-[#1b0f38] p-5 text-white shadow-2xl">
+            <div class="mb-4 flex items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-base font-extrabold text-pink-100">Pilih Animasi Astronot</h2>
+                    <p id="astronaut-animation-insert-frame" class="mt-1 text-xs text-indigo-200">Akan disisipkan pada frame 0.</p>
+                </div>
+                <button id="btn-close-astronaut-animation-picker" type="button" class="btn-pill rounded-lg px-2 py-1 text-lg text-indigo-100 hover:bg-white/10" aria-label="Tutup">×</button>
+            </div>
+            <label for="astronaut-animation-select" class="mb-1 block text-xs font-bold text-indigo-100">File animasi JSON</label>
+            <select id="astronaut-animation-select" class="w-full rounded-lg border border-white/15 bg-[#100824] px-3 py-2 text-sm text-white outline-none focus:border-pink-300">
+                <option value="">Memuat pustaka animasi...</option>
+            </select>
+            <p id="astronaut-animation-picker-status" class="mt-3 min-h-5 text-xs text-indigo-200" aria-live="polite"></p>
+            <div class="mt-4 flex justify-end gap-2">
+                <button id="btn-cancel-astronaut-animation-picker" type="button" class="btn-pill rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-xs font-bold text-indigo-100 hover:bg-white/10">Batal</button>
+                <button id="btn-apply-astronaut-animation" type="button" class="btn-pill rounded-lg border border-pink-300/50 bg-pink-500/25 px-3 py-2 text-xs font-bold text-pink-100 hover:bg-pink-500/40">Terapkan di Frame</button>
+            </div>
+        </section>
+    </div>
+
+    <script type="module" src="editor.js"></script>
 </body>
 </html>

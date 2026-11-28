@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astronot Anak Gemoy 3D - Outlined Cel-Shaded</title>
+    <!-- Tailwind CSS untuk UI minimalis -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Inter untuk nuansa kartun ramah -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Three.js dan OrbitControls -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="cel-shaded.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            background-color: #9395e8;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        h1, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        #canvas-container {
+            width: 100vw;
+            height: 100vh;
+            display: block;
+            cursor: grab;
+        }
+        #canvas-container:active {
+            cursor: grabbing;
+        }
+        .cartoon-btn {
+            border: 3px solid #1e142b;
+            box-shadow: 0 4px 0 #1e142b;
+            transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+        }
+        .cartoon-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #1e142b;
+        }
+        .cartoon-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #1e142b;
+        }
+        .cartoon-card {
+            border: 3px solid #1e142b;
+            box-shadow: 0 5px 0 #1e142b;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Container Utama Canvas Three.js -->
+    <div id="canvas-container"></div>
+
+    <!-- Header Judul Kiri Atas -->
+    <div class="fixed top-4 left-4 z-10 pointer-events-none">
+        <div class="cartoon-card bg-white/95 backdrop-blur-sm px-4 py-2.5 rounded-2xl inline-flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-[#251433] border-2 border-[#1e142b] flex items-center justify-center relative overflow-hidden shrink-0">
+                <div class="w-4 h-1.5 bg-white rounded-full -rotate-45 absolute top-1.5 left-1 opacity-90"></div>
+                <div class="w-1.5 h-1.5 bg-white/70 rounded-full absolute bottom-1.5 right-1.5"></div>
+            </div>
+            <div>
+                <h1 class="text-base sm:text-lg font-bold text-[#1e142b] leading-tight">Chibi Astronot 3D</h1>
+                <p class="text-xs text-slate-600 font-medium">Outlined Cel-Shaded Vector</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panel Kontrol Kamera & Animasi Kanan Atas -->
+    <div class="fixed top-4 right-4 z-10 flex flex-wrap justify-end gap-2.5">
+        <button id="btn-toggle-idle" class="cartoon-btn bg-[#ffd54f] hover:bg-[#ffca28] text-[#1e142b] font-display font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl flex items-center gap-2 cursor-pointer">
+            <span id="idle-indicator" class="w-2.5 h-2.5 rounded-full bg-emerald-500 border border-[#1e142b]"></span>
+            <span id="idle-text">Napas: Aktif</span>
+        </button>
+
+        <button id="btn-reset-cam" class="cartoon-btn bg-white hover:bg-slate-50 text-[#1e142b] font-display font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl flex items-center gap-2 cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                <path d="M3 3v5h5"/>
+            </svg>
+            <span>Reset Kamera</span>
+        </button>
+    </div>
+
+    <section class="fixed top-20 left-4 z-10 w-[min(360px,calc(100vw-2rem))] pointer-events-auto">
+        <div class="cartoon-card bg-white/95 backdrop-blur-sm p-3 rounded-2xl text-[#1e142b]">
+            <div class="flex items-center justify-between gap-2 mb-2">
+                <h2 class="font-display font-semibold text-sm">Animasi BVH Astronot</h2>
+                <a class="text-xs text-indigo-700 underline" href="bvh-three.html">Atur mapping</a>
+            </div>
+            <div class="flex gap-2">
+                <select id="bvh-library" class="min-w-0 flex-1 border-2 border-[#1e142b] rounded-lg px-2 py-1 text-xs">
+                    <option value="">Memuat daftar BVH…</option>
+                </select>
+                <input id="bvh-file" type="file" accept=".bvh,.BVH" class="max-w-28 text-[10px]">
+            </div>
+            <div class="flex items-center gap-2 mt-2">
+                <button id="bvh-play" type="button" class="cartoon-btn bg-[#ffd54f] px-3 py-1 rounded-lg text-xs font-semibold" disabled>▶ Putar BVH</button>
+                <input id="bvh-frame" type="range" min="0" max="0" value="0" class="flex-1" disabled>
+                <span id="bvh-frame-label" class="text-xs tabular-nums">0 / 0</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 mt-2 text-[10px]">
+                <label>Siku <input id="bvh-bend-arm" type="range" min="0" max="100" step="1" value="30" class="w-full"></label>
+                <label>Lutut <input id="bvh-bend-leg" type="range" min="0" max="100" step="1" value="30" class="w-full"></label>
+                <label>Badan <input id="bvh-bend-torso" type="range" min="0" max="100" step="1" value="30" class="w-full"></label>
+            </div>
+            <div class="grid grid-cols-2 gap-2 mt-2 text-[10px]">
+                <label>Rotasi tubuh (%) <input id="bvh-actor-rotation-scale" type="range" min="0" max="150" step="1" value="100" class="w-full"></label>
+                <label>Rotasi kepala (%) <input id="bvh-head-rotation-scale" type="range" min="0" max="150" step="1" value="75" class="w-full"></label>
+                <label>Koreksi kepala (°) <input id="bvh-head-pitch-offset" type="range" min="0" max="20" step="1" value="12" class="w-full"></label>
+                <label>Rotasi telapak (%) <input id="bvh-foot-rotation-scale" type="range" min="0" max="150" step="1" value="15" class="w-full"></label>
+                <label>Turunkan kaki (cm) <input id="bvh-leg-lowering" type="range" min="0" max="15" step="1" value="5" class="w-full"></label>
+                <label>Majukan/mundurkan kepala (cm) <input id="bvh-head-depth-offset" type="range" min="-30" max="30" step="1" value="0" class="w-full"></label>
+            </div>
+            <button id="bvh-save-calibration" type="button" class="cartoon-btn bg-[#ffd54f] w-full mt-2 px-3 py-1 rounded-lg text-xs font-semibold">Simpan pengaturan karakter</button>
+            <label class="mt-2 flex items-center gap-1 text-[10px]">
+                <input id="bvh-show-skeleton" type="checkbox" disabled>
+                Tampilkan proyeksi tulang
+            </label>
+            <p id="bvh-status" class="mt-1 text-xs text-slate-600" aria-live="polite">Memuat daftar BVH…</p>
+            <p id="bvh-calibration-status" class="mt-1 text-[10px] text-slate-500" aria-live="polite">Memuat aturan karakter…</p>
+        </div>
+    </section>
+
+    <!-- Petunjuk Interaksi Bawah -->
+    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-10 pointer-events-none w-max max-w-[92vw]">
+        <div class="cartoon-card bg-white/95 backdrop-blur-sm px-4 py-2 rounded-full flex items-center gap-3 text-xs sm:text-sm font-medium text-[#1e142b]">
+            <span class="flex items-center gap-1.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-indigo-600 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3m9 9a9 9 0 0 1-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9"/></svg>
+                Geser untuk Putar 360°
+            </span>
+            <span class="text-slate-300">|</span>
+            <span class="flex items-center gap-1.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-pink-500 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+                Scroll / Cubit untuk Zoom
+            </span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="astronot_chibi_3d_cel_shaded.js"></script>
+</body>
+</html>

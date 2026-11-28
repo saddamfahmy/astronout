@@ -123,8 +123,8 @@
       },
       "astronautSettings": {
         "version": 1,
-        "actorRotationScale": 0,
-        "headRotationScale": 0,
+        "actorRotationScale": 1,
+        "headRotationScale": 0.75,
         "headPitchOffsetDegrees": 5,
         "footRotationScale": 0,
         "legLowering": 0,

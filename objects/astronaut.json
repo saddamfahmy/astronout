@@ -1,0 +1,266 @@
+{
+  "version": 1,
+  "id": "Astronaut",
+  "builder": "astronaut",
+  "config": {
+    "basePosition": [4.35, 1.35, 2.25],
+    "scale": 0.95,
+    "palette": {
+      "suit": "#ffffff",
+      "visor": "#1e1b4b",
+      "visorGloss": "#38bdf8",
+      "accentPink": "#ff5e9c",
+      "accentGold": "#ffd147"
+    }
+  },
+  "model": {
+    "type": "group",
+    "name": "Astronaut",
+    "position": { "$ref": "config.basePosition" },
+    "scale": { "$ref": "config.scale" },
+    "children": [
+      {
+        "type": "group",
+        "id": "headGroup",
+        "position": [0, 0.56, 0],
+        "children": [
+          {
+            "type": "mesh",
+            "geometry": { "type": "sphere", "args": [0.42, 24, 20] },
+            "material": {
+              "type": "toon",
+              "color": { "$ref": "config.palette.suit" },
+              "map": { "type": "fabric" }
+            },
+            "outline": { "scale": 1.07, "color": "#000000" }
+          },
+          {
+            "type": "mesh",
+            "geometry": { "type": "sphere", "args": [0.35, 24, 20] },
+            "material": {
+              "type": "toon",
+              "color": "#ffffff",
+              "map": {
+                "type": "visor",
+                "baseColor": { "$ref": "config.palette.visor" }
+              }
+            },
+            "position": [0, 0.02, 0.23],
+            "scale": [1.02, 0.82, 0.52],
+            "outline": { "scale": 1.07, "color": "#000000" }
+          },
+          {
+            "type": "mesh",
+            "geometry": { "type": "box", "args": [0.08, 0.24, 0.04] },
+            "material": {
+              "type": "basic",
+              "color": { "$ref": "config.palette.visorGloss" },
+              "transparent": true,
+              "opacity": 0.45
+            },
+            "position": [-0.14, 0.08, 0.39],
+            "rotation": [0, 0, -0.35]
+          },
+          {
+            "type": "mesh",
+            "geometry": { "type": "sphere", "args": [0.055, 12, 12] },
+            "material": {
+              "type": "toon",
+              "color": { "$ref": "config.palette.accentPink" }
+            },
+            "position": [-0.22, -0.05, 0.35]
+          },
+          {
+            "type": "mesh",
+            "geometry": { "type": "sphere", "args": [0.055, 12, 12] },
+            "material": {
+              "type": "toon",
+              "color": { "$ref": "config.palette.accentPink" }
+            },
+            "position": [0.22, -0.05, 0.35]
+          },
+          {
+            "type": "mesh",
+            "geometry": { "type": "cylinder", "args": [0.022, 0.022, 0.22, 8] },
+            "material": {
+              "type": "toon",
+              "color": { "$ref": "config.palette.accentGold" }
+            },
+            "position": [0.36, 0.32, 0],
+            "rotation": [0, 0, -0.35],
+            "outline": { "scale": 1.12, "color": "#000000" }
+          },
+          {
+            "type": "mesh",
+            "geometry": { "type": "sphere", "args": [0.065, 12, 12] },
+            "material": {
+              "type": "toon",
+              "color": { "$ref": "config.palette.accentPink" }
+            },
+            "position": [0.41, 0.43, 0],
+            "outline": { "scale": 1.15, "color": "#000000" }
+          }
+        ]
+      },
+      {
+        "type": "mesh",
+        "geometry": { "type": "capsule", "args": [0.28, 0.24, 10, 16] },
+        "material": {
+          "type": "toon",
+          "color": { "$ref": "config.palette.suit" },
+          "map": { "type": "fabric" }
+        },
+        "position": [0, 0.02, 0],
+        "outline": { "scale": 1.075, "color": "#000000" }
+      },
+      {
+        "type": "mesh",
+        "geometry": { "type": "box", "args": [0.24, 0.14, 0.08] },
+        "material": {
+          "type": "toon",
+          "color": { "$ref": "config.palette.accentGold" }
+        },
+        "position": [0, 0.08, 0.25],
+        "outline": { "scale": 1.09, "color": "#000000" }
+      },
+      {
+        "type": "mesh",
+        "geometry": { "type": "cylinder", "args": [0.295, 0.295, 0.09, 16] },
+        "material": {
+          "type": "toon",
+          "color": { "$ref": "config.palette.accentPink" }
+        },
+        "position": [0, -0.1, 0],
+        "outline": { "scale": 1.06, "color": "#000000" }
+      },
+      {
+        "type": "mesh",
+        "geometry": { "type": "box", "args": [0.44, 0.46, 0.24] },
+        "material": {
+          "type": "toon",
+          "color": { "$ref": "config.palette.accentGold" }
+        },
+        "position": [0, 0.04, -0.32],
+        "outline": { "scale": 1.075, "color": "#000000" }
+      },
+      {
+        "type": "group",
+        "id": "leftArmGroup",
+        "position": [-0.34, 0.16, 0],
+        "children": [
+          {
+            "type": "mesh",
+            "geometry": { "type": "capsule", "args": [0.095, 0.18, 8, 12] },
+            "material": {
+              "type": "toon",
+              "color": { "$ref": "config.palette.suit" },
+              "map": { "type": "fabric" }
+            },
+            "position": [-0.08, -0.06, 0.06],
+            "rotation": [0, 0, 0.65],
+            "outline": { "scale": 1.09, "color": "#000000" }
+          },
+          {
+            "type": "mesh",
+            "geometry": { "type": "sphere", "args": [0.125, 14, 12] },
+            "material": {
+              "type": "toon",
+              "color": { "$ref": "config.palette.accentPink" }
+            },
+            "position": [-0.19, -0.14, 0.11],
+            "outline": { "scale": 1.1, "color": "#000000" }
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "id": "rightArmGroup",
+        "position": [0.34, 0.16, 0],
+        "children": [
+          {
+            "type": "mesh",
+            "geometry": { "type": "capsule", "args": [0.095, 0.18, 8, 12] },
+            "material": {
+              "type": "toon",
+              "color": { "$ref": "config.palette.suit" },
+              "map": { "type": "fabric" }
+            },
+            "position": [0.12, 0.06, 0.08],
+            "rotation": [0, 0, -0.85],
+            "outline": { "scale": 1.09, "color": "#000000" }
+          },
+          {
+            "type": "mesh",
+            "geometry": { "type": "sphere", "args": [0.125, 14, 12] },
+            "material": {
+              "type": "toon",
+              "color": { "$ref": "config.palette.accentPink" }
+            },
+            "position": [0.24, 0.17, 0.14],
+            "outline": { "scale": 1.1, "color": "#000000" }
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "id": "leftLegGroup",
+        "position": [-0.15, -0.24, 0],
+        "children": [
+          {
+            "type": "mesh",
+            "geometry": { "type": "capsule", "args": [0.1, 0.14, 8, 12] },
+            "material": {
+              "type": "toon",
+              "color": { "$ref": "config.palette.suit" },
+              "map": { "type": "fabric" }
+            },
+            "position": [0, -0.1, 0.04],
+            "rotation": [0.25, 0, 0],
+            "outline": { "scale": 1.09, "color": "#000000" }
+          },
+          {
+            "type": "mesh",
+            "geometry": { "type": "sphere", "args": [0.13, 14, 12] },
+            "material": {
+              "type": "toon",
+              "color": { "$ref": "config.palette.accentGold" }
+            },
+            "position": [0, -0.21, 0.09],
+            "scale": [1, 0.85, 1.25],
+            "outline": { "scale": 1.1, "color": "#000000" }
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "id": "rightLegGroup",
+        "position": [0.15, -0.24, 0],
+        "children": [
+          {
+            "type": "mesh",
+            "geometry": { "type": "capsule", "args": [0.1, 0.14, 8, 12] },
+            "material": {
+              "type": "toon",
+              "color": { "$ref": "config.palette.suit" },
+              "map": { "type": "fabric" }
+            },
+            "position": [0, -0.12, -0.05],
+            "rotation": [-0.35, 0, 0],
+            "outline": { "scale": 1.09, "color": "#000000" }
+          },
+          {
+            "type": "mesh",
+            "geometry": { "type": "sphere", "args": [0.13, 14, 12] },
+            "material": {
+              "type": "toon",
+              "color": { "$ref": "config.palette.accentGold" }
+            },
+            "position": [0, -0.22, -0.1],
+            "scale": [1, 0.85, 1.25],
+            "outline": { "scale": 1.1, "color": "#000000" }
+          }
+        ]
+      }
+    ]
+  }
+}

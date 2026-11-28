@@ -1,150 +1,3 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Astronot Anak Gemoy 3D - Outlined Cel-Shaded</title>
-    <!-- Tailwind CSS untuk UI minimalis -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Fredoka & Inter untuk nuansa kartun ramah -->
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <!-- Three.js dan OrbitControls -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            overflow: hidden;
-            font-family: 'Inter', sans-serif;
-            background-color: #9395e8;
-            user-select: none;
-            -webkit-user-select: none;
-        }
-        h1, .font-display {
-            font-family: 'Fredoka', sans-serif;
-        }
-        #canvas-container {
-            width: 100vw;
-            height: 100vh;
-            display: block;
-            cursor: grab;
-        }
-        #canvas-container:active {
-            cursor: grabbing;
-        }
-        .cartoon-btn {
-            border: 3px solid #1e142b;
-            box-shadow: 0 4px 0 #1e142b;
-            transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
-        }
-        .cartoon-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 0 #1e142b;
-        }
-        .cartoon-btn:active {
-            transform: translateY(2px);
-            box-shadow: 0 2px 0 #1e142b;
-        }
-        .cartoon-card {
-            border: 3px solid #1e142b;
-            box-shadow: 0 5px 0 #1e142b;
-        }
-    </style>
-</head>
-<body>
-
-    <!-- Container Utama Canvas Three.js -->
-    <div id="canvas-container"></div>
-
-    <!-- Header Judul Kiri Atas -->
-    <div class="fixed top-4 left-4 z-10 pointer-events-none">
-        <div class="cartoon-card bg-white/95 backdrop-blur-sm px-4 py-2.5 rounded-2xl inline-flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-[#251433] border-2 border-[#1e142b] flex items-center justify-center relative overflow-hidden shrink-0">
-                <div class="w-4 h-1.5 bg-white rounded-full -rotate-45 absolute top-1.5 left-1 opacity-90"></div>
-                <div class="w-1.5 h-1.5 bg-white/70 rounded-full absolute bottom-1.5 right-1.5"></div>
-            </div>
-            <div>
-                <h1 class="text-base sm:text-lg font-bold text-[#1e142b] leading-tight">Chibi Astronot 3D</h1>
-                <p class="text-xs text-slate-600 font-medium">Outlined Cel-Shaded Vector</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Panel Kontrol Kamera & Animasi Kanan Atas -->
-    <div class="fixed top-4 right-4 z-10 flex flex-wrap justify-end gap-2.5">
-        <button id="btn-toggle-idle" class="cartoon-btn bg-[#ffd54f] hover:bg-[#ffca28] text-[#1e142b] font-display font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl flex items-center gap-2 cursor-pointer">
-            <span id="idle-indicator" class="w-2.5 h-2.5 rounded-full bg-emerald-500 border border-[#1e142b]"></span>
-            <span id="idle-text">Napas: Aktif</span>
-        </button>
-
-        <button id="btn-reset-cam" class="cartoon-btn bg-white hover:bg-slate-50 text-[#1e142b] font-display font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl flex items-center gap-2 cursor-pointer">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
-                <path d="M3 3v5h5"/>
-            </svg>
-            <span>Reset Kamera</span>
-        </button>
-    </div>
-
-    <section class="fixed top-20 left-4 z-10 w-[min(360px,calc(100vw-2rem))] pointer-events-auto">
-        <div class="cartoon-card bg-white/95 backdrop-blur-sm p-3 rounded-2xl text-[#1e142b]">
-            <div class="flex items-center justify-between gap-2 mb-2">
-                <h2 class="font-display font-semibold text-sm">Animasi BVH Astronot</h2>
-                <a class="text-xs text-indigo-700 underline" href="bvh-three.html">Atur mapping</a>
-            </div>
-            <div class="flex gap-2">
-                <select id="bvh-library" class="min-w-0 flex-1 border-2 border-[#1e142b] rounded-lg px-2 py-1 text-xs">
-                    <option value="">Memuat daftar BVH…</option>
-                </select>
-                <input id="bvh-file" type="file" accept=".bvh,.BVH" class="max-w-28 text-[10px]">
-            </div>
-            <div class="flex items-center gap-2 mt-2">
-                <button id="bvh-play" type="button" class="cartoon-btn bg-[#ffd54f] px-3 py-1 rounded-lg text-xs font-semibold" disabled>▶ Putar BVH</button>
-                <input id="bvh-frame" type="range" min="0" max="0" value="0" class="flex-1" disabled>
-                <span id="bvh-frame-label" class="text-xs tabular-nums">0 / 0</span>
-            </div>
-            <div class="grid grid-cols-3 gap-2 mt-2 text-[10px]">
-                <label>Siku <input id="bvh-bend-arm" type="range" min="0" max="100" step="1" value="30" class="w-full"></label>
-                <label>Lutut <input id="bvh-bend-leg" type="range" min="0" max="100" step="1" value="30" class="w-full"></label>
-                <label>Badan <input id="bvh-bend-torso" type="range" min="0" max="100" step="1" value="30" class="w-full"></label>
-            </div>
-            <div class="grid grid-cols-2 gap-2 mt-2 text-[10px]">
-                <label>Rotasi tubuh (%) <input id="bvh-actor-rotation-scale" type="range" min="0" max="150" step="1" value="100" class="w-full"></label>
-                <label>Rotasi kepala (%) <input id="bvh-head-rotation-scale" type="range" min="0" max="150" step="1" value="75" class="w-full"></label>
-                <label>Koreksi kepala (°) <input id="bvh-head-pitch-offset" type="range" min="0" max="20" step="1" value="12" class="w-full"></label>
-                <label>Rotasi telapak (%) <input id="bvh-foot-rotation-scale" type="range" min="0" max="150" step="1" value="15" class="w-full"></label>
-                <label>Turunkan kaki (cm) <input id="bvh-leg-lowering" type="range" min="0" max="15" step="1" value="5" class="w-full"></label>
-                <label>Majukan/mundurkan kepala (cm) <input id="bvh-head-depth-offset" type="range" min="-30" max="30" step="1" value="0" class="w-full"></label>
-            </div>
-            <button id="bvh-save-calibration" type="button" class="cartoon-btn bg-[#ffd54f] w-full mt-2 px-3 py-1 rounded-lg text-xs font-semibold">Simpan pengaturan karakter</button>
-            <label class="mt-2 flex items-center gap-1 text-[10px]">
-                <input id="bvh-show-skeleton" type="checkbox" disabled>
-                Tampilkan proyeksi tulang
-            </label>
-            <p id="bvh-status" class="mt-1 text-xs text-slate-600" aria-live="polite">Memuat daftar BVH…</p>
-            <p id="bvh-calibration-status" class="mt-1 text-[10px] text-slate-500" aria-live="polite">Memuat aturan karakter…</p>
-        </div>
-    </section>
-
-    <!-- Petunjuk Interaksi Bawah -->
-    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-10 pointer-events-none w-max max-w-[92vw]">
-        <div class="cartoon-card bg-white/95 backdrop-blur-sm px-4 py-2 rounded-full flex items-center gap-3 text-xs sm:text-sm font-medium text-[#1e142b]">
-            <span class="flex items-center gap-1.5">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-indigo-600 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3m9 9a9 9 0 0 1-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9"/></svg>
-                Geser untuk Putar 360°
-            </span>
-            <span class="text-slate-300">|</span>
-            <span class="flex items-center gap-1.5">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-pink-500 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
-                Scroll / Cubit untuk Zoom
-            </span>
-        </div>
-    </div>
-
-    <script src="app.js"></script>
-    <script>
         /**
          * ============================================================================
          * APLIKASI 3D ASTRONOT ANAK GEMOY (OUTLINED CEL-SHADED VECTOR EXPLAINER)
@@ -152,8 +5,12 @@
          */
 
         let scene, camera, renderer, controls;
-        let astronautGroup, headGroup, leftArmGroup, rightArmGroup, torsoGroup;
+        let astronautGroup, headGroup, headVisualGroup, leftArmGroup, rightArmGroup, torsoGroup;
+        const astronautArmSegments = { L: null, R: null };
         const astronautLegGroups = [];
+        const astronautLegSegments = [];
+        const astronautFootGroups = [];
+        const astronautLimbRestRotations = new Map();
         let roomPointLight;
         let isIdleActive = true;
         let clock = new THREE.Clock();
@@ -178,6 +35,8 @@
             calibrationStatus: document.getElementById('bvh-calibration-status')
         };
         const BEND_SETTINGS_KEY = 'bone-editor-bvh-three-bends-v1';
+        const ASTRONAUT_HEAD_LOWERING = 0.08;
+        const ASTRONAUT_HEAD_VISUAL_OFFSET = 0.88;
         let bvhData = null;
         let bvhAssignments = {};
         let bvhFrame = 0;
@@ -185,6 +44,9 @@
         let bvhScale = 1;
         let bvhInitialRoot = null;
         let bvhBasePose = null;
+        let bvhBaseAlignment = null;
+        let bvhSourceForward = new THREE.Vector3(0, 0, 1);
+        let bvhHeadRestOffset = new THREE.Vector3(0, ASTRONAUT_HEAD_VISUAL_OFFSET, 0);
         let bvhBends = { arm: 30, leg: 30, torso: 30 };
         let astronautCalibration = {
             actorRotationScale: 1,
@@ -194,8 +56,6 @@
             legLowering: 0.05,
             headDepthOffsetMeters: 0
         };
-        let bvhLimbGroup = null;
-        let bvhLimbVisuals = {};
         let bvhJointNamesByBone = new Map();
         let bvhBoneObjects = new Map();
         let bvhSkeleton = null;
@@ -212,133 +72,17 @@
         const INITIAL_CAM_POS = new THREE.Vector3(0, 2.35, 6.8);
         const INITIAL_CAM_TARGET = new THREE.Vector3(0, 1.85, 0);
 
-        // Cache material dan tekstur
-        let toonGradientMap;
-        let suitFabricTexture;
-        const outlineMaterials = {};
-
-        /**
-         * Membuat tekstur kain baju astronot prosedural halus (micro-weave & jahitan kartun)
-         * agar tekstur permukaan pada karakter tetap tampak jelas bergaya cel-shaded.
-         */
-        function createSuitFabricTexture() {
-            const canvas = document.createElement('canvas');
-            canvas.width = 256;
-            canvas.height = 256;
-            const ctx = canvas.getContext('2d');
-
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, 256, 256);
-
-            // Garis jahitan kartun tipis tanpa titik-titik
-            ctx.strokeStyle = 'rgba(95, 105, 175, 0.28)';
-            ctx.lineWidth = 2;
-            ctx.setLineDash([6, 4]);
-            ctx.strokeRect(8, 8, 240, 240);
-
-            const tex = new THREE.CanvasTexture(canvas);
-            tex.wrapS = THREE.RepeatWrapping;
-            tex.wrapT = THREE.RepeatWrapping;
-            tex.repeat.set(3, 3);
-            tex.encoding = THREE.sRGBEncoding;
-            return tex;
-        }
-
-        /**
-         * Membuat tekstur kaca visor ungu gelap dengan efek Inner Shadow pekat di sekeliling tepi
-         * dan resolusi tinggi (1024x1024) agar halus tanpa pixel/gerigi.
-         */
-        function createVisorInnerShadowTexture() {
-            const canvas = document.createElement('canvas');
-            canvas.width = 1024;
-            canvas.height = 1024;
-            const ctx = canvas.getContext('2d');
-
-            const grad = ctx.createRadialGradient(460, 440, 80, 512, 512, 505);
-            grad.addColorStop(0.0, '#3a2054');
-            grad.addColorStop(0.56, '#251336');
-            grad.addColorStop(0.84, '#150821');
-            grad.addColorStop(1.0, '#090310');
-
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, 1024, 1024);
-
-            const tex = new THREE.CanvasTexture(canvas);
-            tex.anisotropy = 8;
-            tex.encoding = THREE.sRGBEncoding;
-            return tex;
-        }
-
-        /**
-         * Membuat tekstur gradien 3-tingkat untuk efek Cel-Shaded / Toon tegas
-         */
-        function createToonGradientMap() {
-            const colors = new Uint8Array([
-                105, 105, 138, 255, // Tingkat 1: Bayangan cel-shaded tegas
-                185, 185, 210, 255, // Tingkat 2: Nada menengah
-                255, 255, 255, 255  // Tingkat 3: Sorotan terang utama
-            ]);
-            const texture = new THREE.DataTexture(colors, 3, 1, THREE.RGBAFormat);
-            texture.minFilter = THREE.NearestFilter;
-            texture.magFilter = THREE.NearestFilter;
-            texture.needsUpdate = true;
-            return texture;
-        }
-
-        /**
-         * Helper membuat material Cel-Shaded
-         */
-        function makeToonMat(hexColor, extraProps = {}) {
-            if (!toonGradientMap) {
-                toonGradientMap = createToonGradientMap();
-            }
-            return new THREE.MeshToonMaterial({
-                color: hexColor,
-                gradientMap: toonGradientMap,
-                ...extraProps
-            });
-        }
-
-        /**
-         * Helper mendapatkan material outline hitam pekat (BackSide)
-         */
-        function getOutlineMat(colorHex = 0x1e142b) {
-            if (!outlineMaterials[colorHex]) {
-                outlineMaterials[colorHex] = new THREE.MeshBasicMaterial({
-                    color: colorHex,
-                    side: THREE.BackSide
-                });
-            }
-            return outlineMaterials[colorHex];
-        }
-
-        /**
-         * Helper menambahkan garis tepi hitam (Inverted Hull Outline) pada mesh
-         * dengan dukungan batas ketebalan minimum agar tidak hilang saat diputar,
-         * sekaligus menjaga tekstur permukaan tetap tampak.
-         */
-        function addOutline(mesh, scaleFactor = 1.06, colorHex = 0x1e142b, minScale = 1.03) {
-            const outlineMesh = new THREE.Mesh(mesh.geometry, getOutlineMat(colorHex));
-
-            const applySafeScale = (val) => Math.max(val, minScale);
-
-            if (typeof scaleFactor === 'number') {
-                const s = applySafeScale(scaleFactor);
-                outlineMesh.scale.set(s, s, s);
-            } else {
-                outlineMesh.scale.set(
-                    applySafeScale(scaleFactor.x),
-                    applySafeScale(scaleFactor.y),
-                    applySafeScale(scaleFactor.z)
-                );
-            }
-
-            // Render outline di belakang mesh utama dengan depthWrite aktif
-            // agar tidak menelan tekstur permukaan maupun hilang tiba-tiba
-            outlineMesh.renderOrder = -1;
-            mesh.add(outlineMesh);
-            return outlineMesh;
-        }
+        const celShadedStyle = window.CelShaded.createStyle(THREE);
+        const suitFabricTexture = celShadedStyle.suitFabricTexture;
+        const visorTexture = celShadedStyle.visorTexture;
+        const makeToonMat = (color, extraProperties = {}) =>
+            celShadedStyle.makeToonMaterial(color, extraProperties);
+        const addOutline = (
+            mesh,
+            scaleFactor = 1.06,
+            color = window.CelShaded.DEFAULT_OUTLINE_COLOR,
+            minScale = 1.03
+        ) => celShadedStyle.addOutline(mesh, scaleFactor, color, minScale);
 
         /**
          * Memperbarui visibilitas panel ruangan secara real-time berdasarkan arah kamera
@@ -601,18 +345,9 @@
             updateRoomOcclusion();
         }
 
-        /**
-         * Membangun Karakter Astronot Anak Kecil Gemoy (Chibi)
-         */
         function buildChibiAstronaut() {
             astronautGroup = new THREE.Group();
-            astronautLegGroups.length = 0;
 
-            if (!suitFabricTexture) {
-                suitFabricTexture = createSuitFabricTexture();
-            }
-
-            // Palet warna dengan tekstur kain mikro tetap tampak & kaca visor inner shadow
             const suitWhite = makeToonMat(0xffffff, { map: suitFabricTexture });
             const suitLightTrim = makeToonMat(0xe6e8f8, { map: suitFabricTexture });
             const beltStrapMat = makeToonMat(0xff8a65, { map: suitFabricTexture });
@@ -621,235 +356,357 @@
             const pantRollMat = makeToonMat(0x4db6ac, { map: suitFabricTexture });
             const hingeCylinderMat = makeToonMat(0xff7043, { map: suitFabricTexture });
             const hingeSphereMat = makeToonMat(0xffd54f, { map: suitFabricTexture });
-            const visorPurple = new THREE.MeshBasicMaterial({ map: createVisorInnerShadowTexture() });
+            const visorPurple = new THREE.MeshBasicMaterial({ map: visorTexture });
             const buttonBlue = new THREE.MeshBasicMaterial({ color: 0x29b6f6 });
             const backpackTrim = makeToonMat(0xdce0f5, { map: suitFabricTexture });
 
-            // ------------------------------------------------------------------------
-            // 1. KAKI & SEPATU GEMOY
-            // ------------------------------------------------------------------------
-            const legPositions = [-0.34, 0.34];
-            legPositions.forEach((xPos) => {
-                const legGroup = new THREE.Group();
-                legGroup.position.set(xPos, 0, 0);
+            const addPart = (
+                parent,
+                geometry,
+                material,
+                position,
+                rotation,
+                scale,
+                outlineScale
+            ) => {
+                const mesh = new THREE.Mesh(geometry, material);
+                if (position) mesh.position.set(...position);
+                if (rotation) mesh.rotation.set(...rotation);
+                if (scale) mesh.scale.set(...scale);
+                if (outlineScale !== undefined) addOutline(mesh, outlineScale, 0x1e142b);
+                parent.add(mesh);
+                return mesh;
+            };
 
-                // Paha / tungkai gemuk pendek
-                const legUpper = new THREE.Mesh(
-                    new THREE.CylinderGeometry(0.26, 0.25, 0.52, 24),
-                    suitWhite
+            const createCalfBootGeometry = () => {
+                const sections = [
+                    { y: 0.02, radiusX: 0.19, radiusZ: 0.18, centerZ: 0 },
+                    { y: -0.08, radiusX: 0.215, radiusZ: 0.2, centerZ: 0 },
+                    { y: -0.2, radiusX: 0.22, radiusZ: 0.195, centerZ: 0.015 },
+                    { y: -0.3, radiusX: 0.2, radiusZ: 0.185, centerZ: 0.025 },
+                    { y: -0.36, radiusX: 0.22, radiusZ: 0.23, centerZ: 0.045 },
+                    { y: -0.43, radiusX: 0.24, radiusZ: 0.29, centerZ: 0.08 },
+                    { y: -0.5, radiusX: 0.23, radiusZ: 0.31, centerZ: 0.12 },
+                    { y: -0.54, radiusX: 0.18, radiusZ: 0.28, centerZ: 0.13 },
+                    { y: -0.56, radiusX: 0.01, radiusZ: 0.01, centerZ: 0.13 }
+                ];
+                const radialSegments = 32;
+                const positions = [];
+                const uvs = [];
+                const indices = [];
+
+                sections.forEach((section, row) => {
+                    for (let segment = 0; segment <= radialSegments; segment++) {
+                        const angle = (segment / radialSegments) * Math.PI * 2;
+                        positions.push(
+                            Math.cos(angle) * section.radiusX,
+                            section.y,
+                            section.centerZ + Math.sin(angle) * section.radiusZ
+                        );
+                        uvs.push(
+                            segment / radialSegments,
+                            row / (sections.length - 1)
+                        );
+                    }
+                });
+
+                for (let row = 0; row < sections.length - 1; row++) {
+                    for (let segment = 0; segment < radialSegments; segment++) {
+                        const top = row * (radialSegments + 1) + segment;
+                        const nextTop = top + 1;
+                        const bottom = top + radialSegments + 1;
+                        const nextBottom = bottom + 1;
+                        indices.push(top, nextTop, bottom, nextTop, nextBottom, bottom);
+                    }
+                }
+
+                const topCenter = positions.length / 3;
+                positions.push(0, sections[0].y, sections[0].centerZ);
+                uvs.push(0.5, 0.5);
+                const bottomCenter = positions.length / 3;
+                const lastSection = sections[sections.length - 1];
+                positions.push(0, lastSection.y, lastSection.centerZ);
+                uvs.push(0.5, 0.5);
+                for (let segment = 0; segment < radialSegments; segment++) {
+                    indices.push(
+                        topCenter,
+                        segment + 1,
+                        segment,
+                        bottomCenter,
+                        (sections.length - 1) * (radialSegments + 1) + segment,
+                        (sections.length - 1) * (radialSegments + 1) + segment + 1
+                    );
+                }
+
+                const geometry = new THREE.BufferGeometry();
+                geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+                geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+                geometry.setIndex(indices);
+                geometry.computeVertexNormals();
+                return geometry;
+            };
+            const calfBootGeometry = createCalfBootGeometry();
+
+            astronautLegGroups.length = 0;
+            astronautLegSegments.length = 0;
+            astronautFootGroups.length = 0;
+            astronautLimbRestRotations.clear();
+            [-0.34, 0.34].forEach(xPosition => {
+                const hipGroup = new THREE.Group();
+                hipGroup.position.set(xPosition, 0.8, 0);
+                const thighGroup = new THREE.Group();
+                hipGroup.add(thighGroup);
+                addPart(
+                    thighGroup,
+                    new THREE.SphereGeometry(0.24, 20, 20),
+                    suitWhite,
+                    [0, 0, 0],
+                    null,
+                    [1.08, 0.92, 1.08],
+                    1.08
                 );
-                legUpper.position.y = 0.54;
-                addOutline(legUpper, new THREE.Vector3(1.11, 1.06, 1.11));
-                legGroup.add(legUpper);
-
-                // Gulungan pada celana / pergelangan sepatu bot
-                const bootCuff = new THREE.Mesh(
-                    new THREE.TorusGeometry(0.24, 0.055, 12, 24),
-                    pantRollMat
+                addPart(
+                    thighGroup,
+                    new THREE.CylinderGeometry(0.26, 0.23, 0.31, 24),
+                    suitWhite,
+                    [0, -0.155, 0],
+                    null,
+                    null,
+                    [1.11, 1.06, 1.11]
                 );
-                bootCuff.rotation.x = Math.PI / 2;
-                bootCuff.position.y = 0.30;
-                addOutline(bootCuff, 1.14);
-                legGroup.add(bootCuff);
 
-                // Sepatu bot bulat gemoy
-                const bootBase = new THREE.Mesh(
-                    new THREE.CylinderGeometry(0.24, 0.27, 0.24, 24),
-                    suitWhite
+                const shinGroup = new THREE.Group();
+                shinGroup.position.y = -0.31;
+                thighGroup.add(shinGroup);
+                addPart(
+                    shinGroup,
+                    new THREE.SphereGeometry(0.22, 20, 20),
+                    cuffRollMat,
+                    [0, 0, 0],
+                    null,
+                    [1.08, 1, 1.08],
+                    1.08
                 );
-                bootBase.position.set(0, 0.14, 0.04);
-                addOutline(bootBase, new THREE.Vector3(1.11, 1.12, 1.11));
-                legGroup.add(bootBase);
-
-                // Ujung jari sepatu membulat ke depan
-                const bootToe = new THREE.Mesh(
-                    new THREE.SphereGeometry(0.26, 20, 20),
-                    suitWhite
+                addPart(
+                    shinGroup,
+                    calfBootGeometry,
+                    suitWhite,
+                    null,
+                    null,
+                    null,
+                    1.08
                 );
-                bootToe.position.set(0, 0.15, 0.16);
-                bootToe.scale.set(1.0, 0.72, 1.15);
-                addOutline(bootToe, 1.11);
-                legGroup.add(bootToe);
-
-                // Sol sepatu bawah
-                const bootSole = new THREE.Mesh(
-                    new THREE.BoxGeometry(0.50, 0.06, 0.66),
-                    suitLightTrim
+                const footGroup = new THREE.Group();
+                footGroup.position.set(0, -0.24, 0);
+                shinGroup.add(footGroup);
+                addPart(
+                    footGroup,
+                    new THREE.SphereGeometry(0.26, 24, 20),
+                    suitLightTrim,
+                    [0, -0.26, 0.12],
+                    null,
+                    [1.05, 0.32, 1.3],
+                    [1.08, 1.35, 1.07]
                 );
-                bootSole.position.set(0, 0.03, 0.09);
-                addOutline(bootSole, new THREE.Vector3(1.08, 1.35, 1.07));
-                legGroup.add(bootSole);
-
-                astronautGroup.add(legGroup);
-                astronautLegGroups.push(legGroup);
+                astronautGroup.add(hipGroup);
+                astronautLegGroups.push(hipGroup);
+                astronautLegSegments.push({ hip: hipGroup, thigh: thighGroup, shin: shinGroup });
+                astronautFootGroups.push(footGroup);
             });
 
-            // ------------------------------------------------------------------------
-            // 2. BADAN GEMOY (TORSO) + SABUK + KOTAK DADA + BACKPACK
-            // ------------------------------------------------------------------------
             torsoGroup = new THREE.Group();
             torsoGroup.position.set(0, 1.28, 0);
             astronautGroup.add(torsoGroup);
-            // Badan utama berbentuk kapsul/kubah gemoy membulat
-            const torsoMesh = new THREE.Mesh(
+            addPart(
+                torsoGroup,
                 new THREE.SphereGeometry(0.68, 32, 32),
-                suitWhite
+                suitWhite,
+                null,
+                null,
+                [1.04, 1.16, 0.96],
+                1.06
             );
-            torsoMesh.scale.set(1.04, 1.16, 0.96);
-            addOutline(torsoMesh, 1.06);
-            torsoGroup.add(torsoMesh);
-
-            // Kerah leher baju antariksa
-            const neckRing = new THREE.Mesh(
+            addPart(
+                torsoGroup,
                 new THREE.TorusGeometry(0.46, 0.075, 14, 32),
-                suitLightTrim
+                suitLightTrim,
+                [0, 0.66, 0],
+                [Math.PI / 2, 0, 0],
+                null,
+                1.1
             );
-            neckRing.rotation.x = Math.PI / 2;
-            neckRing.position.y = 0.66;
-            addOutline(neckRing, 1.10);
-            torsoGroup.add(neckRing);
-
-            // Sabuk pinggang melingkar
-            const belt = new THREE.Mesh(
-                new THREE.CylinderGeometry(0.68, 0.70, 0.15, 32),
-                beltStrapMat
+            addPart(
+                torsoGroup,
+                new THREE.CylinderGeometry(0.68, 0.7, 0.15, 32),
+                beltStrapMat,
+                [0, -0.14, 0],
+                null,
+                [1.04, 1, 0.96],
+                [1.06, 1.18, 1.06]
             );
-            belt.position.set(0, -0.14, 0);
-            belt.scale.set(1.04, 1, 0.96);
-            addOutline(belt, new THREE.Vector3(1.06, 1.18, 1.06));
-            torsoGroup.add(belt);
-
-            // Kepala tali pinggang / kotak kontrol dada dengan tombol biru cerah
-            const chestBox = new THREE.Mesh(
+            addPart(
+                torsoGroup,
                 new THREE.BoxGeometry(0.54, 0.34, 0.22),
-                beltBuckleMat
+                beltBuckleMat,
+                [0, -0.05, 0.64],
+                null,
+                null,
+                [1.09, 1.13, 1.18]
             );
-            chestBox.position.set(0, -0.05, 0.64);
-            addOutline(chestBox, new THREE.Vector3(1.09, 1.13, 1.18));
-            torsoGroup.add(chestBox);
-
-            // Tombol indikator biru cerah di kotak dada
-            const chestBtn = new THREE.Mesh(
+            addPart(
+                torsoGroup,
                 new THREE.CylinderGeometry(0.065, 0.065, 0.05, 20),
-                buttonBlue
+                buttonBlue,
+                [0.11, -0.04, 0.75],
+                [Math.PI / 2, 0, 0],
+                null,
+                [1.22, 1.35, 1.22]
             );
-            chestBtn.rotation.x = Math.PI / 2;
-            chestBtn.position.set(0.11, -0.04, 0.75);
-            addOutline(chestBtn, new THREE.Vector3(1.22, 1.35, 1.22));
-            torsoGroup.add(chestBtn);
-
-            // Aksen garis vertikal pemisah pada kotak dada
-            const chestDivider = new THREE.Mesh(
+            addPart(
+                torsoGroup,
                 new THREE.BoxGeometry(0.03, 0.26, 0.04),
-                getOutlineMat(0x1e142b)
+                celShadedStyle.getOutlineMaterial(0x1e142b),
+                [-0.04, -0.05, 0.745]
             );
-            chestDivider.position.set(-0.04, -0.05, 0.745);
-            torsoGroup.add(chestDivider);
 
-            // Tas Punggung (Jetpack / Life Support Backpack)
             const backpackGroup = new THREE.Group();
             backpackGroup.position.set(0, 0.08, -0.66);
             torsoGroup.add(backpackGroup);
-
-            const packMain = new THREE.Mesh(
+            addPart(
+                backpackGroup,
                 new THREE.BoxGeometry(0.76, 0.92, 0.42),
-                suitWhite
+                suitWhite,
+                null,
+                null,
+                null,
+                [1.07, 1.06, 1.12]
             );
-            addOutline(packMain, new THREE.Vector3(1.07, 1.06, 1.12));
-            backpackGroup.add(packMain);
-
-            const packTopCap = new THREE.Mesh(
+            addPart(
+                backpackGroup,
                 new THREE.BoxGeometry(0.68, 0.16, 0.36),
-                backpackTrim
+                backpackTrim,
+                [0, 0.5, 0],
+                null,
+                null,
+                [1.08, 1.22, 1.13]
             );
-            packTopCap.position.y = 0.50;
-            addOutline(packTopCap, new THREE.Vector3(1.08, 1.22, 1.13));
-            backpackGroup.add(packTopCap);
 
-            // ------------------------------------------------------------------------
-            // 3. KEDUA TANGAN TERLENTANG TERBUKA (POSISI AWAL)
-            // ------------------------------------------------------------------------
             function createArm(isLeft) {
                 const side = isLeft ? -1 : 1;
-                const armPivot = new THREE.Group();
-                armPivot.position.set(side * 0.64, 0.40, 0);
-                // Sudut tangan terlentang terbuka lebar ke samping
-                armPivot.rotation.z = side * -0.22;
+                const clavicleGroup = new THREE.Group();
+                clavicleGroup.position.set(0, 0.4, 0);
 
-                // Bantalan bahu bulat gemoy
-                const shoulder = new THREE.Mesh(
+                const upperArmGroup = new THREE.Group();
+                upperArmGroup.position.set(side * 0.64, 0, 0);
+                upperArmGroup.rotation.z = side * -0.22;
+                clavicleGroup.add(upperArmGroup);
+                addPart(
+                    upperArmGroup,
                     new THREE.SphereGeometry(0.25, 20, 20),
-                    suitWhite
+                    suitWhite,
+                    null,
+                    null,
+                    null,
+                    1.11
                 );
-                addOutline(shoulder, 1.11);
-                armPivot.add(shoulder);
-
-                // Lengan utama memanjang ke samping
-                const armLength = 0.66;
-                const armTube = new THREE.Mesh(
-                    new THREE.CylinderGeometry(0.21, 0.19, armLength, 20),
-                    suitWhite
+                addPart(
+                    upperArmGroup,
+                    new THREE.CylinderGeometry(0.21, 0.19, 0.35, 20),
+                    suitWhite,
+                    [side * 0.175, 0, 0],
+                    [0, 0, Math.PI / 2],
+                    null,
+                    [1.13, 1.06, 1.13]
                 );
-                armTube.rotation.z = Math.PI / 2;
-                armTube.position.set(side * (armLength / 2), 0, 0);
-                addOutline(armTube, new THREE.Vector3(1.13, 1.06, 1.13));
-                armPivot.add(armTube);
 
-                // Gelang gulungan sarung tangan
-                const wristCuff = new THREE.Mesh(
+                const lowerArmGroup = new THREE.Group();
+                lowerArmGroup.position.set(side * 0.35, 0, 0);
+                upperArmGroup.add(lowerArmGroup);
+                addPart(
+                    lowerArmGroup,
+                    new THREE.SphereGeometry(0.19, 20, 20),
+                    cuffRollMat,
+                    [0, 0, 0],
+                    null,
+                    [1, 1.12, 1.16],
+                    1.08
+                );
+                addPart(
+                    lowerArmGroup,
+                    new THREE.CylinderGeometry(0.19, 0.18, 0.32, 20),
+                    suitWhite,
+                    [side * 0.16, 0, 0],
+                    [0, 0, Math.PI / 2],
+                    null,
+                    [1.13, 1.06, 1.13]
+                );
+                addPart(
+                    lowerArmGroup,
                     new THREE.TorusGeometry(0.19, 0.048, 12, 24),
-                    cuffRollMat
+                    cuffRollMat,
+                    [side * 0.32, 0, 0],
+                    [0, Math.PI / 2, 0],
+                    null,
+                    1.15
                 );
-                wristCuff.rotation.y = Math.PI / 2;
-                wristCuff.position.set(side * armLength, 0, 0);
-                addOutline(wristCuff, 1.15);
-                armPivot.add(wristCuff);
 
-                // Sarung tangan bulat gemoy (Mitten)
-                const mitten = new THREE.Mesh(
+                const handGroup = new THREE.Group();
+                handGroup.position.set(side * 0.32, 0, 0);
+                lowerArmGroup.add(handGroup);
+                addPart(
+                    handGroup,
                     new THREE.SphereGeometry(0.22, 20, 20),
-                    suitWhite
+                    suitWhite,
+                    [side * 0.07, -0.02, 0.02],
+                    null,
+                    [1.12, 0.96, 0.96],
+                    1.11
                 );
-                mitten.position.set(side * (armLength + 0.08), -0.02, 0.02);
-                mitten.scale.set(1.12, 0.96, 0.96);
-                addOutline(mitten, 1.11);
-                armPivot.add(mitten);
-
-                return armPivot;
+                return {
+                    clavicle: clavicleGroup,
+                    upper: upperArmGroup,
+                    lower: lowerArmGroup,
+                    hand: handGroup
+                };
             }
 
-            leftArmGroup = createArm(true);
-            rightArmGroup = createArm(false);
-            torsoGroup.add(leftArmGroup);
-            torsoGroup.add(rightArmGroup);
+            astronautArmSegments.L = createArm(true);
+            astronautArmSegments.R = createArm(false);
+            leftArmGroup = astronautArmSegments.L.clavicle;
+            rightArmGroup = astronautArmSegments.R.clavicle;
+            torsoGroup.add(leftArmGroup, rightArmGroup);
 
-            // ------------------------------------------------------------------------
-            // 4. KEPALA HELM CHIBI BESAR + VISOR BULAT SEMPURNA + ENGSEL SAMPING KACA
-            // ------------------------------------------------------------------------
             headGroup = new THREE.Group();
-            headGroup.position.set(0, 2.66, 0.02);
+            headGroup.position.set(
+                0,
+                2.66 - ASTRONAUT_HEAD_VISUAL_OFFSET - ASTRONAUT_HEAD_LOWERING,
+                0.02
+            );
             astronautGroup.add(headGroup);
-
-            // Cangkang utama helm bulat sempurna (tanpa gagang headphone di atas)
-            // Dibuat dengan segmen tinggi & gradien halus agar efek cahaya tidak menonjol/timbul
-            const helmetRadius = 0.88;
-            const helmetGeom = new THREE.SphereGeometry(helmetRadius, 64, 64);
-            const helmetMesh = new THREE.Mesh(helmetGeom, suitWhite);
-            addOutline(helmetMesh, 1.052);
-            headGroup.add(helmetMesh);
-
-            // Visor Kaca Berbentuk Bola 3D yang Keluar Sebagian dari Depan Kepala
-            // Menggunakan bola penuh beresolusi tinggi (64x64) agar bulat sempurna dari segala arah
+            headVisualGroup = new THREE.Group();
+            headVisualGroup.position.y = ASTRONAUT_HEAD_VISUAL_OFFSET;
+            headGroup.add(headVisualGroup);
             const visorSphereRadius = 0.68;
-            const visorSphereGeom = new THREE.SphereGeometry(visorSphereRadius, 64, 64);
-            const visorMesh = new THREE.Mesh(visorSphereGeom, visorPurple);
-            // Posisi z = 0.44 membuat sebagian bola kaca menonjol keluar dari permukaan helm (radius 0.88)
-            visorMesh.position.set(0, 0.03, 0.44);
-            addOutline(visorMesh, 1.045);
-            headGroup.add(visorMesh);
-
-            // Lapisan Inner Shadow 3D di permukaan dalam/tepi bola kaca agar kedalaman bolanya terasa
-            const visorInnerShadow = new THREE.Mesh(
+            const visorPosition = [0, 0.03, 0.44];
+            addPart(
+                headVisualGroup,
+                new THREE.SphereGeometry(0.88, 64, 64),
+                suitWhite,
+                null,
+                null,
+                null,
+                1.052
+            );
+            const visorMesh = addPart(
+                headVisualGroup,
+                new THREE.SphereGeometry(visorSphereRadius, 64, 64),
+                visorPurple,
+                visorPosition,
+                null,
+                null,
+                1.045
+            );
+            const visorShadow = new THREE.Mesh(
                 new THREE.SphereGeometry(visorSphereRadius * 0.996, 64, 64),
                 new THREE.MeshBasicMaterial({
                     color: 0x0b0314,
@@ -858,244 +715,67 @@
                     side: THREE.BackSide
                 })
             );
-            visorInnerShadow.position.copy(visorMesh.position);
-            headGroup.add(visorInnerShadow);
+            visorShadow.position.copy(visorMesh.position);
+            headVisualGroup.add(visorShadow);
 
-            // Kilauan pantulan kaca lengkung putih halus yang menempel pada kelengkungan bola visor
             const arcCurve = new THREE.CatmullRomCurve3([
                 new THREE.Vector3(-0.42, 0.14, 0.44 + visorSphereRadius * 0.72),
                 new THREE.Vector3(-0.36, 0.34, 0.44 + visorSphereRadius * 0.76),
-                new THREE.Vector3(-0.20, 0.46, 0.44 + visorSphereRadius * 0.78),
-                new THREE.Vector3(0.01, 0.50, 0.44 + visorSphereRadius * 0.80)
+                new THREE.Vector3(-0.2, 0.46, 0.44 + visorSphereRadius * 0.78),
+                new THREE.Vector3(0.01, 0.5, 0.44 + visorSphereRadius * 0.8)
             ]);
-            const arcTubeGeom = new THREE.TubeGeometry(arcCurve, 48, 0.028, 16, false);
             const arcHighlight = new THREE.Mesh(
-                arcTubeGeom,
+                new THREE.TubeGeometry(arcCurve, 48, 0.028, 16, false),
                 new THREE.MeshBasicMaterial({ color: 0xffffff })
             );
             arcHighlight.position.y = 0.03;
-            headGroup.add(arcHighlight);
-
-            // Dua pantulan titik bulat halus pada permukaan bola visor
-            const dot1 = new THREE.Mesh(
-                new THREE.SphereGeometry(0.045, 24, 24),
-                new THREE.MeshBasicMaterial({ color: 0x9b92b0 })
-            );
-            dot1.position.set(0.26, -0.18, 0.44 + visorSphereRadius * 0.88);
-            dot1.scale.set(1, 1, 0.25);
-            headGroup.add(dot1);
-
-            const dot2 = new THREE.Mesh(
-                new THREE.SphereGeometry(0.028, 24, 24),
-                new THREE.MeshBasicMaterial({ color: 0x9b92b0 })
-            );
-            dot2.position.set(0.36, -0.11, 0.44 + visorSphereRadius * 0.86);
-            dot2.scale.set(1, 1, 0.25);
-            headGroup.add(dot2);
-
-            // Engsel Kaca Visor Bulat Timbul di Kiri & Kanan Helm (Tanpa Gagang Atas)
+            headVisualGroup.add(arcHighlight);
+            [
+                { radius: 0.045, position: [0.26, -0.18, 0.44 + visorSphereRadius * 0.88] },
+                { radius: 0.028, position: [0.36, -0.11, 0.44 + visorSphereRadius * 0.86] }
+            ].forEach(dot => {
+                const mesh = new THREE.Mesh(
+                    new THREE.SphereGeometry(dot.radius, 24, 24),
+                    new THREE.MeshBasicMaterial({ color: 0x9b92b0 })
+                );
+                mesh.position.set(...dot.position);
+                mesh.scale.set(1, 1, 0.25);
+                headVisualGroup.add(mesh);
+            });
             [-1, 1].forEach(side => {
                 const hingeGroup = new THREE.Group();
-                hingeGroup.position.set(side * 0.90, 0.0, 0.06);
+                hingeGroup.position.set(side * 0.9, 0, 0.06);
                 hingeGroup.rotation.z = Math.PI / 2;
-                headGroup.add(hingeGroup);
-
-                const hingeBase = new THREE.Mesh(
+                headVisualGroup.add(hingeGroup);
+                addPart(
+                    hingeGroup,
                     new THREE.CylinderGeometry(0.22, 0.25, 0.16, 24),
-                    hingeCylinderMat
+                    hingeCylinderMat,
+                    null,
+                    null,
+                    null,
+                    [1.12, 1.25, 1.12]
                 );
-                addOutline(hingeBase, new THREE.Vector3(1.12, 1.25, 1.12));
-                hingeGroup.add(hingeBase);
-
-                const hingeCap = new THREE.Mesh(
+                addPart(
+                    hingeGroup,
                     new THREE.SphereGeometry(0.185, 20, 20),
-                    hingeSphereMat
+                    hingeSphereMat,
+                    [0, -side * 0.075, 0],
+                    null,
+                    [1, 0.68, 1],
+                    1.13
                 );
-                hingeCap.position.y = -side * 0.075;
-                hingeCap.scale.set(1.0, 0.68, 1.0);
-                addOutline(hingeCap, 1.13);
-                hingeGroup.add(hingeCap);
             });
 
+            [
+                ...Object.values(astronautArmSegments.L),
+                ...Object.values(astronautArmSegments.R),
+                ...astronautLegSegments.flatMap(segments => Object.values(segments)),
+                ...astronautFootGroups
+            ].forEach(group => {
+                astronautLimbRestRotations.set(group, group.quaternion.clone());
+            });
             scene.add(astronautGroup);
-        }
-
-        function addBvhOutlinedMesh(parent, geometry, material, scale = 1.08) {
-            const mesh = new THREE.Mesh(geometry, material);
-            addOutline(mesh, scale);
-            parent.add(mesh);
-            return mesh;
-        }
-
-        function createBvhLimbVisual(radius, isFoot) {
-            const suitMaterial = makeToonMat(0xffffff, { map: suitFabricTexture });
-            const jointMaterial = makeToonMat(0x5c6bc0, { map: suitFabricTexture });
-            const mesh = new THREE.Mesh(new THREE.BufferGeometry(), suitMaterial);
-            const outline = addOutline(mesh, 1.08);
-            bvhLimbGroup.add(mesh);
-
-            const rootJoint = addBvhOutlinedMesh(
-                bvhLimbGroup,
-                new THREE.SphereGeometry(radius * 1.04, 20, 16),
-                suitMaterial
-            );
-            const bendJoint = addBvhOutlinedMesh(
-                bvhLimbGroup,
-                new THREE.SphereGeometry(radius * 1.15, 20, 16),
-                jointMaterial
-            );
-            let endPart;
-            let footPivot = null;
-            if (isFoot) {
-                endPart = new THREE.Group();
-                const hingePosition = new THREE.Vector3(0, 0.02, 0.02);
-                const hinge = addBvhOutlinedMesh(
-                    endPart,
-                    new THREE.SphereGeometry(0.26, 20, 16),
-                    suitMaterial
-                );
-                hinge.scale.set(0.68, 0.65, 0.6);
-                hinge.position.copy(hingePosition);
-                footPivot = new THREE.Group();
-                footPivot.position.copy(hingePosition);
-                endPart.add(footPivot);
-                const toe = addBvhOutlinedMesh(
-                    footPivot,
-                    new THREE.SphereGeometry(0.26, 20, 16),
-                    suitMaterial
-                );
-                toe.position.set(
-                    0,
-                    -0.12 - hingePosition.y,
-                    0.12 - hingePosition.z
-                );
-                toe.scale.set(1, 0.72, 1.2);
-                const sole = addBvhOutlinedMesh(
-                    footPivot,
-                    new THREE.CylinderGeometry(0.21, 0.23, 0.09, 24),
-                    makeToonMat(0xe6e8f8, { map: suitFabricTexture })
-                );
-                sole.scale.set(1, 1, 1.18);
-                sole.position.set(
-                    0,
-                    -0.25 - hingePosition.y,
-                    0.09 - hingePosition.z
-                );
-                bvhLimbGroup.add(endPart);
-            } else {
-                endPart = new THREE.Group();
-                const wristCuff = addBvhOutlinedMesh(
-                    endPart,
-                    new THREE.TorusGeometry(0.19, 0.048, 12, 24),
-                    jointMaterial
-                );
-                wristCuff.rotation.y = Math.PI / 2;
-                const mitten = addBvhOutlinedMesh(
-                    endPart,
-                    new THREE.SphereGeometry(0.22, 20, 20),
-                    suitMaterial
-                );
-                mitten.position.set(0.08, -0.02, 0.02);
-                mitten.scale.set(1.12, 0.96, 0.96);
-                bvhLimbGroup.add(endPart);
-            }
-
-            return { mesh, outline, rootJoint, bendJoint, endPart, footPivot, radius, isFoot };
-        }
-
-        function buildBvhLimbVisuals() {
-            bvhLimbGroup = new THREE.Group();
-            bvhLimbGroup.visible = false;
-            astronautGroup.add(bvhLimbGroup);
-            bvhLimbVisuals = {
-                armL: createBvhLimbVisual(0.19, false),
-                armR: createBvhLimbVisual(0.19, false),
-                legL: createBvhLimbVisual(0.23, true),
-                legR: createBvhLimbVisual(0.23, true)
-            };
-        }
-
-        function createBvhLimbCurve(upperState, lowerState, bendValue) {
-            const start = upperState.start;
-            const joint = upperState.end;
-            const end = lowerState.end;
-            const bendLength = (Math.max(0, Math.min(100, bendValue)) / 100) *
-                Math.min(upperState.length, lowerState.length) * 0.55;
-            const curveStart = joint.clone().addScaledVector(upperState.direction, -bendLength);
-            const curveEnd = joint.clone().addScaledVector(lowerState.direction, bendLength);
-            const path = new THREE.CurvePath();
-            if (start.distanceToSquared(curveStart) > 1e-8) {
-                path.add(new THREE.LineCurve3(start, curveStart));
-            }
-            if (curveStart.distanceToSquared(curveEnd) > 1e-8) {
-                path.add(new THREE.QuadraticBezierCurve3(curveStart, joint, curveEnd));
-            }
-            if (curveEnd.distanceToSquared(end) > 1e-8) {
-                path.add(new THREE.LineCurve3(curveEnd, end));
-            }
-            return path;
-        }
-
-        function updateBvhLimbVisual(visual, upperState, lowerState, bendValue, footState, enabled) {
-            const hide = () => {
-                visual.mesh.visible = false;
-                visual.rootJoint.visible = false;
-                visual.bendJoint.visible = false;
-                visual.endPart.visible = false;
-            };
-            if (!enabled || !upperState || !lowerState) {
-                hide();
-                return false;
-            }
-
-            const start = upperState.start;
-            const joint = upperState.end;
-            const end = lowerState.end;
-            const geometry = new THREE.TubeGeometry(
-                createBvhLimbCurve(upperState, lowerState, bendValue),
-                28,
-                visual.radius,
-                12,
-                false
-            );
-            geometry.computeBoundingBox();
-            const geometryCenter = geometry.boundingBox.getCenter(new THREE.Vector3());
-            geometry.translate(-geometryCenter.x, -geometryCenter.y, -geometryCenter.z);
-            visual.mesh.geometry.dispose();
-            visual.mesh.geometry = geometry;
-            visual.mesh.position.copy(geometryCenter);
-            visual.outline.geometry = geometry;
-            visual.mesh.visible = true;
-            visual.rootJoint.position.copy(start);
-            visual.rootJoint.visible = true;
-            visual.bendJoint.position.copy(joint);
-            visual.bendJoint.visible = true;
-            visual.endPart.visible = true;
-
-            if (visual.isFoot) {
-                const visualFootDirection = footState &&
-                    (footState.visualDirection || footState.direction);
-                const footDirection = visualFootDirection &&
-                    visualFootDirection.lengthSq() > 1e-8
-                    ? visualFootDirection.clone().normalize()
-                    : new THREE.Vector3(0, 0, 1);
-                visual.endPart.position.copy(end).addScaledVector(footDirection, -0.08);
-                visual.endPart.quaternion.identity();
-                visual.footPivot.quaternion.setFromUnitVectors(
-                    new THREE.Vector3(0, 0, 1),
-                    footDirection
-                );
-            } else {
-                visual.endPart.position.copy(end);
-                const handDirection = footState && footState.direction.lengthSq() > 1e-8
-                    ? footState.direction
-                    : lowerState.direction;
-                visual.endPart.quaternion.setFromUnitVectors(
-                    new THREE.Vector3(1, 0, 0),
-                    handDirection.clone().normalize()
-                );
-            }
-            return true;
         }
 
         function setBvhStatus(message) {
@@ -1254,7 +934,7 @@
             { id: 'abdomen', parent: null, length: 0.14, rest: [0, 1, 0] },
             { id: 'chest', parent: 'abdomen', length: 0.40, rest: [0, 1, 0] },
             { id: 'neck', parent: 'chest', length: 0.32, rest: [0, 1, 0] },
-            { id: 'head', parent: 'neck', length: 0.66, rest: [0, 1, 0], isHead: true },
+            { id: 'head', parent: 'neck', length: 0.88, rest: [0, 1, 0], isHead: true },
             { id: 'clavL', parent: 'chest', length: 0.64, rest: [-1, 0, 0] },
             { id: 'uaL', parent: 'clavL', length: 0.35, rest: [-1, 0, 0] },
             { id: 'laL', parent: 'uaL', length: 0.32, rest: [-1, 0, 0] },
@@ -1296,11 +976,39 @@
         }
 
         function sourceJointForBodyRotation() {
-            const names = bvhJointNamesByBone.get('abdomen') || [];
             const rootName = bvhData && bvhData.root.name;
+            const pelvisNode = bvhData && bvhData.orderedNodes.find(node =>
+                node.parent && node.parent.name === rootName && /(hips|pelvis)/i.test(node.name)
+            );
+            if (pelvisNode) return pelvisNode.name;
+
+            const names = bvhJointNamesByBone.get('abdomen') || [];
             return names.find(name => name !== rootName && /(hips|pelvis|spine)/i.test(name)) ||
                 names.find(name => name !== rootName) ||
                 rootName;
+        }
+
+        function sourceActorHeading(pose) {
+            const jointName = sourceJointForBodyRotation();
+            const currentPose = jointName && pose[jointName];
+            const basePose = jointName && bvhBasePose[jointName];
+            if (!currentPose || !basePose) {
+                return new THREE.Quaternion();
+            }
+
+            const currentRotation = new THREE.Quaternion(...currentPose.rot);
+            const baseRotation = new THREE.Quaternion(...basePose.rot);
+            const baseForward = bvhSourceForward.clone()
+                .applyQuaternion(baseRotation);
+            const currentForward = bvhSourceForward.clone()
+                .applyQuaternion(currentRotation);
+            const yaw = Math.atan2(currentForward.x, currentForward.z) -
+                Math.atan2(baseForward.x, baseForward.z);
+            const normalizedYaw = Math.atan2(Math.sin(yaw), Math.cos(yaw));
+            return new THREE.Quaternion().setFromAxisAngle(
+                new THREE.Vector3(0, 1, 0),
+                normalizedYaw
+            );
         }
 
         function buildAstronautBvhSkeleton() {
@@ -1334,24 +1042,23 @@
             astronautGroup.add(bvhSkeletonHelper);
         }
 
-        function getAstronautBvhDirections(pose, actorRotation) {
+        function getAstronautBvhDirections(pose, appliedActorRotation) {
             const directions = new Map();
-            const inverseActorRotation = actorRotation.clone().invert();
-            Object.entries(bvhAssignments).forEach(([jointName, boneId]) => {
-                const node = bvhNodesByName.get(jointName);
-                const jointPose = pose[jointName];
-                const parentPose = node && node.parent && pose[node.parent.name];
-                if (!jointPose || !parentPose) return;
-
-                const direction = new THREE.Vector3(...jointPose.pos)
-                    .sub(new THREE.Vector3(...parentPose.pos))
-                    .applyQuaternion(inverseActorRotation);
-                if (direction.lengthSq() < 1e-8) return;
-                if (!directions.has(boneId)) directions.set(boneId, new THREE.Vector3());
-                directions.get(boneId).add(direction);
-            });
-            directions.forEach(direction => {
-                if (direction.lengthSq() > 1e-8) direction.normalize();
+            const inverseActorRotation = appliedActorRotation.clone().invert();
+            const mappedDirections = window.BVHViewer.getMappedDirections(
+                bvhNodesByName,
+                pose,
+                bvhAssignments
+            );
+            mappedDirections.forEach((direction, boneId) => {
+                if (!ASTRONAUT_BONES_BY_ID.has(boneId)) return;
+                directions.set(
+                    boneId,
+                    new THREE.Vector3(...direction)
+                        .applyQuaternion(bvhBaseAlignment)
+                        .applyQuaternion(inverseActorRotation)
+                        .normalize()
+                );
             });
             return directions;
         }
@@ -1399,13 +1106,102 @@
             state.visualDirection = state.direction.clone();
         }
 
+        function applyAstronautLimbRotation(group, restAxis, direction, parentRotation, invert = false) {
+            const restRotation = astronautLimbRestRotations.get(group);
+            if (!restRotation) return;
+            if (!direction) {
+                group.quaternion.copy(restRotation);
+                return;
+            }
+
+            const targetDirection = direction.clone();
+            if (invert) targetDirection.negate();
+            targetDirection.applyQuaternion(parentRotation.clone().invert()).normalize();
+            const initialDirection = restAxis.clone().applyQuaternion(restRotation).normalize();
+            const alignment = new THREE.Quaternion().setFromUnitVectors(
+                initialDirection,
+                targetDirection
+            );
+            group.quaternion.copy(alignment.multiply(restRotation));
+        }
+
+        function applyAstronautArmRotations(states) {
+            ['L', 'R'].forEach(side => {
+                const segments = astronautArmSegments[side];
+                const restAxis = new THREE.Vector3(side === 'L' ? -1 : 1, 0, 0);
+                const chain = [
+                    [segments.clavicle, `clav${side}`],
+                    [segments.upper, `ua${side}`],
+                    [segments.lower, `la${side}`]
+                ];
+                let parentRotation = torsoGroup.quaternion.clone();
+                chain.forEach(([group, boneId]) => {
+                    const state = states.get(boneId);
+                    const direction = bvhJointNamesByBone.has(boneId) && state
+                        ? state.direction
+                        : null;
+                    applyAstronautLimbRotation(group, restAxis, direction, parentRotation);
+                    parentRotation.multiply(group.quaternion);
+                });
+            });
+        }
+
+        function applyAstronautFootRotation(group, footState, boneId, parentRotation) {
+            const restRotation = astronautLimbRestRotations.get(group);
+            if (!restRotation) return;
+            if (!footState || !bvhJointNamesByBone.has(boneId)) {
+                group.quaternion.copy(restRotation);
+                return;
+            }
+
+            const footDirection = (footState.visualDirection || footState.direction)
+                .clone()
+                .applyQuaternion(parentRotation.clone().invert())
+                .normalize();
+            const initialDirection = new THREE.Vector3(0, 0, 1)
+                .applyQuaternion(restRotation)
+                .normalize();
+            const alignment = new THREE.Quaternion().setFromUnitVectors(
+                initialDirection,
+                footDirection
+            );
+            group.quaternion.copy(alignment.multiply(restRotation));
+        }
+
+        function applyAstronautLegRotations(states) {
+            astronautLegSegments.forEach((segments, index) => {
+                const side = index === 0 ? 'L' : 'R';
+                const restAxis = new THREE.Vector3(0, -1, 0);
+                const chain = [
+                    [segments.hip, `hip${side}`],
+                    [segments.thigh, `th${side}`],
+                    [segments.shin, `sh${side}`]
+                ];
+                let parentRotation = new THREE.Quaternion();
+                chain.forEach(([group, boneId]) => {
+                    const state = states.get(boneId);
+                    const direction = bvhJointNamesByBone.has(boneId) && state
+                        ? state.direction
+                        : null;
+                    applyAstronautLimbRotation(group, restAxis, direction, parentRotation);
+                    parentRotation.multiply(group.quaternion);
+                });
+                applyAstronautFootRotation(
+                    astronautFootGroups[index],
+                    states.get(`ft${side}`),
+                    `ft${side}`,
+                    parentRotation
+                );
+            });
+        }
+
         function updateAstronautBvhSkeleton(
             pose,
-            sourceActorRotation,
+            appliedActorRotation,
             legLowering,
             footRotationScale
         ) {
-            const directions = getAstronautBvhDirections(pose, sourceActorRotation);
+            const directions = getAstronautBvhDirections(pose, appliedActorRotation);
             const states = new Map();
             const mappedBoneIds = new Set(Object.values(bvhAssignments));
             ASTRONAUT_BONES.forEach(definition => {
@@ -1424,15 +1220,6 @@
             scaleAstronautFootState(states.get('ftR'), footRotationScale);
             lowerAstronautLegChain(states, 'L', legLowering);
             lowerAstronautLegChain(states, 'R', legLowering);
-            ['L', 'R'].forEach(side => {
-                const handId = `ha${side}`;
-                const forearm = states.get(`la${side}`);
-                const hand = states.get(handId);
-                if (!forearm || !hand || mappedBoneIds.has(handId)) return;
-                hand.start.copy(forearm.end);
-                hand.direction.copy(forearm.direction).normalize();
-                hand.end.copy(hand.start).addScaledVector(hand.direction, hand.length);
-            });
             ASTRONAUT_BONES.forEach(definition => {
                 const state = states.get(definition.id);
                 const bone = bvhBoneObjects.get(definition.id);
@@ -1445,14 +1232,8 @@
                 bone.quaternion.identity();
             });
 
-            const projectedBoneIds = new Set(mappedBoneIds);
-            ['L', 'R'].forEach(side => {
-                if (mappedBoneIds.has(`la${side}`) && !mappedBoneIds.has(`ha${side}`)) {
-                    projectedBoneIds.add(`ha${side}`);
-                }
-            });
             const mappedBones = ASTRONAUT_BONES.filter(definition =>
-                projectedBoneIds.has(definition.id)
+                mappedBoneIds.has(definition.id) && !definition.isHead
             );
             const positions = bvhSkeletonHelper.geometry.attributes.position;
             mappedBones.forEach((definition, index) => {
@@ -1477,26 +1258,21 @@
             );
             const rootPose = pose[bvhData.root.name];
             const rootPosition = new THREE.Vector3(...rootPose.pos);
-            const bodyRotationName = sourceJointForBodyRotation();
-            const bodyRotationPose = bodyRotationName && pose[bodyRotationName];
-            const bodyBasePose = bodyRotationName && bvhBasePose[bodyRotationName];
-            const sourceActorRotation = bodyRotationPose && bodyBasePose
-                ? new THREE.Quaternion(...bodyRotationPose.rot)
-                    .multiply(new THREE.Quaternion(...bodyBasePose.rot).invert())
-                : new THREE.Quaternion();
+            const sourceActorRotation = sourceActorHeading(pose);
             const actorRotation = new THREE.Quaternion()
                 .slerp(sourceActorRotation, astronautCalibration.actorRotationScale);
             const rootPivot = new THREE.Vector3(0, 1.14, 0);
             astronautGroup.quaternion.copy(actorRotation);
             astronautGroup.position.copy(rootPosition)
                 .sub(bvhInitialRoot)
+                .applyQuaternion(bvhBaseAlignment)
                 .multiplyScalar(bvhScale)
                 .add(rootPivot)
                 .sub(rootPivot.clone().applyQuaternion(actorRotation));
 
             const states = updateAstronautBvhSkeleton(
                 pose,
-                sourceActorRotation,
+                actorRotation,
                 astronautCalibration.legLowering,
                 astronautCalibration.footRotationScale
             );
@@ -1504,23 +1280,27 @@
             const chestState = states.get('chest');
             if (abdomenState && chestState) {
                 torsoGroup.position.copy(abdomenState.end);
-                const smoothedTorsoDirection = new THREE.Vector3(0, 1, 0)
-                    .lerp(chestState.direction, bvhBends.torso / 100);
                 torsoGroup.quaternion.setFromUnitVectors(
                     new THREE.Vector3(0, 1, 0),
-                    smoothedTorsoDirection.normalize()
+                    chestState.direction
                 );
             }
             const headName = sourceJointForBone('head');
             const headPose = headName && pose[headName];
             if (headPose) {
-                headGroup.position.copy(states.get('head').end);
+                headGroup.position.copy(states.get('head').start);
                 headGroup.position.z += astronautCalibration.headDepthOffsetMeters;
+                headVisualGroup.position.copy(bvhHeadRestOffset);
+                headVisualGroup.position.y -= ASTRONAUT_HEAD_LOWERING;
                 const baseHeadRotation = new THREE.Quaternion(...bvhBasePose[headName].rot);
                 const sourceHeadRotation = new THREE.Quaternion(...headPose.rot)
                     .multiply(baseHeadRotation.invert());
+                const inverseBaseAlignment = bvhBaseAlignment.clone().invert();
+                const alignedHeadRotation = bvhBaseAlignment.clone()
+                    .multiply(sourceHeadRotation)
+                    .multiply(inverseBaseAlignment);
                 const localHeadRotation = sourceActorRotation.clone().invert()
-                    .multiply(sourceHeadRotation);
+                    .multiply(alignedHeadRotation);
                 const scaledHeadRotation = new THREE.Quaternion().slerp(
                     localHeadRotation,
                     astronautCalibration.headRotationScale
@@ -1532,44 +1312,8 @@
                 headGroup.quaternion.copy(scaledHeadRotation.multiply(headPitchCorrection));
             }
 
-            const activeArmL = updateBvhLimbVisual(
-                bvhLimbVisuals.armL,
-                states.get('uaL'),
-                states.get('laL'),
-                bvhBends.arm,
-                states.get('haL'),
-                bvhJointNamesByBone.has('uaL') && bvhJointNamesByBone.has('laL')
-            );
-            const activeArmR = updateBvhLimbVisual(
-                bvhLimbVisuals.armR,
-                states.get('uaR'),
-                states.get('laR'),
-                bvhBends.arm,
-                states.get('haR'),
-                bvhJointNamesByBone.has('uaR') && bvhJointNamesByBone.has('laR')
-            );
-            const activeLegL = updateBvhLimbVisual(
-                bvhLimbVisuals.legL,
-                states.get('thL'),
-                states.get('shL'),
-                bvhBends.leg,
-                states.get('ftL'),
-                bvhJointNamesByBone.has('thL') && bvhJointNamesByBone.has('shL')
-            );
-            const activeLegR = updateBvhLimbVisual(
-                bvhLimbVisuals.legR,
-                states.get('thR'),
-                states.get('shR'),
-                bvhBends.leg,
-                states.get('ftR'),
-                bvhJointNamesByBone.has('thR') && bvhJointNamesByBone.has('shR')
-            );
-
-            leftArmGroup.visible = !activeArmL;
-            rightArmGroup.visible = !activeArmR;
-            if (astronautLegGroups[0]) astronautLegGroups[0].visible = !activeLegL;
-            if (astronautLegGroups[1]) astronautLegGroups[1].visible = !activeLegR;
-            bvhLimbGroup.visible = activeArmL || activeArmR || activeLegL || activeLegR;
+            applyAstronautArmRotations(states);
+            applyAstronautLegRotations(states);
 
             bvhUi.frame.value = String(bvhFrame);
             bvhUi.frameLabel.textContent = `${bvhFrame + 1} / ${bvhData.frames.length}`;
@@ -1595,16 +1339,42 @@
             const mappingResponse = await fetch('/api/mappings');
             if (!mappingResponse.ok) throw new Error(`Mapping BVH gagal dimuat: HTTP ${mappingResponse.status}`);
             const store = await mappingResponse.json();
-            const storedAssignments = store.currentSourceName === sourceName
-                ? store.currentAssignments
-                : store.latestRig && store.latestRig.assignments;
-            const rawAssignments = storedAssignments && Object.keys(storedAssignments).length
-                ? storedAssignments : SUGGESTED_BVH_ASSIGNMENTS;
             const nodeNames = new Set(data.orderedNodes.map(node => node.name));
+            const filterAssignments = assignments => Object.fromEntries(
+                Object.entries(assignments || {}).filter(([name, boneId]) =>
+                    nodeNames.has(name) && ASTRONAUT_BONE_IDS.has(boneId)
+                )
+            );
+            const lastNamedProfile = Array.isArray(store.profiles)
+                ? store.profiles.find(profile =>
+                    profile &&
+                    typeof profile.name === 'string' &&
+                    profile.name.trim().toLocaleLowerCase() === 'terakhir'
+                )
+                : null;
+            const lastNamedAssignments = lastNamedProfile && lastNamedProfile.assignments;
+            const hasLastNamedAssignments = lastNamedAssignments &&
+                Object.keys(lastNamedAssignments).length > 0;
+            const currentAssignments = store.currentSourceName === sourceName
+                ? store.currentAssignments
+                : null;
+            const latestAssignments = store.latestRig && store.latestRig.assignments;
+            const rawAssignments = hasLastNamedAssignments
+                ? lastNamedAssignments
+                : currentAssignments && Object.keys(currentAssignments).length
+                    ? currentAssignments
+                    : latestAssignments && Object.keys(latestAssignments).length
+                        ? latestAssignments
+                        : SUGGESTED_BVH_ASSIGNMENTS;
+            const mappingProfileLabel = hasLastNamedAssignments
+                ? 'preset rig "terakhir"'
+                : currentAssignments && Object.keys(currentAssignments).length
+                    ? 'mapping aktif'
+                    : latestAssignments && Object.keys(latestAssignments).length
+                        ? 'rig terakhir'
+                        : 'saran bawaan';
+            bvhAssignments = filterAssignments(rawAssignments);
             bvhNodesByName = new Map(data.orderedNodes.map(node => [node.name, node]));
-            bvhAssignments = Object.fromEntries(Object.entries(rawAssignments).filter(([name, boneId]) =>
-                nodeNames.has(name) && ASTRONAUT_BONE_IDS.has(boneId)
-            ));
             bvhJointNamesByBone = new Map();
             Object.entries(bvhAssignments).forEach(([jointName, boneId]) => {
                 if (!bvhJointNamesByBone.has(boneId)) bvhJointNamesByBone.set(boneId, []);
@@ -1614,10 +1384,32 @@
             bvhData = data;
             bvhFrame = 0;
             bvhBasePose = window.BVHViewer.buildPoseForFrame(data.root, data.frames[0]);
-            const rootPose = bvhBasePose[data.root.name];
-            bvhInitialRoot = new THREE.Vector3(...rootPose.pos);
+            bvhInitialRoot = new THREE.Vector3(...bvhBasePose[data.root.name].pos);
             const headName = sourceJointForBone('head');
             const headPose = headName && bvhBasePose[headName];
+            const bodyJointName = sourceJointForBodyRotation();
+            const bodyRotation = bodyJointName && bvhBasePose[bodyJointName];
+            const baseForward = bodyRotation
+                ? bvhSourceForward.clone()
+                    .applyQuaternion(new THREE.Quaternion(...bodyRotation.rot))
+                : bvhSourceForward.clone();
+            const baseYaw = Math.atan2(baseForward.x, baseForward.z);
+            bvhBaseAlignment = new THREE.Quaternion().setFromAxisAngle(
+                new THREE.Vector3(0, 1, 0),
+                -baseYaw
+            );
+            const baseDirections = window.BVHViewer.getMappedDirections(
+                bvhNodesByName,
+                bvhBasePose,
+                bvhAssignments
+            );
+            const baseHeadDirection = baseDirections.get('head');
+            bvhHeadRestOffset = baseHeadDirection
+                ? new THREE.Vector3(...baseHeadDirection)
+                    .applyQuaternion(bvhBaseAlignment)
+                    .normalize()
+                    .multiplyScalar(ASTRONAUT_HEAD_VISUAL_OFFSET)
+                : new THREE.Vector3(0, ASTRONAUT_HEAD_VISUAL_OFFSET, 0);
             const height = headPose
                 ? new THREE.Vector3(...headPose.pos).distanceTo(bvhInitialRoot)
                 : 80;
@@ -1635,7 +1427,9 @@
             document.getElementById('idle-indicator').classList.add('bg-slate-400');
             applyBvhFrame(0);
             persistBvhSource(sourceName, sourceKind);
-            setBvhStatus(`${sourceName} · ${Object.keys(bvhAssignments).length} joint mapping · diputar otomatis`);
+            setBvhStatus(
+                `${sourceName} · ${mappingProfileLabel} · ${Object.keys(bvhAssignments).length} joint mapping · diputar otomatis`
+            );
             startBvhPlayback();
         }
 
@@ -1691,7 +1485,7 @@
         /**
          * Inisialisasi Scene, Camera, Renderer, Lighting & Controls
          */
-        function init() {
+        async function init() {
             const container = document.getElementById('canvas-container');
 
             // 1. Scene
@@ -1726,8 +1520,7 @@
 
             // 5. Bangun Ruangan & Karakter Astronot Gemoy
             buildRoom();
-            buildChibiAstronaut();
-            buildBvhLimbVisuals();
+            await buildChibiAstronaut();
             buildAstronautBvhSkeleton();
 
             // 6. OrbitControls (Putar 360° Kiri, Kanan, Atas, Bawah & Zoom)
@@ -1881,12 +1674,13 @@
                 const breath = Math.sin(elapsed * 2.4);
 
                 torsoGroup.position.y = 1.28 + breath * 0.025;
-                headGroup.position.y = 2.66 + breath * 0.035;
+                headGroup.position.y = 2.66 - ASTRONAUT_HEAD_VISUAL_OFFSET -
+                    ASTRONAUT_HEAD_LOWERING + breath * 0.035;
                 headGroup.rotation.z = Math.sin(elapsed * 1.2) * 0.03;
                 headGroup.rotation.y = Math.cos(elapsed * 0.9) * 0.04;
 
-                leftArmGroup.rotation.z = 0.22 + breath * 0.045;
-                rightArmGroup.rotation.z = -0.22 - breath * 0.045;
+                astronautArmSegments.L.upper.rotation.z = 0.22 + breath * 0.045;
+                astronautArmSegments.R.upper.rotation.z = -0.22 - breath * 0.045;
             }
             controls.update();
             updateRoomOcclusion();
@@ -1894,10 +1688,13 @@
             renderer.render(scene, camera);
         }
 
-        window.onload = function () {
-            init();
-            animate();
+        window.onload = async function () {
+            try {
+                await init();
+                animate();
+            } catch (error) {
+                console.error('Gagal menginisialisasi editor astronot.', error);
+                setBvhStatus(`Model astronot gagal dimuat: ${error.message}`);
+            }
         };
-    </script>
-</body>
-</html>
+    

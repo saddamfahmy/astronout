@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "Clouds",
+  "builder": "cloud-clusters",
+  "config": {
+    "radiusOffset": 0.18,
+    "outlineScale": 1.065,
+    "puffs": [
+      { "x": 0, "y": 0, "z": 0, "radius": 0.34 },
+      { "x": 0.28, "y": -0.04, "z": 0.06, "radius": 0.26 },
+      { "x": -0.27, "y": -0.05, "z": 0.04, "radius": 0.25 },
+      { "x": 0.12, "y": 0.12, "z": -0.08, "radius": 0.22 }
+    ],
+    "clusters": [
+      { "latitude": 24, "longitude": 20, "scale": 1.05 },
+      { "latitude": -18, "longitude": 75, "scale": 0.95 },
+      { "latitude": 35, "longitude": 145, "scale": 1.1 },
+      { "latitude": -28, "longitude": 210, "scale": 0.9 },
+      { "latitude": 12, "longitude": 285, "scale": 1 },
+      { "latitude": -8, "longitude": 340, "scale": 0.85 }
+    ]
+  },
+  "model": {
+    "type": "cloudClusters",
+    "puffGeometry": {
+      "type": "sphere",
+      "widthSegments": 20,
+      "heightSegments": 16
+    },
+    "puffMaterial": {
+      "type": "toon",
+      "color": "#ffffff"
+    },
+    "puffOutline": {
+      "scale": { "$ref": "config.outlineScale" },
+      "color": "#000000"
+    }
+  }
+}

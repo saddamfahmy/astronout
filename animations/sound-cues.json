@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "frameRate": 30,
+  "durationFrames": 1680,
+  "masterVolume": 0.68,
+  "longBarThresholdFrames": 12,
+  "layers": [
+    { "id": "space-ambience", "type": "ambience", "source": "camera", "startFrame": 0, "endFrame": 1650, "volume": 0.045, "fadeInFrames": 45, "fadeOutFrames": 90 }
+  ],
+  "events": [
+    { "id": "adrift-release", "type": "exit", "source": "astronaut", "frame": 26, "durationFrames": 16, "volume": 0.20 },
+    { "id": "adrift-earth", "type": "sparkle", "source": "camera", "frame": 160, "durationFrames": 13, "volume": 0.12 },
+    { "id": "adrift-panic", "type": "rattle", "source": "astronaut", "frame": 225, "durationFrames": 7, "volume": 0.18 },
+    { "id": "adrift-water", "type": "jump", "source": "astronaut", "frame": 410, "durationFrames": 7, "volume": 0.14 },
+    { "id": "adrift-empty", "type": "shutdown", "source": "astronaut", "frame": 555, "durationFrames": 17, "volume": 0.12 },
+    { "id": "adrift-tumble", "type": "maneuver", "source": "astronaut", "frame": 700, "durationFrames": 14, "volume": 0.13 },
+    { "id": "adrift-distance", "type": "shutdown", "source": "camera", "frame": 875, "durationFrames": 17, "volume": 0.10 },
+    { "id": "adrift-hope", "type": "sparkle", "source": "astronaut", "frame": 984, "durationFrames": 13, "volume": 0.17 },
+    { "id": "adrift-throw", "type": "jump", "source": "astronaut", "frame": 1067, "durationFrames": 7, "volume": 0.20 },
+    { "id": "adrift-thruster", "type": "maneuver", "source": "astronaut", "frame": 1230, "durationFrames": 14, "volume": 0.18 },
+    { "id": "adrift-oxygen-one", "type": "rattle", "source": "astronaut", "frame": 1540, "durationFrames": 7, "volume": 0.12 },
+    { "id": "adrift-oxygen-two", "type": "rattle", "source": "astronaut", "frame": 1590, "durationFrames": 7, "volume": 0.15 }
+  ]
+}

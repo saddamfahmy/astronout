@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "id": "Earth",
+  "builder": "earth",
+  "config": {
+    "radius": 3.1,
+    "tiltDegrees": 14,
+    "textureSize": [1024, 512],
+    "oceanColor": "#0ea5e9",
+    "continentPalette": ["#34d399", "#4ade80", "#2dd4bf"],
+    "continents": [
+      {
+        "points": [[150, 110], [230, 100], [260, 155], [225, 210], [260, 265], [295, 325], [260, 395], [215, 405], [195, 320], [160, 245], [125, 175]],
+        "paletteIndex": 0,
+        "shadowColor": "#059669"
+      },
+      {
+        "points": [[475, 105], [630, 92], [745, 125], [775, 195], [705, 240], [640, 228], [615, 305], [575, 380], [515, 370], [495, 280], [445, 230], [440, 155]],
+        "paletteIndex": 1,
+        "shadowColor": "#16a34a"
+      },
+      {
+        "points": [[780, 300], [855, 292], [880, 342], [835, 380], [770, 358]],
+        "paletteIndex": 2,
+        "shadowColor": "#0d9488"
+      }
+    ],
+    "textureStyle": {
+      "contourSmoothingIterations": 3,
+      "continentShadowOffsetY": 7,
+      "continentOutlineColor": "#000000",
+      "continentOutlineWidth": 4,
+      "polarCaps": {
+        "color": "#f8fafc",
+        "height": 44,
+        "outlineColor": "#000000",
+        "outlineWidth": 3,
+        "waveAmplitude": 6,
+        "waveCycles": 8,
+        "waveStep": 32,
+        "topWaveOffset": -2,
+        "bottomWaveOffset": 4
+      }
+    },
+    "outlineScale": 1.032,
+    "atmosphereScale": 1.075,
+    "atmosphereColor": "#38bdf8",
+    "atmosphereOpacity": 0.22
+  },
+  "model": {
+    "type": "group",
+    "name": "Earth",
+    "rotationDegrees": [0, 0, { "$ref": "config.tiltDegrees" }],
+    "children": [
+      {
+        "type": "mesh",
+        "id": "earthSurface",
+        "geometry": {
+          "type": "sphere",
+          "args": [{ "$ref": "config.radius" }, 64, 48]
+        },
+        "material": {
+          "type": "toon",
+          "color": "#ffffff",
+          "map": { "type": "earth" }
+        },
+        "outline": {
+          "scale": { "$ref": "config.outlineScale" },
+          "color": "#000000"
+        }
+      },
+      {
+        "type": "mesh",
+        "id": "atmosphere",
+        "geometry": {
+          "type": "sphere",
+          "args": [
+            { "$multiply": [{ "$ref": "config.radius" }, { "$ref": "config.atmosphereScale" }] },
+            48,
+            36
+          ]
+        },
+        "material": {
+          "type": "basic",
+          "color": { "$ref": "config.atmosphereColor" },
+          "transparent": true,
+          "opacity": { "$ref": "config.atmosphereOpacity" },
+          "side": "back"
+        }
+      },
+      {
+        "type": "group",
+        "id": "cloudGroup",
+        "name": "Clouds"
+      }
+    ]
+  }
+}

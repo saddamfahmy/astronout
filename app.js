@@ -207,6 +207,34 @@
     return pose;
   }
 
+  function getMappedDirections(nodesByName, pose, assignments) {
+    const directions = new Map();
+    Object.entries(assignments || {}).forEach(([jointName, boneId]) => {
+      const node = nodesByName.get(jointName);
+      const jointPose = pose[jointName];
+      const parentPose = node && node.parent && pose[node.parent.name];
+      if (!jointPose || !parentPose) return;
+
+      const direction = jointPose.pos.map((value, index) => value - parentPose.pos[index]);
+      const length = Math.hypot(...direction);
+      if (!Number.isFinite(length) || length < 1e-8) return;
+
+      if (!directions.has(boneId)) directions.set(boneId, [0, 0, 0]);
+      const sum = directions.get(boneId);
+      direction.forEach((value, index) => { sum[index] += value; });
+    });
+
+    directions.forEach((direction, boneId) => {
+      const length = Math.hypot(...direction);
+      if (length > 1e-8) {
+        directions.set(boneId, direction.map(value => value / length));
+      } else {
+        directions.delete(boneId);
+      }
+    });
+    return directions;
+  }
+
   function collectSegments(node, pose, parentName, segments) {
     if (parentName) {
       segments.push({
@@ -704,6 +732,7 @@
   const api = {
     parseBvhContent,
     buildPoseForFrame,
+    getMappedDirections,
     renderSkeleton,
     calculateSceneBounds,
     createCamera,

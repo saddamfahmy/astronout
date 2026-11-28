@@ -1,49 +1,17 @@
 {
   "version": 1,
-  "currentSourceName": "dataset-2_walk-turn-right_masculine_016.bvh",
+  "currentSourceName": "dataset-1_bow_giant_001.bvh",
   "currentAssignments": {
-    "joint_Root": "abdomen",
-    "Spine": "abdomen",
     "Chest": "chest",
     "Neck": "neck",
-    "Head": "head",
-    "UpperArm_L": "clavL",
-    "LowerArm_L": "uaL",
-    "Hand_L": "laL",
-    "UpperArm_R": "clavR",
-    "LowerArm_R": "uaR",
-    "Hand_R": "laR",
-    "UpperLeg_L": "hipL",
-    "LowerLeg_L": "thL",
-    "Foot_L": "shL",
-    "Toes_L": "ftL",
-    "UpperLeg_R": "hipR",
-    "LowerLeg_R": "thR",
-    "Foot_R": "shR",
-    "Toes_R": "ftR"
+    "Head": "head"
   },
   "latestRig": {
-    "sourceName": "dataset-2_walk-turn-right_masculine_016.bvh",
+    "sourceName": "dataset-1_bow_giant_001.bvh",
     "assignments": {
-      "joint_Root": "abdomen",
-      "Spine": "abdomen",
       "Chest": "chest",
       "Neck": "neck",
-      "Head": "head",
-      "UpperArm_L": "clavL",
-      "LowerArm_L": "uaL",
-      "Hand_L": "laL",
-      "UpperArm_R": "clavR",
-      "LowerArm_R": "uaR",
-      "Hand_R": "laR",
-      "UpperLeg_L": "hipL",
-      "LowerLeg_L": "thL",
-      "Foot_L": "shL",
-      "Toes_L": "ftL",
-      "UpperLeg_R": "hipR",
-      "LowerLeg_R": "thR",
-      "Foot_R": "shR",
-      "Toes_R": "ftR"
+      "Head": "head"
     }
   },
   "profiles": [
@@ -57,20 +25,20 @@
         "Chest": "chest",
         "Neck": "neck",
         "Head": "head",
-        "UpperArm_L": "clavL",
-        "LowerArm_L": "uaL",
-        "Hand_L": "laL",
-        "UpperArm_R": "clavR",
-        "LowerArm_R": "uaR",
-        "Hand_R": "laR",
-        "UpperLeg_L": "hipL",
-        "LowerLeg_L": "thL",
-        "Foot_L": "shL",
-        "Toes_L": "ftL",
-        "UpperLeg_R": "hipR",
-        "LowerLeg_R": "thR",
-        "Foot_R": "shR",
-        "Toes_R": "ftR"
+        "UpperArm_L": "clavR",
+        "LowerArm_L": "uaR",
+        "Hand_L": "laR",
+        "UpperArm_R": "clavL",
+        "LowerArm_R": "uaL",
+        "Hand_R": "laL",
+        "UpperLeg_L": "hipR",
+        "LowerLeg_L": "thR",
+        "Foot_L": "shR",
+        "Toes_L": "ftR",
+        "UpperLeg_R": "hipL",
+        "LowerLeg_R": "thL",
+        "Foot_R": "shL",
+        "Toes_R": "ftL"
       }
     }
   ]

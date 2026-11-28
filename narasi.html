@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bantu Narasi · ElevenLabs</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07111f;
+        --panel: #111d2d;
+        --panel-raised: #17263a;
+        --line: #2a3a50;
+        --text: #e7eef8;
+        --muted: #9aabc0;
+        --accent: #63d1c6;
+        --accent-dark: #133f45;
+        --danger: #ff9a9a;
+        --success: #82e0a6;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 10% -15%, rgba(35, 101, 111, 0.25), transparent 40%),
+          linear-gradient(160deg, #07111f, #0b1422 55%, #101a2b);
+        color: var(--text);
+        font: 15px/1.5 Arial, Helvetica, sans-serif;
+      }
+
+      button, input, select, textarea { font: inherit; }
+      button, input, select, textarea {
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: #0c1726;
+      }
+
+      button {
+        padding: 9px 14px;
+        cursor: pointer;
+        transition: border-color 120ms ease, background 120ms ease;
+      }
+      button:hover:not(:disabled) { border-color: var(--accent); background: #16283a; }
+      button:disabled { cursor: not-allowed; opacity: 0.52; }
+      input, select, textarea { width: 100%; padding: 10px 12px; }
+      textarea { display: block; resize: vertical; line-height: 1.55; }
+      label { display: grid; gap: 6px; color: #c8d4e4; font-size: 13px; }
+
+      .page { width: min(1120px, 100%); margin: 0 auto; padding: 28px 20px 56px; }
+      .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; }
+      .topbar a { color: var(--accent); text-decoration: none; font-size: 13px; }
+      h1 { margin: 0; font-size: clamp(24px, 4vw, 34px); letter-spacing: -0.035em; }
+      h2 { margin: 0; font-size: 17px; }
+      .subtitle { margin: 5px 0 0; color: var(--muted); font-size: 14px; }
+      .panel { margin-top: 16px; padding: 20px; border: 1px solid var(--line); border-radius: 15px; background: rgba(17, 29, 45, 0.94); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.17); }
+      .panel-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 16px; }
+      .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .grid-three { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(150px, 0.6fr); }
+      .hint, .privacy-note { margin: 7px 0 0; color: var(--muted); font-size: 12px; }
+      .privacy-note { padding: 10px 12px; border-radius: 8px; background: rgba(99, 209, 198, 0.08); }
+      .origin-warning { padding: 12px; border: 1px solid #b68b49; border-radius: 8px; color: #ffe2aa; background: #302719; }
+      .origin-warning a { color: #a4e9e1; }
+      #narrativeInput { min-height: 190px; }
+      .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+      .button-primary { border-color: #61d0c3; background: var(--accent-dark); color: #d7fff8; font-weight: 700; }
+      .button-subtle { background: transparent; }
+      .status { min-height: 22px; margin-left: auto; color: var(--muted); font-size: 13px; }
+      .status.error { color: var(--danger); }
+      .status.success { color: var(--success); }
+      .count-row { display: flex; justify-content: space-between; gap: 10px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+      .count-row.over-limit { color: var(--danger); }
+      .section-divider { height: 1px; margin: 18px 0; background: var(--line); }
+      fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+      fieldset:disabled { opacity: 0.78; }
+      #sentenceList { display: grid; gap: 14px; }
+      .sentence-card { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #0e1a29; }
+      .sentence-card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 14px; border-bottom: 1px solid var(--line); background: rgba(23, 38, 58, 0.72); }
+      .sentence-number { font-weight: 700; }
+      .sentence-meta { color: var(--muted); font-size: 12px; }
+      .sentence-body { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 14px; padding: 14px; }
+      .sentence-text { min-height: 108px; }
+      .sentence-indonesian { min-height: 108px; }
+      .sentence-source { grid-column: 1 / -1; }
+      .description { min-height: 108px; }
+      .sentence-controls { display: grid; grid-template-columns: minmax(180px, 0.7fr) minmax(0, 1.3fr); gap: 12px; margin-top: 12px; }
+      .translate-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+      .translate-status { color: var(--muted); font-size: 12px; }
+      .translate-status.error { color: var(--danger); }
+      .tag-list { display: flex; flex-wrap: wrap; align-content: flex-start; align-items: center; gap: 6px; }
+      .tag-list button { padding: 5px 9px; color: #b7eee8; font-size: 12px; }
+      .tag-title { width: 100%; margin-bottom: 1px; color: var(--muted); font-size: 12px; }
+      .result { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 0 14px 14px; }
+      .result-status { color: var(--muted); font-size: 13px; }
+      .result-status.error { color: var(--danger); }
+      .result-status.success { color: var(--success); }
+      .result audio { width: min(420px, 100%); height: 36px; }
+      .result a { color: var(--accent); font-size: 13px; }
+      .audio-duration { color: var(--muted); font-size: 12px; }
+      .word-timings { flex: 1 0 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: rgba(23, 38, 58, 0.5); }
+      .word-timings summary { cursor: pointer; color: #cce9e5; font-size: 13px; }
+      .word-timings p { margin: 8px 0; color: var(--muted); font-size: 11px; }
+      .word-timings ol { max-height: 240px; margin: 8px 0 0; padding-left: 28px; overflow: auto; }
+      .word-timings li { display: flex; justify-content: space-between; gap: 12px; padding: 3px 4px; color: #dce8f4; font-size: 12px; }
+      .word-timings time { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .empty-state { padding: 34px 18px; border: 1px dashed #3a4b60; border-radius: 12px; color: var(--muted); text-align: center; }
+      .custom-tag-row { display: flex; gap: 8px; align-items: end; margin-top: 14px; }
+      .custom-tag-row label { flex: 1; }
+      .model-note { align-self: end; margin: 0 0 2px; color: var(--muted); font-size: 12px; }
+
+      @media (max-width: 720px) {
+        .page { padding: 18px 12px 36px; }
+        .panel { padding: 15px; }
+        .grid, .grid-three, .sentence-body, .sentence-controls { grid-template-columns: 1fr; }
+        .status { width: 100%; margin-left: 0; }
+        .panel-heading { align-items: center; }
+        .sentence-body { gap: 12px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <div>
+          <h1>Bantu Narasi</h1>
+          <p class="subtitle">Susun kalimat, arahkan animasi, lalu buat audio dengan ElevenLabs.</p>
+        </div>
+        <a href="/Editor%20Tulang%20v7.html">Kembali ke editor</a>
+      </header>
+
+      <p class="origin-warning" id="originWarning" role="status" hidden>
+        Alamat ini berbeda dari alamat utama. Draf dan API key browser tidak otomatis berpindah.
+        Gunakan <a href="http://127.0.0.1:3000/narasi.html">alamat utama narasi</a> di browser yang sama.
+        Data di alamat ini tetap tersimpan; salin data yang diperlukan sebelum berpindah.
+      </p>
+
+      <section class="panel" aria-labelledby="settingsHeading">
+        <div class="panel-heading">
+          <div>
+            <h2 id="settingsHeading">Proyek narasi</h2>
+            <p class="hint">Draf terakhir disimpan di browser. Hasil audio dan JSON disimpan di folder berdasarkan judul.</p>
+          </div>
+        </div>
+        <fieldset id="projectFields">
+          <div class="grid grid-three">
+            <label for="titleInput">Judul narasi
+              <input id="titleInput" maxlength="200" placeholder="Contoh: Astronot Menemukan Bumi" autocomplete="off" />
+            </label>
+            <label for="voiceInput">ElevenLabs Voice ID
+              <input id="voiceInput" maxlength="200" placeholder="Masukkan Voice ID" autocomplete="off" />
+            </label>
+            <label for="maxCharacters">Batas karakter total
+              <input id="maxCharacters" type="number" min="1" max="5000" value="5000" />
+            </label>
+          </div>
+          <div class="grid" style="margin-top:14px">
+            <label for="apiKeyInput">ElevenLabs API key
+              <input id="apiKeyInput" type="password" maxlength="500" placeholder="Masukkan API key" autocomplete="off" />
+            </label>
+            <label for="modelInput">Model suara
+              <select id="modelInput">
+                <option value="eleven_v3">Eleven v3 · audio tags</option>
+                <option value="eleven_multilingual_v2">Eleven Multilingual v2</option>
+              </select>
+            </label>
+          </div>
+          <p class="privacy-note">API key disimpan hanya di localStorage browser ini dan dikirim ke server lokal saat meminta TTS. Key tidak dimasukkan ke file narasi.json.</p>
+          <p class="privacy-note">Tombol terjemahan mengirim naskah kalimat ke sesi GitHub Copilot CLI terpisah dan menyalin perintah ke clipboard. Jangan masukkan rahasia. Penggunaan Copilot dapat memakai kuota akun.</p>
+
+          <div class="section-divider"></div>
+          <label for="narrativeInput">Narasi keseluruhan
+            <textarea id="narrativeInput" placeholder="Tulis atau tempel narasi lengkap di sini. Gunakan Extract untuk membaginya menjadi daftar kalimat."></textarea>
+          </label>
+          <div class="count-row" id="characterCount">
+            <span>0 karakter TTS</span>
+            <span>Batas 5000</span>
+          </div>
+          <div class="actions">
+            <button id="extractButton" class="button-primary" type="button">Extract kalimat</button>
+            <button id="processButton" class="button-primary" type="button">Proses semua</button>
+            <button id="loadSavedButton" class="button-subtle" type="button">Muat JSON tersimpan</button>
+            <span id="pageStatus" class="status" role="status" aria-live="polite"></span>
+          </div>
+        </fieldset>
+      </section>
+
+      <section class="panel" aria-labelledby="sentencesHeading">
+        <div class="panel-heading">
+          <div>
+            <h2 id="sentencesHeading">Daftar kalimat & arahan animasi</h2>
+            <p class="hint">Perubahan teks dan deskripsi disinkronkan saat kotak ditinggalkan (unfocus).</p>
+          </div>
+        </div>
+        <div id="sentenceList">
+          <div class="empty-state">Belum ada kalimat. Isi narasi di atas lalu pilih <strong>Extract kalimat</strong>.</div>
+        </div>
+        <div class="custom-tag-row">
+          <label for="customTagInput">Tambah tag teks manual
+            <input id="customTagInput" maxlength="40" placeholder="Contoh: excited" />
+          </label>
+          <button id="addTagButton" type="button">Tambah tag</button>
+          <p class="model-note">Tag suara paling sesuai dengan model Eleven v3.</p>
+        </div>
+      </section>
+    </main>
+    <script src="/narration-translation.js"></script>
+    <script src="/narasi.js"></script>
+  </body>
+</html>
